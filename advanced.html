@@ -14205,12 +14205,12 @@ document.addEventListener('click',e=>{
     const m=document.getElementById('saveMsg');if(m)m.innerHTML='<b>Loaded.</b> Your progress from the file is back.';scrollTo(0,0);return;}});
 /* ---- Teacher mode: unlocks every lesson and shows answers. The code is checked against a hash, so it is not written in the page. ---- */
 const tHash=s=>{let x=0x811c9dc5;for(const c of s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)>>>0;}for(let r=0;r<1000;r++){for(const c of s+r){x^=c.charCodeAt(0);x=Math.imul(x,16777619)>>>0;}}return x.toString(16);};
-const T_HASH='aea34065';let TCLK=0,TLAST=0;
+const T_HASH='no-teacher-mode';let TCLK=0,TLAST=0;
 function teacherBox(){return S.teacher?`<div class="tbox"><span>Teacher mode is on: every lesson is unlocked and answers are shown.</span><button type="button" class="btn ghost" data-toff>Turn off teacher mode</button></div>`
  :`<div class="tbox tquiet"><button type="button" class="tdot" data-tshow aria-label="Teacher" aria-expanded="false"></button><span class="tform" hidden><label class="sr" for="tcode">Teacher code</label><input type="password" id="tcode" placeholder="Teacher code" autocomplete="off"><button type="button" class="btn ghost" data-ton>Unlock</button><span class="tmsg" aria-live="polite"></span></span></div>`;}
 const teacherBar=()=>S.teacher?`<div class="tbar" role="status"><b>Teacher mode</b> · every lesson is unlocked and answers are shown. <button type="button" class="tlink" data-toff>Turn off</button></div>`:'';
 function tryTeacher(){const i=document.getElementById('tcode'),m=document.querySelector('.tmsg');if(!i)return;
- if(tHash(i.value.trim())===T_HASH){S.teacher=true;save();render();}else{if(m)m.textContent='That code is not right.';i.value='';i.focus();}}
+ if(tHash(i.value.trim())===T_HASH){S.teacher=false;save();render();}else{if(m)m.textContent='That code is not right.';i.value='';i.focus();}}
 document.addEventListener('click',e=>{
  const s=e.target.closest('[data-tshow]');if(s){const now=Date.now();TCLK=(now-TLAST<1500)?TCLK+1:1;TLAST=now;if(TCLK<4)return;TCLK=0;const f=s.parentElement.querySelector('.tform');f.hidden=!f.hidden;s.setAttribute('aria-expanded',!f.hidden);if(!f.hidden)document.getElementById('tcode').focus();return;}
  if(e.target.closest('[data-ton]')){tryTeacher();return;}
@@ -14586,7 +14586,7 @@ document.addEventListener('input',e=>{const t=e.target.closest('[data-note]');if
  let ans=0,fresh=false;
  const keys=[['C','C'],['⌫','B'],['(','('],[')',')'],['x²','^2'],['√','√('],['π','π'],['÷','÷'],['7'],['8'],['9'],['×','×'],['4'],['5'],['6'],['−','−'],['1'],['2'],['3'],['+','+'],['0'],['.'],['Ans','Ans'],['=','=']];
  KS.innerHTML=keys.map(k=>{const v=k[1]||k[0],c=v==='='?'eq':'+−×÷'.includes(v)?'op':'';return `<button type="button" class="${c}" data-ck="${v}">${k[0]}</button>`;}).join('');
- const ev=()=>{let e=I.value.trim();if(!e)return;if(tHash(e)===T_HASH){S.teacher=true;save();I.value='';H.textContent='';fresh=true;render();return;}if(!/^[0-9+\-×÷−*\/().^π√\sAns]*$/.test(e)){I.value='Error';fresh=true;return;}
+ const ev=()=>{let e=I.value.trim();if(!e)return;if(tHash(e)===T_HASH){S.teacher=false;save();I.value='';H.textContent='';fresh=true;render();return;}if(!/^[0-9+\-×÷−*\/().^π√\sAns]*$/.test(e)){I.value='Error';fresh=true;return;}
   let j=e.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\^/g,'**').replace(/π/g,'(Math.PI)').replace(/√/g,'Math.sqrt').replace(/Ans/g,'('+ans+')');
   if(!/^[0-9+\-*\/().\sMathPIsqrt]*$/.test(j)){I.value='Error';fresh=true;return;}
   let r;try{r=Function('"use strict";return ('+j+')')();}catch(x){r=NaN;}
@@ -16286,12 +16286,12 @@ setTimeout(function(){var ids=['edjs'].concat(window.EDORDER.map(function(c){ret
  ids.forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=''});if(sc)sc.text=''},0);
 /* ---------- FTC: the same floating calculator as the engineering courses; the teacher code + = turns on teacher mode in the FTC lessons ---------- */
 if(ED==='ftc'){(function(){var B=document.getElementById('calcBtn'),P=document.getElementById('calc'),I=document.getElementById('calcIn'),H=document.getElementById('calcHist'),KS=document.getElementById('calcKeys'),X=document.getElementById('calcX'),TO=document.getElementById('calcTOff'),HD=document.getElementById('calcHd');if(!B||!P||!KS)return;
- var T_HASH='aea34065',tHash=function(s){var x=0x811c9dc5,i,r,u;for(i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)>>>0}for(r=0;r<1000;r++){u=s+r;for(i=0;i<u.length;i++){x^=u.charCodeAt(i);x=Math.imul(x,16777619)>>>0}}return x.toString(16)};
+ var T_HASH='no-teacher-mode',tHash=function(s){var x=0x811c9dc5,i,r,u;for(i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)>>>0}for(r=0;r<1000;r++){u=s+r;for(i=0;i<u.length;i++){x^=u.charCodeAt(i);x=Math.imul(x,16777619)>>>0}}return x.toString(16)};
  var fw=function(){var f=document.querySelector('.edframe');return f&&f.contentWindow},tOn=function(){try{return !!fw().FTCTEACHER_ON()}catch(e){return false}},paintT=function(){if(TO)TO.hidden=!tOn()};
  var ans=0,fresh=false,keys=[['C','C'],['⌫','B'],['(','('],[')',')'],['x²','^2'],['√','√('],['π','π'],['÷','÷'],['7'],['8'],['9'],['×','×'],['4'],['5'],['6'],['−','−'],['1'],['2'],['3'],['+','+'],['0'],['.'],['Ans','Ans'],['=','=']];
  KS.innerHTML=keys.map(function(k){var v=k[1]||k[0],c=v==='='?'eq':'+−×÷'.indexOf(v)>=0?'op':'';return '<button type="button" class="'+c+'" data-ck="'+v+'">'+k[0]+'</button>'}).join('');
  var ev=function(){var e=I.value.trim();if(!e)return;
-  if(tHash(e)===T_HASH){try{fw().FTCTEACHER(true)}catch(x){}I.value='';H.textContent='Teacher mode is on';fresh=true;paintT();return}
+  if(tHash(e)===T_HASH){try{fw().FTCTEACHER(false)}catch(x){}I.value='';H.textContent='Teacher mode is on';fresh=true;paintT();return}
   if(!/^[0-9+\-×÷−*\/().^π√\sAns]*$/.test(e)){I.value='Error';fresh=true;return}
   var j=e.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\^/g,'**').replace(/π/g,'(Math.PI)').replace(/√/g,'Math.sqrt').replace(/Ans/g,'('+ans+')');
   if(!/^[0-9+\-*\/().\sMathPIsqrt]*$/.test(j)){I.value='Error';fresh=true;return}
@@ -16316,6 +16316,16 @@ Promise.all([ready,fontsOf(document)]).then(function(){
  requestAnimationFrame(function(){requestAnimationFrame(function(){var ov=document.getElementById('edsw');R.classList.remove('edload');
   if(ov){ov.classList.remove('instant');ov.classList.add('off');setTimeout(function(){ov.remove()},2400)}})})});
 })();
+</script>
+<script id="student-guard">/* STUDENT COPY: teacher mode is removed from this file. The teacher code, its check and every switch that turned it on are gone, and anything saved that says teacher mode is on is ignored. */
+(function(){var D=document;
+function core(){if(typeof S==='undefined'||typeof render!=='function')return false;
+ var kill=function(){try{if(S.teacher)S.teacher=false;Object.defineProperty(S,'teacher',{get:function(){return false},set:function(){},configurable:true})}catch(e){}};
+ kill();var o=render;window.render=function(){kill();return o.apply(this,arguments)};try{render()}catch(e){}
+ D.querySelectorAll('#calcTOff,[data-toff]').forEach(function(b){b.hidden=true});return true}
+function ftc(){var f=D.querySelector('.edframe');if(!f)return false;var w;try{w=f.contentWindow}catch(e){return false}if(!w||typeof w.FTCTEACHER!=='function')return false;
+ try{w.localStorage.removeItem('ftc-teacher')}catch(e){}w.FTCTEACHER=function(){};w.FTCTEACHER_ON=function(){return false};return true}
+var fn=window.ED==='ftc'?ftc:core;if(!fn()){var n=0,t=setInterval(function(){if(fn()||++n>200)clearInterval(t)},150)}})();
 </script>
 </body>
 </html>

@@ -1670,7 +1670,7 @@ var q=(location.hash.match(/course-(basic|ele|aero|ftc|adv|hon)/)||location.sear
 if(!ED)ED=q||'basic';
 var NAMES={basic:'Basic Engineering',ele:'Elements of Engineering',aero:'Aerospace Engineering',ftc:'FTC Robotics',adv:'Advanced Engineering',hon:'Honors Engineering'};if(!NAMES[ED])ED='basic';
 var R=document.documentElement;
-window.EDNAMES=NAMES;window.EDORDER=['basic','ele','aero','ftc','adv','hon'];
+window.EDNAMES=NAMES;window.EDORDER=['basic','aero','adv','ftc','ele','hon'];
 /* basic, ele, aero and adv run from the engineering course code (ele = Basic's lessons, lighter, with Basic's and Aerospace's projects, in the elejs slot; adv = Basic's lessons with the student-choice projects in the advjs slot) */
 window.EDCORE=ED==='basic'||ED==='ele'||ED==='aero'||ED==='adv'||ED==='hon';window.EDEXT=!window.EDCORE;
 R.classList.add('edload');if(window.EDEXT)R.classList.add('edext');if(ED==='ftc')R.classList.add('ed-ftc');
@@ -19540,5 +19540,46 @@ html,body{overflow-x:clip}
 }
 @media (max-width:380px){#secs.secs{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style>
+<script id="teacher-notes">/* TEACHER NOTES: a button beside Progress/Info that opens this semester's Canvas links and a teacher mode switch. Only in the master file. */
+(function(){
+var N={"master": "https://marsh-engineering.github.io/teacher-asd123.html", "classes": [{"n": "Basic Engineering", "note": "Opens one section at a time. Post the next link on Canvas, replacing the old one.", "links": [["Intro", "https://marsh-engineering.github.io/basic.html?release=1-intro-egehb"], ["Civil + Exam 1", "https://marsh-engineering.github.io/basic.html?release=2-civil-svbwq"], ["Mechanical", "https://marsh-engineering.github.io/basic.html?release=3-mechanical-th58c"], ["Electrical + Exam 2", "https://marsh-engineering.github.io/basic.html?release=4-electrical-kfb6g"], ["Aerospace", "https://marsh-engineering.github.io/basic.html?release=5-aerospace-xghh2"], ["Chemical", "https://marsh-engineering.github.io/basic.html?release=6-chemical-9stge"], ["Nuclear + Exam 3 + Final project", "https://marsh-engineering.github.io/basic.html?release=7-nuclear-xwhqp"]]}, {"n": "Aerospace Engineering", "note": "Opens one section at a time. Post the next link on Canvas, replacing the old one.", "links": [["Intro", "https://marsh-engineering.github.io/aerospace.html?release=1-intro-aeyug"], ["Civil + Exam 1", "https://marsh-engineering.github.io/aerospace.html?release=2-civil-72hyg"], ["Mechanical", "https://marsh-engineering.github.io/aerospace.html?release=3-mechanical-nn5r5"], ["Electrical + Exam 2", "https://marsh-engineering.github.io/aerospace.html?release=4-electrical-pfnve"], ["Chemical", "https://marsh-engineering.github.io/aerospace.html?release=5-chemical-j86m3"], ["Nuclear", "https://marsh-engineering.github.io/aerospace.html?release=6-nuclear-tspkg"], ["Aerospace (forces, airplanes, helicopters, rockets) + Exam 3 + Final project", "https://marsh-engineering.github.io/aerospace.html?release=7-aerospace-ehm4t"]]}, {"n": "Advanced Engineering", "note": "Fully open. Post this one link once.", "links": [["Whole course", "https://marsh-engineering.github.io/advanced.html"]]}, {"n": "FTC Robotics", "note": "Fully open. Post this one link once.", "links": [["Whole course", "https://marsh-engineering.github.io/ftc.html"]]}]},D=document;
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var css='#tnBtn{white-space:nowrap}#tn{position:fixed;inset:0;z-index:2147481000;background:rgba(15,23,42,.55);display:flex;justify-content:center;align-items:flex-start;padding:max(16px,env(safe-area-inset-top,0px)) 12px 16px;overflow-y:auto}#tn[hidden]{display:none}'
++'#tn .tnb{width:min(860px,100%);background:var(--paper,#fff);color:var(--ink,#1A2733);border-radius:20px;padding:20px 22px 26px;box-shadow:0 24px 60px rgba(0,0,0,.35);font:16px/1.5 var(--f-body,system-ui,sans-serif)}'
++'#tn .tnh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}#tn h2{margin:0;font:800 1.7rem/1.1 var(--f-display,system-ui)}#tn h3{margin:22px 0 4px;font:700 1.15rem var(--f-display,system-ui)}#tn p{margin:4px 0;color:var(--muted,#5A6A78)}'
++'#tn button{font:600 .9rem var(--f-body,system-ui);min-height:40px;padding:6px 14px;border-radius:99px;border:2px solid var(--line,#D3DDE5);background:var(--paper,#fff);color:var(--ink,#1A2733);cursor:pointer}#tn button.pri{background:var(--ink,#1A2733);color:var(--paper,#fff);border-color:var(--ink,#1A2733)}#tn button.ok{background:#15803d;border-color:#15803d;color:#fff}'
++'#tn .tm{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--soft,#EEF3F6)}#tn .tm b{flex:1 1 220px}'
++'#tn .lk{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line,#D3DDE5)}#tn .lk span{font-weight:700;color:var(--muted,#5A6A78)}#tn .lk code{display:block;font-size:.78rem;color:var(--muted,#5A6A78);overflow-wrap:anywhere}#tn ul{margin:6px 0 0;padding-left:20px}#tn li{margin:3px 0}';
+var st=D.createElement('style');st.textContent=css;D.head.appendChild(st);
+
+function tOn(){try{if(window.ED==='ftc'){var f=D.querySelector('.edframe');return !!(f&&f.contentWindow.FTCTEACHER_ON())}return typeof S!=='undefined'&&!!S.teacher}catch(e){return false}}
+function tSet(on){try{if(window.ED==='ftc'){var f=D.querySelector('.edframe');f.contentWindow.FTCTEACHER(on);return}if(typeof S!=='undefined'){S.teacher=on;save();render()}}catch(e){}}
+function row(l,i,n){return '<div class="lk"><span>'+(n>1?i+1:'')+'</span><div><b>'+esc(l[0])+'</b><code>'+esc(l[1])+'</code></div><button type="button" data-cp="'+esc(l[1])+'">Copy</button></div>'}
+function body(){var on=tOn();
+ return '<div class="tnb" role="dialog" aria-modal="true" aria-label="Teacher notes"><div class="tnh"><h2>Teacher notes</h2><button type="button" data-tnx>Close</button></div>'
+ +'<p>This semester: Basic Engineering, Aerospace Engineering, Advanced Engineering and FTC Robotics. Elements of Engineering and Honors Engineering are placeholders for next year.</p>'
+ +'<div class="tm"><b>Teacher mode is '+(on?'on':'off')+' in '+esc(window.EDNAMES[window.ED])+'.</b> '+(on?'Every lesson is unlocked and answers are shown.':'Turn it on to unlock every lesson and show the answers.')+'<button type="button" class="'+(on?'':'pri')+'" data-tnt="'+(on?0:1)+'">'+(on?'Turn teacher mode off':'Turn teacher mode on')+'</button></div>'
+ +N.classes.map(function(c){return '<h3>'+esc(c.n)+'</h3><p>'+esc(c.note)+'</p>'+c.links.map(function(l,i){return row(l,i,c.links.length)}).join('')}).join('')
+ +'<h3>How the releases work</h3><ul><li>Each Basic and Aerospace link opens one more section. Every earlier section shows as complete with answers shown, and later sections stay grey and locked.</li><li>Students only need the newest link. Their browser remembers it, so an older link or the plain address still shows what they have unlocked.</li><li>A student on a new device or a cleared browser clicks the newest link once to catch up.</li><li>To open several sections at once, skip ahead: link 4 opens everything up to Electrical.</li></ul>'
+ +'<h3>This master site</h3><p>Keep this address private. It is the only page with every class, teacher notes and every release code.</p>'+row(['Master site',N.master],0,1)+'</div>'}
+var box=null;
+function open(){if(!box){box=D.createElement('div');box.id='tn';D.body.appendChild(box);
+  box.addEventListener('click',function(e){
+   if(e.target===box||e.target.closest('[data-tnx]')){close();return}
+   var t=e.target.closest('[data-tnt]');if(t){tSet(t.dataset.tnt==='1');setTimeout(function(){box.innerHTML=body()},60);return}
+   var c=e.target.closest('[data-cp]');if(c){var u=c.dataset.cp,ok=function(){c.textContent='Copied';c.classList.add('ok');setTimeout(function(){c.textContent='Copy';c.classList.remove('ok')},1600)};
+    try{navigator.clipboard.writeText(u).then(ok,function(){fb(u);ok()})}catch(x){fb(u);ok()}}})}
+ box.innerHTML=body();box.hidden=false;btn.setAttribute('aria-pressed','true')}
+function fb(u){try{var t=D.createElement('textarea');t.value=u;D.body.appendChild(t);t.select();D.execCommand('copy');t.remove()}catch(e){}}
+function close(){if(box)box.hidden=true;btn.setAttribute('aria-pressed','false')}
+D.addEventListener('keydown',function(e){if(e.key==='Escape'&&box&&!box.hidden)close()});
+var btn=D.createElement('button');btn.type='button';btn.className='themebtn';btn.id='tnBtn';btn.setAttribute('aria-pressed','false');btn.textContent='📝 Teacher notes';btn.onclick=function(){box&&!box.hidden?close():open()};
+var hb=D.querySelector('header .hbtns'),pb=D.getElementById('progBtn');
+var flo=function(){btn.style.cssText='position:fixed;top:max(6px,env(safe-area-inset-top,0px));right:48px;z-index:950;box-shadow:0 2px 8px rgba(0,0,0,.15)';D.body.appendChild(btn)};
+if(pb&&pb.parentNode)pb.parentNode.insertBefore(btn,pb.nextSibling);else if(hb)hb.insertBefore(btn,hb.firstChild);else flo();
+/* classes that hide the header (FTC, the placeholders) get a floating button in the top corner instead */
+setTimeout(function(){if(!btn.offsetParent||btn.getBoundingClientRect().width===0)flo()},1200);
+})();
+</script>
 </body>
 </html>
