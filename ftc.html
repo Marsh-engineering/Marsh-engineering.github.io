@@ -28,11 +28,11 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.EDEXT)
 (function(){var D=document,W=window;
 D.addEventListener('DOMContentLoaded',function(){
 var ED=W.ED||'basic';
-var SK={basic:{kind:'gear',c:'#ea580c',metal:null},adv:{kind:'gear',c:'#94a3b8',metal:'silver'},hon:{kind:'gear',c:'#d4a017',metal:'gold'},aero:{kind:'prop',c:'#7c3aed'},ftc:{kind:'rover',c:'#D9480F'}};
+var SK={basic:{kind:'gear',c:'#d4a017',metal:'mva'},adv:{kind:'gear',c:'#94a3b8',metal:'silver'},hon:{kind:'gear',c:'#d4a017',metal:'gold'},aero:{kind:'prop',c:'#7c3aed'},ftc:{kind:'rover',c:'#6D28D9'}};
 var S=SK[ED]||SK.basic,C=S.c;
 var METAL={silver:{stops:[[0,'#f8fafc'],[.32,'#cbd5e1'],[.52,'#64748b'],[.72,'#e2e8f0'],[1,'#94a3b8']],edge:'#475569',hub:'#e5e7eb',bolt:'#475569',thumb:'linear-gradient(90deg,#64748b,#e2e8f0 45%,#94a3b8 70%,#475569)',icon:'#334155'},
  gold:{stops:[[0,'#fff7c2'],[.3,'#f6c945'],[.55,'#a8720a'],[.76,'#ffe08a'],[1,'#c8941a']],edge:'#7c5a06',hub:'#fff4cc',bolt:'#a8720a',thumb:'linear-gradient(90deg,#8a5a00,#ffe08a 45%,#f6c945 65%,#8a5a00)',icon:'#5c3d00'}};
-var M=S.metal?METAL[S.metal]:null;
+METAL.mva={stops:[[0,'#fff7c2'],[.3,'#f6c945'],[.55,'#b8860b'],[.76,'#ffe08a'],[1,'#d4a017']],edge:'#4C1D95',hub:'#F5F3FF',bolt:'#6D28D9',thumb:'linear-gradient(90deg,#4C1D95,#F4B92A 50%,#d4a017 70%,#4C1D95)',icon:'#3B0764'};var M=S.metal?METAL[S.metal]:null;
 var enc=function(s){return 'url("data:image/svg+xml,'+encodeURIComponent(s)+'")'};
 var f2=function(n){return n.toFixed(2)};
 // ---- gear geometry: 12 teeth on a 44 px knob; the rack's tooth spacing matches the gear's pitch so they mesh ----
@@ -62,7 +62,7 @@ ds.textContent='html::-webkit-scrollbar{width:16px}'
  +'html::-webkit-scrollbar-thumb:hover{border-width:2px}'
  +'html::-webkit-scrollbar-thumb:active{border-width:1.5px;background:'+tIcon+' center/11px 11px no-repeat padding-box,'+tFill+' padding-box}'
  +'html::-webkit-scrollbar-corner{background:transparent}'
- +'@supports not selector(::-webkit-scrollbar){html{scrollbar-color:'+(S.metal==='silver'?'#94a3b8':S.metal==='gold'?'#c8941a':C)+' rgba(100,116,139,.18)}}';
+ +'@supports not selector(::-webkit-scrollbar){html{scrollbar-color:'+(S.metal==='silver'?'#94a3b8':S.metal==='gold'?'#c8941a':S.metal==='mva'?'#7C3AED':C)+' rgba(100,116,139,.18)}}';
 D.head.appendChild(ds);
 
 try{if(!matchMedia('(any-pointer: coarse)').matches)return}catch(e){return}
@@ -87,15 +87,15 @@ function runnerSVG(side){var id='eds'+side;
  var wheel=function(x){return '<g class="wh" data-x="'+x+'"><circle cx="'+x+'" cy="33.6" r="4.4" fill="#1f2937" stroke="#0b1220" stroke-width=".8"/><path d="M'+x+' 30v7.2M'+(x-3.6)+' 33.6h7.2" stroke="#94a3b8" stroke-width="1"/><circle cx="'+x+'" cy="33.6" r="1.5" fill="#e2e8f0"/></g>'};
  return '<g class="rv"><g class="rb">'
   +'<path d="M12 27L10 33.6M22 27V33.6M31 27L34 33.6" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>'
-  +'<rect x="8.5" y="19" width="27" height="9" rx="2.4" fill="'+C+'" stroke="#9a3412" stroke-width=".8"/>'
-  +'<rect x="7" y="16.4" width="30" height="2.8" rx=".8" fill="#1e3a8a" stroke="#0f172a" stroke-width=".5"/><path d="M14 16.4v2.8M21 16.4v2.8M28 16.4v2.8" stroke="#60a5fa" stroke-width=".5"/>'
+  +'<rect x="8.5" y="19" width="27" height="9" rx="2.4" fill="'+C+'" stroke="#2E1065" stroke-width=".8"/>'
+  +'<rect x="7" y="16.4" width="30" height="2.8" rx=".8" fill="#E3A700" stroke="#7c5a06" stroke-width=".5"/><path d="M14 16.4v2.8M21 16.4v2.8M28 16.4v2.8" stroke="#FFE08A" stroke-width=".5"/>'
   +'<path d="M30 16.4V10.4" stroke="#475569" stroke-width="1.8"/><rect x="26.6" y="5.6" width="9" height="5.4" rx="1.6" fill="#e2e8f0" stroke="#475569" stroke-width=".8"/><circle cx="33.4" cy="8.3" r="1.3" fill="#0ea5e9"/><circle cx="33.7" cy="8" r=".45" fill="#fff"/>'
   +'<path d="M13 16.4L11.4 9.4" stroke="#475569" stroke-width="1"/><circle class="blink" cx="11.2" cy="8.8" r="1.25" fill="#fbbf24"/>'
   +'<circle cx="35.6" cy="23.4" r="1.1" fill="#fde68a"/></g>'
   +wheel(10)+wheel(22)+wheel(34)+'</g>';}
 
 var trackCss,fillCss,railX={r:22,l:22};
-if(S.kind==='gear'){trackCss='width:14px;margin-left:-7px;background-image:'+rack('rgba(100,116,139,.34)',14,PITCH,4)+';background-size:14px '+PITCH.toFixed(3)+'px';fillCss='background-image:'+rack(S.metal==='silver'?'#94a3b8':S.metal==='gold'?'#d4a017':C,14,PITCH,4)+';background-size:14px '+PITCH.toFixed(3)+'px;opacity:.8'}
+if(S.kind==='gear'){trackCss='width:14px;margin-left:-7px;background-image:'+rack('rgba(100,116,139,.34)',14,PITCH,4)+';background-size:14px '+PITCH.toFixed(3)+'px';fillCss='background-image:'+rack(S.metal==='silver'?'#94a3b8':S.metal==='gold'?'#d4a017':S.metal==='mva'?'#7C3AED':C,14,PITCH,4)+';background-size:14px '+PITCH.toFixed(3)+'px;opacity:.8'}
 else if(S.kind==='prop'){trackCss='width:10px;margin-left:-5px;background-image:'+dash('rgba(124,58,237,.38)',10,12)+';background-size:10px 12px';fillCss='width:4px;margin-left:-2px;border-radius:2px;background:linear-gradient(180deg,rgba(196,181,253,0),rgba(167,139,250,.55) 40%,#7c3aed);box-shadow:0 0 8px rgba(139,92,246,.65)'}
 else {railX={r:38.5,l:5.5};trackCss='width:10px;margin-left:-5px;background-image:'+rail('rgba(100,116,139,.42)',10,10)+';background-size:10px 10px';fillCss='width:10px;margin-left:-5px;background-image:'+rail(C,10,10)+';background-size:10px 10px;opacity:.85'}
 
@@ -120,7 +120,7 @@ var bars=['r','l'].map(function(side){var bar=D.createElement('div');bar.classNa
  var rs=runnerSVG(side),sv='<svg width="44" height="44" viewBox="0 0 44 44"';
  bar.innerHTML='<i></i><b><span class="gk">'+(rs.charAt(0)==='\u0001'?'<span class="gsh"></span>'+sv+' class="grs">'+rs.slice(1).split('\u0002')[0]+'</svg>'+sv+' class="hbs">'+rs.split('\u0002')[1]+'</svg>':sv+'>'+rs+'</svg>')+'</span></b>';
  D.body.appendChild(bar);bar._t=null;bar._dist=0;bar._dir=1;bar._spd=0;return bar});
-var drag=false,raf=0,fxRaf=0;
+var placeBars=function(){var h=null;try{h=D.querySelector('header .hbtns');var f=D.querySelector('.edframe');if((!h||!h.offsetParent)&&f&&f.contentDocument){var fh=f.contentDocument.querySelector('header .hbtns');if(fh){var fr=f.getBoundingClientRect(),r2=fh.getBoundingClientRect();h={getBoundingClientRect:function(){return {bottom:fr.top+r2.bottom}},offsetParent:1}}}}catch(e){}var t=52;if(h&&h.offsetParent){t=Math.round(h.getBoundingClientRect().bottom+(W.scrollY||0)+44)}t=Math.max(52,Math.min(t,330));bars.forEach(function(b){b.style.top=t+'px'})};placeBars();setTimeout(placeBars,1500);setTimeout(placeBars,4000);W.addEventListener('resize',function(){setTimeout(placeBars,200)});var drag=false,raf=0,fxRaf=0;
 /* the page height is measured at most twice a second, not on every frame while scrolling (much smoother on iPads) */
 var MX=0,mxT=-1e9,max=function(){var n=performance.now();if(n-mxT>500){MX=Math.max(0,D.documentElement.scrollHeight-innerHeight);mxT=n}return MX};var mxReset=function(){mxT=-1e9};W.addEventListener('resize',mxReset);D.addEventListener('fullscreenchange',mxReset);D.addEventListener('webkitfullscreenchange',mxReset);
 // propeller blur fades out after the page stops moving
@@ -1868,7 +1868,7 @@ function bg(ed){var d=document.createElement('div');d.className='edbg';d.setAttr
  }else if(ed==='adv'){
   var hex='<svg width="100%" height="100%" viewBox="-12 -12 24 24"><path d="M10.4 0L5.2 9 -5.2 9 -10.4 0 -5.2 -9 5.2 -9Z" fill="none" stroke="COLOR" stroke-width="1.3" stroke-linejoin="round"/><circle r="4.2" fill="none" stroke="COLOR" stroke-width="1.3"/></svg>';
   var bolt='<svg width="100%" height="100%" viewBox="-12 -12 24 24"><path d="M-5-11h10v5h-10zM-2.6-6h5.2v17h-5.2zM-2.6-2l5.2-2M-2.6 2l5.2-2M-2.6 6l5.2-2" fill="none" stroke="COLOR" stroke-width="1.2" stroke-linejoin="round"/></svg>';
-  var cc=['var(--u-elec,#1F6FD6)','var(--muted,#5A6A78)','#0D8576'];
+  var cc=['var(--u-elec,#1F6FD6)','#7C3AED','#E3A700'];
   var na=L(14);for(var i=0;i<na;i++){var s=Math.round(20+rnd()*26),dur=(55+rnd()*45);
    H+='<i class="bgrise r'+(1+Math.floor(rnd()*3))+'" style="left:'+((i+.2+rnd()*.6)/na*100).toFixed(1)+'%;width:'+s+'px;height:'+s+'px;--d:'+dur.toFixed(1)+'s;--dl:-'+(rnd()*dur).toFixed(1)+'s;;opacity:.16">'+(i%3==2?bolt:hex).replace(/COLOR/g,pick(cc))+'</i>'}
   for(var i=0;i<4;i++){var p=spot(i,4,2);H+='<i style="left:'+p[0]+'%;top:'+p[1]+'%">'+window.EDGEAR({z:10+i*2,m:3.2,cx:0,cy:0,d:70+i*15,ccw:i%2,stroke:cc[i%3],sw:1.4,op:.11,dl:-(rnd()*60).toFixed(1)})+'</i>'}
@@ -1879,7 +1879,7 @@ function bg(ed){var d=document.createElement('div');d.className='edbg';d.setAttr
  }
  /* phasing shapes: fade in at a random spot (mostly near the edges), drift and turn, fade out, then come back somewhere new */
  var edge=function(){var x,y,r=rnd();if(r<.72){x=rnd()<.5?rnd()*14:86+rnd()*13;y=rnd()*96}else{x=rnd()*96;y=rnd()<.5?rnd()*12:86+rnd()*12}return [x.toFixed(1),y.toFixed(1)]};
- var gcol={basic:['var(--u-lev,#E2661E)','var(--u-gear,#7A4FD0)','var(--muted,#5A6A78)'],adv:['var(--u-elec,#1F6FD6)','#0D8576','var(--muted,#5A6A78)'],hon:['#D4A106','#E9B10C','#B98A00']};
+ var gcol={basic:['var(--u-lev,#E2661E)','#7C3AED','#E3A700'],adv:['var(--u-elec,#1F6FD6)','#7C3AED','#E3A700'],hon:['#D4A106','#E9B10C','#B98A00']};
  var code=['motor.setPower(1);','while (opModeIsActive())','if (gamepad1.a)','waitForStart();','0110 1001','servo.setPosition(0.5)','telemetry.update();','{ }','hardwareMap.get()','1011','drive(24, 0.6)','</>'];
  var shape=function(){var s='';
   if(gcol[ed]&&(ed!=='hon'||rnd()<.6)){var z=8+Math.floor(rnd()*8);s=window.EDGEAR({z:z,m:2.4+rnd()*2.4,cx:0,cy:0,d:(14+rnd()*14).toFixed(1),ccw:rnd()<.5,stroke:pick(gcol[ed]),sw:1.6,dl:-(rnd()*20).toFixed(1)})}
@@ -2044,5 +2044,26 @@ function ftc(){var f=D.querySelector('.edframe');if(!f)return false;var w;try{w=
  try{w.localStorage.removeItem('ftc-teacher')}catch(e){}w.FTCTEACHER=function(){};w.FTCTEACHER_ON=function(){return false};return true}
 var fn=window.ED==='ftc'?ftc:core;if(!fn()){var n=0,t=setInterval(function(){if(fn()||++n>200)clearInterval(t)},150)}})();
 </script>
-</body>
+<style id="school-colors">/* SCHOOL COLORS: small purple and gold touches on top of each course's own colors */
+:root{--mva-p:#6D28D9;--mva-pl:#8B5CF6;--mva-pd:#3B0764;--mva-g:#F4B92A;--mva-gd:#B8860B}
+::selection{background:color-mix(in srgb,var(--mva-p) 28%,transparent)}
+/* Dark mode button: school purple with gold lettering */
+#themeBtn{background:linear-gradient(135deg,#4C1D95,var(--mva-pd))!important;color:#FDE68A!important;border-color:#4C1D95!important}
+/* a thin purple-to-gold line under the course title */
+.wrap>header{position:relative;padding-bottom:10px}
+.wrap>header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--mva-p),var(--mva-g) 55%,transparent);opacity:.85;pointer-events:none}
+/* progress bars */
+.pgbar i{background:linear-gradient(90deg,var(--mva-p),var(--mva-g))!important}
+/* teacher course switcher: the chosen course in school purple */
+.edsw button[aria-pressed=true]{background:linear-gradient(135deg,#4C1D95,var(--mva-pd))!important;color:#FDE68A!important}
+/* FTC: gold falling code and gold code snippets */
+.edbg .bgrain{color:color-mix(in srgb,#E3A700 80%,transparent)!important}
+.edbg .bgrain b{color:var(--mva-g)!important;text-shadow:0 0 8px rgba(244,185,42,.6)!important}
+.edbg .bgcode{color:var(--mva-gd)!important}
+/* FTC: a dark purple trim around the page */
+html.ed-ftc body{box-shadow:inset 0 7px 0 var(--mva-pd),inset 0 9px 0 var(--mva-g)}
+@media (min-width:1000px){html.ed-ftc body{box-shadow:inset 0 7px 0 var(--mva-pd),inset 0 9px 0 var(--mva-g),inset 10px 0 0 var(--mva-pd),inset -10px 0 0 var(--mva-pd)}}
+/* header buttons wrap onto a second line instead of running off narrow screens (the teacher site has extra buttons) */
+header .hbtns{flex-wrap:wrap!important;justify-content:flex-end;row-gap:6px}
+</style><script id="school-colors-ftc">(function(){var css="/* SCHOOL COLORS inside FTC */\n.cadbtn{background:linear-gradient(135deg,#7C3AED,#4C1D95)!important;box-shadow:0 4px 0 #2E1065!important;color:#FDE68A!important}\n.cadbtn small{color:#EDE9FE!important}\n.bar>i{background:linear-gradient(90deg,#6D28D9,#F4B92A)!important}\nheader{position:relative;padding-bottom:10px}\nheader::after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#6D28D9,#F4B92A 55%,transparent);opacity:.85;pointer-events:none}\n#themeBtn{background:linear-gradient(135deg,#4C1D95,#3B0764)!important;color:#FDE68A!important;border-color:#4C1D95!important}\n::selection{background:rgba(109,40,217,.28)}\n";var n=0,t=setInterval(function(){var f=document.querySelector(".edframe"),d=null;try{d=f&&f.contentDocument}catch(e){}if(d&&d.head&&d.getElementById("themeBtn")){if(!d.getElementById("school-colors")){var s=d.createElement("style");s.id="school-colors";s.textContent=css;d.head.appendChild(s)}}if(++n>150)clearInterval(t)},400)})();</script></body>
 </html>
