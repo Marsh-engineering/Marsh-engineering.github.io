@@ -1861,7 +1861,7 @@ window.AEROBUILD = function (raw) {
     70: A, 71: A, 72: A, 73: A, 75: A, 76: A, 77: A,
     78: function (b) {
       b = sub(b, 'The course ends with a 10-day <b>final project</b>: teams design, 3D print and present a tricycle robot.', 'The course ends with a 10-day <b>final project</b>: teams design, 3D print, test and launch a water rocket.');
-      return b.replace(/\$\{sec\('Projects',\[[\s\S]*$/, "${sec('Projects',['The Aerospace chapter has 4 project weeks: a payload parachute, a paper airplane, a paper helicopter and a water bottle rocket. They are pass or fail and kept simple: who is in your group, a sim to try, then build, test, make one thing better and finish.','Each project day lists what to do. Check off each step, then write a short response (2 to 4 sentences) about what your team got done.','There are no job titles: everyone takes a turn at every task.','On Day 5, your <b>project snapshot card</b> shows your team and your days. Screenshot it (or save it as an image) for Canvas.','The final project is a 3D-printed water rocket: cardboard prototypes, a Tinkercad nose cone and fin can, a 3D-printed build, a launch day just for fun, and a 6-slide presentation. Build 30 points, presentation 30, cardboard prototype 20, Tinkercad model 20.'])}\n");
+      return b.replace(/\$\{sec\('Projects',\[[\s\S]*$/, "${sec('Projects',['The Aerospace chapter has 4 project weeks: a payload parachute, a paper airplane, a paper helicopter and a water bottle rocket. They are pass or fail and kept simple: who is in your group, a sim to try, then build, test, make one thing better and finish.','Each project day lists what to do. Check off each step when your team finishes it. There is nothing to write.','There are no job titles: everyone takes a turn at every task.','On Day 5, your <b>project snapshot card</b> shows every day you checked off. Screenshot it (or save it as an image) for Canvas.','The final project is a 3D-printed water rocket: cardboard prototypes, a Tinkercad nose cone and fin can, a 3D-printed build, a launch day just for fun, and a 6-slide presentation. Build 30 points, presentation 30, cardboard prototype 20, Tinkercad model 20.'])}\n");
     },
     79: A, 80: A, 82: A,
     83: function (b, a) {
@@ -1929,7 +1929,7 @@ var HELI_DEF = [
   " goal:'Design, test and improve a paper helicopter that stays in the air as long as possible. The goal is the <b>longest hang time</b>: the slowest fall from the same height.',",
   " rules:['Use one sheet of printer paper per helicopter and up to 2 paper clips. No tape or glue.','Drop it from the same height every time, blades up, without throwing it.','Test every design at least 3 times and use the mean time.','Change only one thing between tests.'],",
   " deliver:['Your best paper helicopter','Your 5 daily cards','Your snapshot card'],",
-  " rubric:[['Every day: steps checked off and the daily response written',60,'12 points a day'],['You built it and tested it',20,'A finished helicopter that you dropped at least 3 times'],['Snapshot card turned in',20,'Screenshot it on Day 5']],score:'Pass or fail. Check off each day, write your daily response, and finish by Day 5.',",
+  " rubric:[['Every day: every step checked off',60,'12 points a day'],['You built it and tested it',20,'A finished helicopter that you dropped at least 3 times'],['Snapshot card turned in',20,'Screenshot it on Day 5']],score:'Pass or fail. Check off every step each day, and finish by Day 5.',",
   " steps:{54:'Hover the helicopter in the sim: see how spinning blades make lift.',64:'Day 1 start · Day 2 build and time it · Day 3 change one thing · Day 4 improve and practice · Day 5 official drops.'}};",
   "PROJW[64]=PROJ.Helicopters;",
   "const PROJ64=PU(64,'Project week: paper helicopter',{",
@@ -1941,7 +1941,7 @@ var HELI_DEF = [
 var HELI_FLOW = [
   " if(PROJ.Helicopters&&PROJ64){lax(PROJ.Helicopters,['Your best paper helicopter, dropped and timed','Your 5 daily cards','Your snapshot card'],['One sheet of printer paper per helicopter, up to 2 paper clips. No tape or glue.','Drop it from the same height every time, blades up. Do not throw it.','Test every design 3 times and use the mean time.','Change only one thing between tests.','Only drop from a chair or step when your teacher says it is safe.']);",
   "  PFLOW[64]={u:PROJ64,g:'h',F:{},rev:{},days:[",
-  "   day('Start','Who is in your group, and try the Helicopter simulator',(O,F,P,wk)=>[['Fill in your team names',TEAMF(wk)],['Read the rules',RULES(P)],sim('Try the Helicopter simulator: feel how rotor speed makes lift',SXINLINE('heli')),['See how a paper helicopter works',HELIFIG()],'Cut and fold your first paper helicopter'],'Today: know your group, try the sim, and make your first helicopter. Finish this by the end of class.'),",
+  "   day('Start','Get your team, read the rules and try the Helicopter simulator',(O,F,P,wk)=>['Our team has been picked or assigned',['Read the rules',RULES(P)],sim('Try the Helicopter simulator: feel how rotor speed makes lift',SXINLINE('heli')),['See how a paper helicopter works',HELIFIG()],'Cut and fold your first paper helicopter'],'Today: know your group, try the sim, and make your first helicopter. Finish this by the end of class.'),",
   "   day('Build','Drop it and time it',(O,F,P,wk)=>['Drop it 3 times from the same height and time each fall','Work out the mean time','Watch it fall: does it spin right away? Does it wobble?'],'Today: time it. Write down all 3 times and the mean.'),",
   "   day('Change one thing','Change one thing and test again',(O,F,P,wk)=>['Pick ONE thing to change: blade length, blade width or the number of paper clips','Make a new helicopter with only that change','Drop it 3 times and compare the mean time with Day 2'],'Today: one change, a fair test, and a comparison.'),",
   "   day('Improve','Improve it and practice',(O,F,P,wk)=>['Keep the change that helped, or try a new one','Make your best helicopter neat: sharp folds, matching blades','Practice your drop so it starts spinning right away'],'Today: get ready for the official drops.'),",
@@ -2713,7 +2713,12 @@ function LITEPROG() {
           var u = UNITS.find(function (x) { return x.wk === w; }); if (!u) return;
           var ui = UNITS.indexOf(u);
           u.days.forEach(function (x, k) {
-            var d = k + 1, dq = u.qs.filter(function (q) { return q.d === d; }); if (!dq.length) return;
+            var d = k + 1, dq = u.qs.filter(function (q) { return q.d === d; });
+            if (!dq.length) { /* Tinkercad and project days: done when every box is checked */
+              var cy = typeof ckDay === 'function' ? ckDay(u, d) : null; if (!cy) return;
+              ct++; all++; var okc = cy.n === cy.of; if (okc) { cd++; done++; }
+              chips += '<button type="button" class="pgc' + (okc ? ' ok' : cy.n ? ' mid' : '') + '" data-pgo="' + ui + ',' + d + '" title="' + e2(x.t || '') + '">' + e2(String(u.dn(d))) + '</button>';
+              return; }
             ct++; all++;
             var n = dq.filter(function (q) { return S.q[q.id] && S.q[q.id].done; }).length;
             var fin = n === dq.length && S.fb && S.fb['w' + u.wk + 'd' + d] !== undefined;
@@ -6578,7 +6583,7 @@ const NOTEI=(wk,d)=>['Write today’s notes',NOTE(wk,d)];
 const SNAP=wk=>['Check your snapshot card, then screenshot it for Canvas',CARDL(wk)];
 // ---- daily check-in: every project day ends with a small completion card to screenshot for Canvas ----
 const PJCI=['Ahead of schedule','On schedule','A little behind','Behind: we need help'];
-const PJCHECK=(wk,d)=>`<section class="pjf pjci"><h3>📝 Today’s response · Day ${d}</h3>${NOTE(wk,d)}<div data-pjday="${wk}" data-d="${d}"></div></section>`;
+const PJCHECK=(wk,d)=>PJLAX.includes(wk)?`<section class="pjf pjci"><div data-pjday="${wk}" data-d="${d}"></div></section>`:`<section class="pjf pjci"><h3>📝 Today’s response · Day ${d}</h3>${NOTE(wk,d)}<div data-pjday="${wk}" data-d="${d}"></div></section>`;
 // project days keep only the daily response and the one-line target: other write-in notes are removed
 const PJTRIM=h=>h.replace(/<label class="lbl" for="pn-\d+-([a-z0-9-]+)">[\s\S]*?<\/label><textarea id="pn-\d+-\1" data-note="p\d+-\1" rows="\d+"><\/textarea>/g,(m,id)=>/^(nb\d+-0|sc3)$/.test(id)?m:'');
 const PFLOW={
@@ -7025,18 +7030,18 @@ const PJLAX=[26,61,62];
 //@@ED-END
 {const sim=(t,h)=>[t,h],fin=(wk,P)=>[['Turn in your project',TURNL(wk,P)],SNAP(wk)];
  const day=(t,h,todo,help)=>({t,h,todo,help:()=>PB('Keep it simple',help)});
- const lax=(P,deliver,rules)=>{P.deliver=deliver;P.rules=rules;P.rubric=[['Every day: steps checked off and the daily response written',60,'12 points a day'],['You built it and tested it',20,'A finished project that you tried at least once'],['Snapshot card turned in',20,'Screenshot it on Day 5']];P.score='Pass or fail. Check off each day, write your daily response, and finish by Day 5.';};
+ const lax=(P,deliver,rules)=>{P.deliver=deliver;P.rules=rules;P.rubric=[['Every day: every step checked off',60,'12 points a day'],['You built it and tested it',20,'A finished project that you tried at least once'],['Snapshot card turned in',20,'Screenshot it on Day 5']];P.score='Pass or fail. Check off every step each day, and finish by Day 5.';};
 //@@ED-B
  if(PROJ.Civil&&PFLOW[23]){lax(PROJ.Civil,['Your balsa bridge, built and tested','Your 5 daily cards','Your snapshot card'],['Materials: balsa sticks and wood glue only. No tape, hot glue or string.','Use triangles: every panel of your truss should be a triangle.','The bridge has to cross the gap your teacher sets, with a spot in the middle to hang the load.','Your teacher will give you any size or weight limits.','Goggles on during load tests. Only your teacher adds the load.']);
   PFLOW[23]={u:PROJ23,g:'b',F:{},rev:{},days:[
-   day('Start','Who is in your group, and try the Bridge Builder Lab',(O,F,P,wk)=>[['Fill in your team names',TEAMF(wk)],['Read the rules',RULES(P)],sim('Try the Bridge Builder Lab: build a truss and load it until it breaks',SXINLINE('@bridge')),'Pick your truss type (Warren, Pratt, Howe or K) and sketch one side'],'Today: know your group, play with the sim, and pick a truss. Finish this by the end of class.'),
-   day('Build','Build the two sides',(O,F,P,wk)=>['Tape your sketch down and cover it with wax paper','Glue truss side 1 on the sketch','Glue truss side 2 on top of side 1 so they match'],'Today: build both sides. If you run out of time, finish them at the start of tomorrow.'),
-   day('Join','Join the sides and brace it',(O,F,P,wk)=>['Join the two sides with cross members','Add bracing on top so it cannot twist','Let the glue dry'],'Today: turn two flat sides into one bridge.'),
-   day('Test','Small test, then make it better',(O,F,P,wk)=>['Goggles on. Your teacher hangs a small load','Watch where it bends or creaks','Fix one weak spot: add a brace or a gusset'],'Today: a gentle test and one fix.'),
-   day('Finish','Final load test and turn it in',(O,F,P,wk)=>['Do your final load test with your teacher',...fin(wk,P)],'Today: finish it by the end of class.')]};}
+   day('Start','Get your team, read the rules and pick your bridge',(O,F,P,wk)=>['Our team has been picked or assigned',['I read the rules',RULES(P)],'We picked our bridge type: a Warren, Pratt, Howe or K truss',sim('We tried our bridge type in the Bridge Builder Lab',SXINLINE('@bridge'))],'Today: get your team, read the rules, pick a bridge type and try it in the lab. That is all of Day 1.'),
+   day('Build','Model it in Tinkercad, then start building',(O,F,P,wk)=>['I built a model of our bridge in Tinkercad to get a feel for how we want to build it','We started building our first bridge','We finished one structural part, like one truss side'],'Today: one quick Tinkercad model, then start the real bridge. Tape your sketch down, cover it with wax paper and glue right on top of it.'),
+   day('Test','Finish building and test it',(O,F,P,wk)=>['We finished building our bridge: both sides joined and braced','Goggles on: our teacher hung a small test load on our bridge','We found where it bent, creaked or cracked'],'Today: finish it and give it a gentle test. Only your teacher adds the load.'),
+   day('Redesign','Fix the weak spot',(O,F,P,wk)=>['We picked the one weak spot to fix first','We redesigned it: added a brace, a gusset or a stronger piece','Our bridge is ready for the final test'],'Today: change one thing at a time, so you know what helped.'),
+   day('Finish','Final load test and turn it in',(O,F,P,wk)=>['We did our final load test with our teacher',...fin(wk,P)],'Today: finish it by the end of class.')]};}
  if(PROJ.Mechanical&&PFLOW[24]){lax(PROJ.Mechanical,['Your LEGO clock, built and running','Your 5 daily cards','Your snapshot card'],['Build with the LEGO kit and the SPIKE motor from your teacher.','Use gears so the minute hand turns much slower than the motor.','Every part comes apart at the end. No glue or tape on LEGO.','Your teacher will tell you how long the test runs.']);
   PFLOW[24]={u:PROJ24,g:'c',F:{},rev:{},days:[
-   day('Start','Who is in your group, and try the LEGO Clock Lab',(O,F,P,wk)=>[['Fill in your team names',TEAMF(wk)],['Read the rules',RULES(P)],sim('Try the LEGO Clock Lab: build a gear train that turns the hands (tap 📘 Guide if you get stuck)',SXINLINE('lego',0)),'Get your LEGO kit and check the parts'],'Today: know your group, play with the sim, and get your kit. Finish this by the end of class.'),
+   day('Start','Get your team, read the rules and try the LEGO Clock Lab',(O,F,P,wk)=>['Our team has been picked or assigned',['Read the rules',RULES(P)],sim('Try the LEGO Clock Lab: build a gear train that turns the hands (tap 📘 Guide if you get stuck)',SXINLINE('lego',0)),'Get your LEGO kit and check the parts'],'Today: know your group, play with the sim, and get your kit. Finish this by the end of class.'),
    day('Build','Build the gear train',(O,F,P,wk)=>[sim('Print or open the build sheet from the LEGO Clock Lab',SXINLINE('lego',0)),'Build the gear train from the build sheet','Turn it by hand: every gear should spin freely'],'Today: build it. If you run out of time, finish it at the start of tomorrow.'),
    day('Program','Add the motor and the program',(O,F,P,wk)=>['Attach the SPIKE motor','Make the SPIKE program (in the lab: Your SPIKE program)','Run it and watch the hands move'],'Today: make it run.'),
    day('Test','Test it and make it better',(O,F,P,wk)=>['Run it and check where the minute hand lands','Fix one thing: a gear that slips, rubs or clicks','Run it again and see if it helped'],'Today: one test, one fix.'),
@@ -7045,14 +7050,14 @@ const PJLAX=[26,61,62];
 //@@ED-A
  if(PROJ.Forces&&PROJ61){lax(PROJ.Forces,['Your parachute, built and dropped','Your 5 daily cards','Your snapshot card'],['Payload: a small refillable water balloon in a cup. No padding or cushioning around the balloon.','Canopy: paper only (tissue paper or printer paper). A small spill hole is allowed.','Lines: string or thread, all tied to the cup.','Your teacher will give you any size or weight limits, and the drop height.','Only your teacher drops from up high.']);
   PFLOW[61]={u:PROJ61,g:'p',F:{},rev:{},days:[
-   day('Start','Who is in your group, and try the Parachute Lab',(O,F,P,wk)=>[['Fill in your team names',TEAMF(wk)],['Read the rules',RULES(P)],sim('Try the Egg Drop & Parachute Lab: find a canopy size that lands gently',SXINLINE('egg',2)),'Pick your canopy size and material'],'Today: know your group, play with the sim, and pick a canopy. Finish this by the end of class.'),
+   day('Start','Get your team, read the rules and try the Parachute Lab',(O,F,P,wk)=>['Our team has been picked or assigned',['Read the rules',RULES(P)],sim('Try the Egg Drop & Parachute Lab: find a canopy size that lands gently',SXINLINE('egg',2)),'Pick your canopy size and material'],'Today: know your group, play with the sim, and pick a canopy. Finish this by the end of class.'),
    day('Build','Build your parachute',(O,F,P,wk)=>['Cut out your canopy and a small spill hole','Tie on lines that are all the same length','Attach the cup and check it against your teacher’s limits'],'Today: build it. If you run out of time, finish it at the start of tomorrow.'),
    day('Test','Test drop',(O,F,P,wk)=>['Goggles on. Only your teacher drops from up high','Drop it 3 times with the small water balloon in the cup','Pick one thing to make better'],'Today: drop it and see what happens. Did the balloon survive?'),
    day('Improve','Make it better and drop it again',(O,F,P,wk)=>['Make your one change','Drop it again and see if it helped'],'Today: one change, one more test.'),
    day('Finish','Official drop and turn it in',(O,F,P,wk)=>['Do your official drop',...fin(wk,P)],'Today: finish it by the end of class.')]};}
  if(PROJ.Airplanes&&PROJ62){lax(PROJ.Airplanes,['Your best paper airplane','Your 5 daily cards','Your snapshot card'],['Use printer paper, folded from one sheet. Small cuts for flaps are OK.','Your teacher will tell you how many paper clips and how much tape you may use.','Throw from the same line every time.','Only throw when your teacher says the area is clear.']);
   PFLOW[62]={u:PROJ62,g:'a',F:{},rev:{},days:[
-   day('Start','Who is in your group, and try the test range',(O,F,P,wk)=>[['Fill in your team names',TEAMF(wk)],['Read the rules',RULES(P)],sim('Try the Paper airplane test range',`<div class="gg" data-gg="paper"></div>`),'Fold two different paper airplanes'],'Today: know your group, try the sim, and fold two planes. Finish this by the end of class.'),
+   day('Start','Get your team, read the rules and try the test range',(O,F,P,wk)=>['Our team has been picked or assigned',['Read the rules',RULES(P)],sim('Try the Paper airplane test range',`<div class="gg" data-gg="paper"></div>`),'Fold two different paper airplanes'],'Today: know your group, try the sim, and fold two planes. Finish this by the end of class.'),
    day('Test','Test flights',(O,F,P,wk)=>['Throw each plane 3 times from the same line','Pick the one that flies farther'],'Today: throw, compare, pick your best plane.'),
    day('Improve','Make it fly farther',(O,F,P,wk)=>['Change one thing: a nose clip, the back edges, or the wing tips','Throw it again and see if it helped'],'Today: one change, then test it.'),
    day('Practice','Practice your throw',(O,F,P,wk)=>['Fix anything bent or loose','Practice your throw a few times'],'Today: get ready for the official flights.'),
@@ -7060,13 +7065,13 @@ const PJLAX=[26,61,62];
  if(PROJ.Rockets&&PROJ26){lax(PROJ.Rockets,['Your bottle rocket, built and launched','Your 5 daily cards','Your snapshot card'],['Body: one 2-liter soda bottle. Never cut, heat or glue the bottle itself.','Fins and nose: cardboard, foam board or plastic, taped on.','Keep the bottom of the bottle clear so it fits the launcher.','Your teacher will give you any size or weight limits.','Goggles on. Stay behind the line. Only your teacher pumps and launches.']);
 //@@ED-END
   PFLOW[26]={u:PROJ26,g:'r',F:{},rev:{},days:[
-   day('Start','Who is in your group, and try the Bottle Rocket Lab',(O,F,P,wk)=>[['Fill in your team names',TEAMF(wk)],['Read the rules',RULES(P)],sim('Try the Rocket Lab (💧 Bottle rocket): launch a few rockets',SXINLINE('rocket','b0')),'Sketch your fins and nose cone'],'Today: know your group, play with the sim, and sketch your rocket. Finish this by the end of class.'),
+   day('Start','Get your team, read the rules and try the Bottle Rocket Lab',(O,F,P,wk)=>['Our team has been picked or assigned',['Read the rules',RULES(P)],sim('Try the Rocket Lab (💧 Bottle rocket): launch a few rockets',SXINLINE('rocket','b0')),'Sketch your fins and nose cone'],'Today: know your group, play with the sim, and sketch your rocket. Finish this by the end of class.'),
    day('Build','Build your rocket',(O,F,P,wk)=>['Cut out 3 or 4 matching fins and tape them on evenly','Make a nose cone and tape it on','Keep the bottom of the bottle clear for the launcher'],'Today: build it. If you run out of time, finish it at the start of tomorrow.'),
    day('Test','Test launch',(O,F,P,wk)=>['Goggles on. Stay behind the line. Only your teacher pumps and launches','Launch it once and watch how it flies','Pick one thing to make better'],'Today: launch it and see what happens.'),
    day('Improve','Make it better and launch again',(O,F,P,wk)=>['Make your one change','Launch it again and see if it helped'],'Today: one change, one more launch.'),
    day('Finish','Final launches and turn it in',(O,F,P,wk)=>['Do your final launches',...fin(wk,P)],'Today: finish it by the end of class.')]};}
 //@@ED-B
- FLOWX[23]=[['Start','🚀'],['Build','🔧'],['Join','🧩'],['Test','🧪'],['Finish','🏁']];
+ FLOWX[23]=[['Start','🚀'],['Build','🔧'],['Test','🧪'],['Redesign','🔁'],['Finish','🏁']];
  FLOWX[24]=[['Start','🚀'],['Build','🔧'],['Program','💻'],['Test','🧪'],['Finish','🏁']];
  FLOWX[26]=[['Start','🚀'],['Build','🔧'],['Test','🧪'],['Improve','🔁'],['Finish','🏁']];}
 //@@ED-A
@@ -7100,12 +7105,12 @@ function pjCardHTML(wk){const u=UNITS.find(x=>x.wk===wk)||PFLOW[wk].u,sc=SECT.fi
  const t=k=>pjTxt(`t${wk}_${k}`),mem=[1,2,3,4,5,6].map(i=>[t('m'+i)]).filter(x=>x[0]);
  const qst=d=>{const k=`w${wk}d${d}`,dq=u.qs.filter(q=>q.d===d);if(!dq.length)return null;const n=dq.filter(q=>S.q[q.id]&&S.q[q.id].done).length;if(n===dq.length&&!failed(k))return {ok:1,txt:`✓ 100% · attempt ${tries(k)}`};return {ok:0,txt:failed(k)?'Needs a retry':`${n} of ${dq.length} done`};};
  let daysDone=0;
- const days=D.map((x,k)=>{const d=k+1,c=x.ck.filter(z=>S.chk&&S.chk[z[0]]).length,q=qst(d),nb=NBQ[d].map((l,j)=>[l,nt(`p${wk}-nb${d}-${j}`)]),done=c===x.ck.length&&(!q||q.ok)&&nb.every(z=>z[1]);if(done)daysDone++;
+ const days=D.map((x,k)=>{const d=k+1,c=x.ck.filter(z=>S.chk&&S.chk[z[0]]).length,q=qst(d),nb=NBQ[d].map((l,j)=>[l,nt(`p${wk}-nb${d}-${j}`)]),done=c===x.ck.length&&(!q||q.ok)&&(PJLAX.includes(wk)||nb.every(z=>z[1]));if(done)daysDone++;
   const rv=revOf(wk)[d]?[1,2].map(i=>REVF.map((_,j)=>pjTxt(`v${wk}_${revOf(wk)[d]}_${i}_${j}`))).filter(r=>r.some(Boolean)):[];
   return `<div class="pjc-day${done?' done':''}"><div class="pjc-dh"><b>Day ${d} · ${flowOf(wk)[k][1]} ${flowOf(wk)[k][0]}</b><span>${done?'✓ Complete':'In progress'}</span></div>
   <div class="pjc-tags"><span class="pjc-tag${c===x.ck.length&&c?' ok':''}">Checklist ${c} of ${x.ck.length}</span>${q?`<span class="pjc-tag${q.ok?' ok':''}">Quick check: ${q.txt}</span>`:''}</div>
   <ul class="pjc-ck">${x.ck.map(z=>`<li class="${S.chk&&S.chk[z[0]]?'y':'n'}">${S.chk&&S.chk[z[0]]?'✓':'○'} ${z[1]}</li>`).join('')}</ul>
-  <dl class="pjc-nt">${nb.concat(x.nt.map(z=>[z[1],nt(z[0])])).map(z=>`<dt>${z[0]}</dt><dd>${val(z[1])}</dd>`).join('')}</dl>
+  <dl class="pjc-nt">${(PJLAX.includes(wk)?[]:nb).concat(x.nt.map(z=>[z[1],nt(z[0])])).map(z=>`<dt>${z[0]}</dt><dd>${val(z[1])}</dd>`).join('')}</dl>
   ${revOf(wk)[d]?`<div class="pjc-rv"><b>Revision log, round ${revOf(wk)[d]}</b>${rv.length?rv.map((r,i)=>`<dl class="pjc-nt">${r.map((v,j)=>`<dt>Change ${i+1} · ${REVF[j]}</dt><dd>${v?esc(v):'—'}</dd>`).join('')}</dl>`).join(''):`<p>${em}</p>`}</div>`:''}</div>`;}).join('');
  const sc4=[1,2,3,4].map(i=>nt(`p${wk}-sc${i}`)),scL=['Problem','Criteria','Target','Not in scope'];
  const turned=P.deliver.map((x,k)=>[x,!!(S.chk&&S.chk[`pf${wk}-${k}`])]);
@@ -7114,11 +7119,11 @@ function pjCardHTML(wk){const u=UNITS.find(x=>x.wk===wk)||PFLOW[wk].u,sc=SECT.fi
  <div class="sc-head"><h3>${P.icon} ${P.name}</h3><span>Chapter ${ci+1} · ${sc.n} · project snapshot</span></div>
  <div class="sc-body">
   <div class="sc-row"><div class="sc-field"><label for="nameIn-pj${wk}">Name</label><input type="text" id="nameIn-pj${wk}" class="nameIn" placeholder="Type your name" value="${esc(S.name)}" autocomplete="name"></div>
-   <div class="sc-field"><span class="lbl">Team</span><span class="val"><b>${t('name')?esc(t('name')):em}</b>${t('per')?` · Period ${esc(t('per'))}`:''}</span></div>
+   ${PJLAX.includes(wk)?'':`<div class="sc-field"><span class="lbl">Team</span><span class="val"><b>${t('name')?esc(t('name')):em}</b>${t('per')?` · Period ${esc(t('per'))}`:''}</span></div>`}
    <div class="sc-field"><span class="lbl">Date and time</span><span class="val">${stampTime()}</span></div>
    <div class="sc-field"><span class="lbl">Days complete</span><span class="val"><b>${daysDone} of ${D.length}</b></span></div>
    <div class="sc-field"><span class="lbl">Code</span><span class="code">${code}-${String(wk)}${daysDone}</span></div></div>
-  <div class="pjc-sec"><h4>👥 Team members</h4>${mem.length?`<div class="pjc-mem">${mem.map(m=>`<span><b>${m[0]?esc(m[0]):'—'}</b></span>`).join('')}</div>`:`<p>${em}: fill in “Your team” on Day 1.</p>`}</div>
+  ${PJLAX.includes(wk)?'':`<div class="pjc-sec"><h4>👥 Team members</h4>${mem.length?`<div class="pjc-mem">${mem.map(m=>`<span><b>${m[0]?esc(m[0]):'—'}</b></span>`).join('')}</div>`:`<p>${em}: fill in “Your team” on Day 1.</p>`}</div>`}
   ${PJLAX.includes(wk)?'':`<div class="pjc-sec"><h4>🎯 Scope</h4><dl class="pjc-nt">${sc4.map((v,i)=>i===2?`<dt>${scL[i]}</dt><dd>${val(v)}</dd>`:'').join('')}</dl></div>`}
   <div class="pjc-sec"><h4>📅 Day by day</h4><div class="pjc-days">${days}</div></div>
   ${PJLAX.includes(wk)?'':`<div class="pjc-sec"><h4>📊 Data and math</h4><div class="pjc-data">${pjSummary(PFLOW[wk].g)}</div></div>`}
@@ -7127,12 +7132,12 @@ function pjCardHTML(wk){const u=UNITS.find(x=>x.wk===wk)||PFLOW[wk].u,sc=SECT.fi
   <p class="cap">Take a screenshot of this card for your Canvas document. If it is too tall for one screenshot, tap Save as image.</p>
  </div></section>`;}
 function pjDayCardHTML(wk,d){const u=UNITS.find(x=>x.wk===wk)||(PFLOW[wk]&&PFLOW[wk].u);if(!u)return '';const day=(PJDAY[wk]||[])[d-1]||{ck:[]},ck=day.ck,c=ck.filter(z=>S.chk&&S.chk[z[0]]).length,nb=((S.notes&&S.notes[`p${wk}-nb${d}-0`])||'').trim(),ci=pjTxt(`pci${wk}_${d}`),wd=pjTxt(`pcw${wk}_${d}`);
- const miss=[c<ck.length?`${ck.length-c} step${ck.length-c>1?'s':''} to check off`:'',nb?'':'today’s response'].filter(Boolean),done=!miss.length,k=`p${wk}d${d}`,code=hash4(JSON.stringify([S.name,wk,d,c,nb.length,ci,wd]));
+ const miss=[c<ck.length?`${ck.length-c} step${ck.length-c>1?'s':''} to check off`:'',nb||PJLAX.includes(wk)?'':'today’s response'].filter(Boolean),done=!miss.length,k=`p${wk}d${d}`,code=hash4(JSON.stringify([S.name,wk,d,c,nb.length,ci,wd]));
  const t=(u.days[d-1]&&u.days[d-1].t)||'';
  return `<section class="sub-card pjdaycard${done?'':' pjdc-wait'}" aria-label="Day ${d} completion card"><div class="sc-head"><h3>Day ${d} · ${esc(t)}</h3>${done?'<span class="stamp">COMPLETE!</span>':''}<span>${esc(u.title||u.name||'')}</span></div><div class="sc-body">
   <div class="sc-row"><div class="sc-field"><label for="nameIn-pd${wk}-${d}">Name</label><input type="text" id="nameIn-pd${wk}-${d}" class="nameIn" placeholder="Type your name" value="${esc(S.name)}" autocomplete="name"></div><div class="sc-field"><span class="lbl">Date and time</span><span class="val clock">${stampTime()}</span></div></div>
   <div class="sc-row"><div class="sc-field"><span class="lbl">Steps done</span><span class="val"><b>${c} of ${ck.length}</b></span></div><div class="sc-field"><span class="lbl">Code</span><span class="code">${code}-${wk}${d}</span></div></div>
-  <div class="fbline"><b>Response:</b> ${nb?esc(nb.length>220?nb.slice(0,220)+'…':nb):'—'}</div>
+  ${PJLAX.includes(wk)?'':`<div class="fbline"><b>Response:</b> ${nb?esc(nb.length>220?nb.slice(0,220)+'…':nb):'—'}</div>`}
   <p class="cap">${done?'Take a screenshot of this card for your Canvas document.':'Not complete yet. Still to do: '+miss.join(', ')+'.'}</p></div></section>`;}
 function pjCardsRefresh(){document.querySelectorAll('#sheet [data-pjday]').forEach(el=>{if(el.contains(document.activeElement))return;el.innerHTML=pjDayCardHTML(+el.dataset.pjday,+el.dataset.d);});document.querySelectorAll('#sheet [data-pjcard]').forEach(el=>{if(el.contains(document.activeElement))return;el.innerHTML=pjCardHTML(+el.dataset.pjcard);});
  document.querySelectorAll('#sheet [data-pjwrap]').forEach(w=>{const p=w.parentNode;if(p&&p.lastElementChild!==w)p.appendChild(w);});}
@@ -14748,14 +14753,19 @@ function verTab(u,d){const vs=u.days.map((_,k)=>k+1).filter(k=>k>=u.verFrom),don
  const b=document.createElement('button');b.className='dtab'+(nd===vs.length?' done':'');b.role='tab';b.setAttribute('aria-selected',d>=u.verFrom);
  b.innerHTML=`<b>Practice final</b><span>A, B and C</span><small>${nd} of ${vs.length} done</small>`;
  b.onclick=()=>{keepAt('#daytabs',()=>{S.day=d>=u.verFrom?d:(vs.find(x=>!done(x))||u.verFrom);save();render();});};return b;}
+// ---- days with no questions (Tinkercad weeks and project weeks) count as done when every box is checked ----
+function ckDay(u,d){if(!u||u.qs.some(q=>q.d===d))return null;
+ if(PJDAY[u.wk]&&PJLAX.includes(u.wk)){const ck=((PJDAY[u.wk][d-1])||{ck:[]}).ck;if(!ck.length)return null;return {n:ck.filter(z=>S.chk&&S.chk[z[0]]).length,of:ck.length,at:(S.ckAt||{})[`w${u.wk}d${d}`]};}
+ let L=null;try{L=tckItems(u,d);}catch(e){}if(L){const r=(S.tck||{})[`tc${u.wk}d${d}`]||{c:[]};return {n:L.filter((_,i)=>r.c[i]).length,of:L.length,at:r.e};}
+ return null;}
 function renderDayTabs(u){
   const el=document.getElementById('daytabs'); if(!el) return; const d=S.day||1; el.innerHTML='';
   const ci=SECT.findIndex(x=>x.ids.includes(u.wk)), cr=document.getElementById('crumb');
   const sg=sgOf(u.wk);
   if(cr) cr.innerHTML=`${isEx(u.wk)?`<span>${u.title}</span>`:`<span>Chapter ${ci+1} · ${SECT[ci].n}</span><i>›</i><span>${sg?sg.t:u.title}</span>`}<i>›</i><b>${u.named||u.pw?'':'Lesson '}${u.dn(d)} · ${u.days[d-1].t}</b>`;
-  (sg?sgMem(u.wk):[u]).forEach(m=>m.days.forEach((x,k)=>{if(m.verFrom&&k+1>m.verFrom)return;if(m.verFrom&&k+1===m.verFrom){el.appendChild(verTab(m,d));return;}const dq=m.qs.filter(q=>q.d===k+1), n=dq.filter(q=>S.q[q.id]&&S.q[q.id].done).length;
-    const b=document.createElement('button'); b.className='dtab'+(dq.length&&n===dq.length?' done':''); b.role='tab'; b.setAttribute('aria-selected',m===u&&d===k+1);
-    if(!m.named){b.title=x.t;b.setAttribute('aria-label',`${m.pw?'':'Lesson '}${m.dn(k+1)}: ${x.t}`);}b.innerHTML=`<b>${m.dn(k+1)}</b><span>${sg&&x.um?x.t.replace(/^Section mastery: /,'Mastery: '):(x.sh||x.t)}</span>${dq.length&&n===dq.length?'<small>✓ Done</small>':''}`;
+  (sg?sgMem(u.wk):[u]).forEach(m=>m.days.forEach((x,k)=>{if(m.verFrom&&k+1>m.verFrom)return;if(m.verFrom&&k+1===m.verFrom){el.appendChild(verTab(m,d));return;}const dq=m.qs.filter(q=>q.d===k+1), n=dq.filter(q=>S.q[q.id]&&S.q[q.id].done).length, cdy=ckDay(m,k+1), okd=dq.length?n===dq.length:!!(cdy&&cdy.n===cdy.of);
+    const b=document.createElement('button'); b.className='dtab'+(okd?' done':''); b.role='tab'; b.setAttribute('aria-selected',m===u&&d===k+1);
+    if(!m.named){b.title=x.t;b.setAttribute('aria-label',`${m.pw?'':'Lesson '}${m.dn(k+1)}: ${x.t}`);}b.innerHTML=`<b>${m.dn(k+1)}</b><span>${sg&&x.um?x.t.replace(/^Section mastery: /,'Mastery: '):(x.sh||x.t)}</span>${okd?'<small>✓ Done</small>':''}`;
     b.onclick=()=>{keepAt('#daytabs',()=>{S.tab=m.id;S.day=k+1;save();render();});}; if(k===0&&sg&&(m.pw||m.named)){const h=document.createElement('div');h.className='dtrow';h.textContent=m.pw?(/^Project week: /.test(m.title)?'⭐ '+m.title:((PROJ[SECT[ci].n]||{}).pt?'⭐ Tinkercad week: ':'⭐ Project week: ')+(PROJ[SECT[ci].n]||{}).name):'📝 Test week: '+m.title;el.appendChild(h);} el.appendChild(b);}));
 }
 function dayFinished(u,d){if(S.teacher)return true;const dq=u.qs.filter(q=>q.d===d);if(!dq.length)return true;return (dq.every(q=>S.q[q.id]&&S.q[q.id].done)&&S.fb&&S.fb[`w${u.wk}d${d}`]!==undefined)||bestOf(u,d)!==null;}
@@ -14849,7 +14859,7 @@ function renderUnit(u,i){
   sheet.innerHTML=`${teacherBar()}${saveNag()}${simDock(u)}<div class="daytabs" id="daytabs" role="tablist" aria-label="Lessons in this section"></div>
     <div class="viewnav" role="tablist" aria-label="Part of this lesson" style="--vn:${(dq.length||asg?1:0)+(rv?1:0)+1}${(dq.length||rv||asg)&&!ex?'':';display:none'}">${rv?`<button type="button" class="vbtn" role="tab" aria-selected="${v==='rev'}" data-view="rev">Review of yesterday</button>`:''}<button type="button" class="vbtn" role="tab" aria-selected="${v==='learn'}" data-view="learn">${u.dn(d)} ${u.named?(dq.length?'Instructions':'Games'):isTest(u,d)?'Instructions':isChExam(u,d)?(u.days[d-1].lm||'Study'):'Learning material'}</button>${dq.length?`<button type="button" class="vbtn" role="tab" aria-selected="${v==='qs'}" data-view="qs">${u.dn(d)} ${isTest(u,d)?'Unit test':u.days[d-1].lq||(u.named||isChExam(u,d)?'Practice test':'Questions')} <small id="vCount">${nd}/${dq.length}</small></button>`:''}${asg?`<button type="button" class="vbtn" role="tab" aria-selected="${v==='asg'}" data-view="asg">${u.dn(d)} Today’s assignment</button>`:''}</div>
     ${v==='rev'?`<section class="lesson">${rv}</section>
-    <div class="nextrow" style="justify-content:flex-end;margin-top:16px"><button type="button" class="btn" data-view="learn">Go to the learning material →</button></div>`:v==='asg'?`<section class="lesson">${asg}${TCK(u,d)}</section><div id="navWrap" style="margin-top:16px">${navRow(i,d)}</div>`:v==='learn'?`<section class="lesson">${projHTML(u,d,'top')}${dd.html}${d===2&&u.wk===21?CONV():''}${u.pw&&u.wk===28?TCK(u,d):''}</section>
+    <div class="nextrow" style="justify-content:flex-end;margin-top:16px"><button type="button" class="btn" data-view="learn">Go to the learning material →</button></div>`:v==='asg'?`<section class="lesson">${asg}${TCK(u,d)}</section><div id="navWrap" style="margin-top:16px">${navRow(i,d)}</div>`:v==='learn'?`<section class="lesson">${projHTML(u,d,'top')}${dd.html}${d===2&&u.wk===21?CONV():''}${u.pw&&(u.wk===28||u.wk===25)?TCK(u,d):''}</section>
     ${asg&&!dq.length?`<div class="nextrow" style="justify-content:flex-end;margin-top:16px"><button type="button" class="btn" data-view="asg">Go to today’s assignment →</button></div>`:dq.length?`<div class="nextrow" style="justify-content:flex-end;margin-top:16px"><button type="button" class="btn" data-view="qs">${isTest(u,d)?'Start the unit test →':(u.days[d-1].ls||(u.days[d-1].lq?`Start the ${u.days[d-1].lq.toLowerCase()} →`:'')||(u.named||isChExam(u,d)?'Start the practice test →':'Go to the questions →'))}</button></div>`:`${d===(u.afterDay||5)&&u.after?u.after():''}<div id="navWrap" style="margin-top:16px">${navRow(i,d)}</div>`}`:`
     ${ex?verPick(u,d):''}<div class="setHead"><h2>${dd.qt}</h2><span class="eyebrow"><span id="setCount">${dq.filter(q=>S.q[q.id]&&S.q[q.id].done).length} of ${dq.length} done</span> · <span class="tmr" data-k="w${u.wk}d${d}"></span></span></div>
     ${scoreDay(u,d)?`<p class="mastery"><b>Scored.</b> Each question gets one answer, so check your work before you submit it. Your score is the percent you get right, and it shows on your completion card.</p>`:''}<details class="mastery"${scoreDay(u,d)?' style="display:none"':''}><summary><b>100% to pass</b><span>· 1 free miss · unlimited hints</span>${att(`w${u.wk}d${d}`)?`<span>· attempt ${att(`w${u.wk}d${d}`)+1}</span>`:''}<span class="mmore">Rules</span></summary><div>You get <b>one free miss</b> per attempt: if you miss a question, you can try that question again. A second miss ends the attempt, and you start the lesson again with the questions shuffled and new numbers. If your answer is off only by a unit slip (the decimal point is in the wrong place, or you forgot to change mA to A or minutes to hours), you get a sanity-check warning that doesn’t count as a miss. Hints are unlimited: open them as many times as you want on every problem, and take your time.</div></details>
@@ -14908,7 +14918,7 @@ function doneHTML(u,i,d){
 }
 // ---- Tinkercad days: check off each design you built. The timer starts at your first check. When every box is checked,
 //      a completion card appears to screenshot for Canvas, next to your Tinkercad screenshots. ----
-function tckItems(u,d){const dd=u.days[d-1];let h='';try{h=(u.pw&&u.wk===28?dd.html:dd.asg)||'';}catch(e){}if(!/Tinkercad/.test(h))return null;
+function tckItems(u,d){const dd=u.days[d-1];let h='';try{h=(u.pw&&(u.wk===28||u.wk===25)?dd.html:dd.asg)||'';}catch(e){}if(!/Tinkercad/.test(h))return null;
  const t=document.createElement('template');t.innerHTML=h;const L=[...t.content.querySelectorAll('.tcd h3')].map(x=>x.textContent.trim()).filter(Boolean);
  return L.length?L:['Today’s Tinkercad model'];}
 function TCK(u,d){const L=tckItems(u,d);if(!L)return '';return `<div id="tckwrap" data-tu="${u.id}" data-td="${d}">${tckHTML(u,d,L)}</div>`;}
@@ -14925,7 +14935,7 @@ function tckHTML(u,d,L){const k=`tc${u.wk}d${d}`;S.tck=S.tck||{};const r=S.tck[k
   <div class="chips mini">${L.map(t=>`<span class="chip ok">${esc(t)} ✓</span>`).join('')}</div>
   <p class="cap">Take a screenshot of this card and add it to your Canvas document with your Tinkercad screenshots. The time starts at your first check, so it is close to, not exactly, your build time.</p></div></section>`;}
 document.addEventListener('change',e=>{const b=e.target.closest('[data-tck]');if(!b)return;const w=b.closest('#tckwrap');if(!w)return;const u=UNITS.find(x=>x.id===w.dataset.tu),d=+w.dataset.td,L=tckItems(u,d),k=`tc${u.wk}d${d}`;
- S.tck=S.tck||{};const r=S.tck[k]||(S.tck[k]={c:[]});r.c[+b.dataset.tck]=b.checked;const now=Date.now();if(!r.s&&b.checked)r.s=now;const all=L.every((_,i)=>r.c[i]);r.e=all?(r.e||now):0;save();w.innerHTML=tckHTML(u,d,L);});
+ S.tck=S.tck||{};const r=S.tck[k]||(S.tck[k]={c:[]});r.c[+b.dataset.tck]=b.checked;const now=Date.now();if(!r.s&&b.checked)r.s=now;const all=L.every((_,i)=>r.c[i]);r.e=all?(r.e||now):0;save();w.innerHTML=tckHTML(u,d,L);try{renderDayTabs(UNITS.find(x=>x.id===S.tab)||u);}catch(e){}});
 setInterval(()=>{const w=document.getElementById('tckwrap');if(!w)return;const u=UNITS.find(x=>x.id===w.dataset.tu);if(!u)return;const r=(S.tck||{})[`tc${u.wk}d${w.dataset.td}`];const el=w.querySelector('.tmr2');if(el&&r&&r.s&&!r.e)el.textContent='⏱ '+mmss(Date.now()-r.s);},1000);
 function refreshCard(){
   const el=document.getElementById('doneArea'); if(!el) return;
@@ -15070,7 +15080,7 @@ function renderHelp(){const sheet=document.getElementById('sheet'),cr=document.g
  ${sec('Completion cards and Canvas',['When you finish, answer the quick feedback question, and your completion card appears.','Screenshot the card and add it to your Canvas document. The code on it proves the card is yours.','Use the feedback box to report anything confusing or wrong. Your teacher reads it.'])}
 //@@ED-B
  ${sec('Section mastery and exams',['Each section ends with a <b>section mastery</b> lesson that reviews that section and has a 30-question <b>section mastery check</b>. Questions are mostly vocabulary and big ideas, with a little math, and every question is multiple choice with unlimited hints. There are three <b>exams</b> on paper in class: Exam 1 (Intro and Civil) at the end of Civil, Exam 2 (Mechanical and Electrical) at the end of Electrical, and Exam 3 (Aerospace, Chemical and Nuclear) at the end of Nuclear. Each one has a <b>test week</b> first: 3 prep days with flashcards, matching, games and 2 practice exams, then the test day. The course ends with a 10-day <b>final project</b>: teams design, 3D print and present a tricycle robot.','Section mastery checks, practice exams and practice finals are scored: one answer per question, and your score is the percent you get right.','Use the <b>Study</b> tab first: flashcards, matching, fill in the blank, and mini quizzes.','You can take them again with new numbers, and your best score is kept.'])}
- ${sec('Projects',['Civil, Mechanical and Aerospace each end with a project week: a balsa bridge, a LEGO clock and a water bottle rocket. They are pass or fail and kept simple: who is in your group, a sim to try, then build, test, make one thing better and finish.','Each project day lists what to do. Check off each step, then write a short response (2 to 4 sentences) about what your team got done.','There are no job titles: everyone takes a turn at every task.','On Day 5, your <b>project snapshot card</b> shows your team and your days. Screenshot it (or save it as an image) for Canvas.','The final project is a 3D-printed tricycle robot: cardboard prototypes, a Tinkercad model, a printed build, a driving day just for fun, and a 6-slide presentation. Build 30 points, presentation 30, cardboard prototype 20, Tinkercad model 20.'])}
+ ${sec('Projects',['Civil, Mechanical and Aerospace each end with a project week: a balsa bridge, a LEGO clock and a water bottle rocket. They are pass or fail and kept simple: who is in your group, a sim to try, then build, test, make one thing better and finish.','Each project day lists what to do. Check off each step when your team finishes it. There is nothing to write.','There are no job titles: everyone takes a turn at every task.','On Day 5, your <b>project snapshot card</b> shows every day you checked off. Screenshot it (or save it as an image) for Canvas.','The final project is a 3D-printed tricycle robot: cardboard prototypes, a Tinkercad model, a printed build, a driving day just for fun, and a 6-slide presentation. Build 30 points, presentation 30, cardboard prototype 20, Tinkercad model 20.'])}
 //@@ED-A
  ${sec('Section mastery and exams',['Each section ends with a <b>section mastery</b> lesson that reviews that section and has a 30-question <b>section mastery check</b>. The course starts with two weeks of Intro (the second is a Tinkercad 3D modeling week), then four days each on Civil, Mechanical, Electrical, Chemical and Nuclear engineering, each tied to flight and spaceflight. Civil and Electrical each spend 3 days on lessons and the fourth day building in Tinkercad. Then it turns to aerospace: Forces, Airplanes, Helicopters, Rockets and Orbits. Forces, Airplanes and Rockets each have a week of lessons and a project week. There are three <b>exams</b> on paper in class: Exam 1 (Intro through Nuclear) at the end of Nuclear, Exam 2 (Forces and Airplanes) at the end of Airplanes, and Exam 3 (Helicopters, Rockets and Orbits) at the end of Orbits. Each one has a <b>test week</b> first: 3 prep days with flashcards, games and 2 practice exams, then the test day. The course ends with a 10-day <b>final project</b>: teams design, 3D print, test, improve and launch a water rocket.','Section mastery checks, practice exams and practice finals are scored: one answer per question, and your score is the percent you get right.','Use the <b>Study</b> tab first: flashcards, matching, fill in the blank, and mini quizzes.','You can take them again with new numbers, and your best score is kept.'])}
  ${sec('Projects',['Forces, Airplanes and Rockets each have a project: a payload parachute, a paper airplane and a standard water bottle rocket. Each chapter ends with a project week that walks you through it.','The final project is a 3D-printed water rocket: cardboard prototypes, a Tinkercad nose cone and fin can, a 3D-printed build, a launch day just for fun, and a 6-slide presentation. Build 30 points, presentation 30, cardboard prototype 20, Tinkercad model 20.','Every project week runs the same 5 days: Day 1 define the scope and start, Day 2 finalize, Day 3 test, then revise, Day 4 revise again, Day 5 final test and complete.','Each project day has a checklist, an engineering notebook and data forms. The math is done for you as you type.','On Day 5, your <b>project snapshot card</b> compiles your team, scope, notes, revisions and data. Screenshot it (or save it as an image) for Canvas. The rubric shows exactly how the project is graded.'])}
@@ -15085,7 +15095,7 @@ function renderProgress(){
   if(cr)cr.innerHTML='<b>My progress</b>';
   let all=0,done=0;
   const rows=SECT.map((sc,ci)=>{const us=sc.ids.map(w=>UNITS.find(x=>x.wk===w)).filter(Boolean);let cd=0,ct=0;
-    const tr=us.flatMap(u=>{const ui=UNITS.indexOf(u);return u.days.map((x,k)=>{const d=k+1,dq=u.qs.filter(q=>q.d===d);if(!dq.length)return '';ct++;all++;
+    const tr=us.flatMap(u=>{const ui=UNITS.indexOf(u);return u.days.map((x,k)=>{const d=k+1,dq=u.qs.filter(q=>q.d===d);if(!dq.length){const cy=ckDay(u,d);if(!cy)return '';ct++;all++;const fn=cy.n===cy.of;if(fn){cd++;done++;}return `<tr><td><button type="button" class="pglink" data-pgo="${ui},${d}">${u.dn(d)}</button></td><td>${x.t}<small>${u.title}</small></td><td>${fn?'<span class="pg ok">Done</span>':cy.n?`<span class="pg mid">${cy.n} of ${cy.of}</span>`:'<span class="pg no">Not started</span>'}</td><td>${fn?'✓':'—'}</td><td>${fn&&cy.at?new Date(cy.at).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'—'}</td><td>—</td></tr>`;}ct++;all++;
       const n=dq.filter(q=>S.q[q.id]&&S.q[q.id].done).length,fin=n===dq.length&&S.fb&&S.fb[`w${u.wk}d${d}`]!==undefined,sc2=scoreDay(u,d),best=bestOf(u,d);
       if(fin||best!==null){cd++;done++;}
       const status=fin?'<span class="pg ok">Done</span>':n?`<span class="pg mid">${n} of ${dq.length}</span>`:best!==null?'<span class="pg mid">Retaking</span>':'<span class="pg no">Not started</span>';
@@ -15102,8 +15112,8 @@ function renderProgress(){
   sheet.innerHTML=`<section class="lesson"><span class="eyebrow">Aerospace Engineering · progress report</span><h2>My progress</h2>
 //@@ED-END
    <div class="pgtop"><div class="sc-field"><label for="nameIn-pg">Name</label><input type="text" id="nameIn-pg" class="nameIn" placeholder="Type your name" value="${esc(S.name)}" autocomplete="name"></div>
-   <div class="pgsum"><b>${done} of ${all}</b> graded lessons done <div class="pgbar"><i style="width:${all?Math.round(100*done/all):0}%"></i></div></div></div>
-   <p class="cap">Every lesson with questions is listed here, with its score, when you finished it, and its completion code. Screenshot one chapter at a time for Canvas, or print this page. Tap a lesson number to go to it.</p>
+   <div class="pgsum"><b>${done} of ${all}</b> lessons and project days done <div class="pgbar"><i style="width:${all?Math.round(100*done/all):0}%"></i></div></div></div>
+   <p class="cap">Every lesson and checklist day is listed here, with its score, when you finished it, and its completion code. Screenshot one chapter at a time for Canvas, or print this page. Tap a lesson number to go to it.</p>
    ${saveBlock()}<div class="nextrow" style="justify-content:flex-start;gap:10px;flex-wrap:wrap"><button type="button" class="btn ghost" data-pgprint>Print or save as PDF</button><button type="button" class="btn ghost" data-pgback>← Back to my lessons</button></div>
    ${rows}<p class="cap">Report made ${stampTime()}.</p>${S.teacher?teacherBox():''}</section>`;
 }
@@ -15386,7 +15396,7 @@ function initFig(){document.querySelectorAll('[data-fig]').forEach(el=>{const id
   up();});}
 
 document.addEventListener('click',e=>{const vw=e.target.closest('[data-view]');if(vw){const inNav=!!vw.closest('.viewnav');if(inNav)keepAt('.viewnav',()=>{S.view=vw.dataset.view;save();render();});else{S.view=vw.dataset.view;save();render();const vn=document.querySelector('.viewnav');if(vn){const y=vn.getBoundingClientRect().top;if(y<0||y>innerHeight*0.6)window.scrollBy({top:y-12,behavior:'instant'});}}return;}const g=e.target.closest('[data-go]');if(g){const [ti,td]=g.dataset.go.split(',').map(Number);S.tab=UNITS[ti].id;S.day=td;save();render();toLesson();return;}const n=e.target.closest('[data-nav]');if(n){S.day=+n.dataset.nav;save();render();toLesson();}});
-document.addEventListener('change',e=>{const c=e.target.closest('[data-chk]');if(c){S.chk=S.chk||{};S.chk[c.dataset.chk]=c.checked;save();}});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-chk]');if(c){S.chk=S.chk||{};S.chk[c.dataset.chk]=c.checked;const mm=/^p(\d+)-td(\d+)-/.exec(c.dataset.chk);if(mm){const cu=UNITS.find(z=>z.wk===+mm[1]),cy=cu&&ckDay(cu,+mm[2]),kk='w'+mm[1]+'d'+mm[2];S.ckAt=S.ckAt||{};if(cy&&cy.n===cy.of){if(!S.ckAt[kk])S.ckAt[kk]=Date.now();}else delete S.ckAt[kk];try{renderDayTabs(UNITS.find(z=>z.id===S.tab)||cu);}catch(e){}}save();}});
 document.addEventListener('input',e=>{const t=e.target.closest('[data-note]');if(t){S.notes=S.notes||{};S.notes[t.dataset.note]=t.value;save();}});
 (function(){const B=document.getElementById('calcBtn'),P=document.getElementById('calc'),I=document.getElementById('calcIn'),H=document.getElementById('calcHist'),HD=document.getElementById('calcHd'),KS=document.getElementById('calcKeys'),K='be-calc';
  let ans=0,fresh=false;
@@ -17483,6 +17493,15 @@ function core(){
    (u.qs||[]).forEach(function(qq){var o=S.q[qq.id];if(o&&o.rl)return;if(o&&S.rlBackup[qq.id]===undefined)S.rlBackup[qq.id]=o;S.q[qq.id]={done:true,how:'given',rl:1,at:Date.now()};if(S.fail)delete S.fail[qq.id]});
    (u.days||[]).forEach(function(_,i){var fk='w'+u.wk+'d'+(i+1);if(S.fb[fk]===undefined)S.fb[fk]='Marked complete when the next section opened.'})});
   S.rlDone=upTo;try{save()}catch(e){}}
+ /* Tinkercad and project days in those sections: every box checked (once per release, also for students who opened this link before) */
+ if((S.rlPj||0)<upTo){var now=Date.now();S.tck=S.tck||{};S.chk=S.chk||{};S.ckAt=S.ckAt||{};
+  UNITS.forEach(function(u){var k=secOf(u);if(k<0||k>=upTo)return;
+   (u.days||[]).forEach(function(_,i){var d=i+1;if((u.qs||[]).some(function(qq){return qq.d===d}))return;
+    var L=null;try{L=(typeof tckItems==='function')?tckItems(u,d):null}catch(e){}
+    if(L){var tk='tc'+u.wk+'d'+d,r=S.tck[tk]||{c:[]};if(!L.every(function(_,j){return r.c[j]}))S.tck[tk]={c:L.map(function(){return true}),s:r.s||now,e:r.e||now,rl:1}}
+    try{if(typeof PJDAY!=='undefined'&&PJDAY[u.wk]&&PJDAY[u.wk][i]){PJDAY[u.wk][i].ck.forEach(function(z){S.chk[z[0]]=true});S.ckAt['w'+u.wk+'d'+d]=S.ckAt['w'+u.wk+'d'+d]||now}}catch(e){}});
+   try{if(typeof PJDAY!=='undefined'&&PJDAY[u.wk]){var sc=SECT[k],P=(typeof PROJW!=='undefined'&&PROJW[u.wk])||(sc&&PROJ[sc.n]);if(P&&P.wk===u.wk&&P.deliver)P.deliver.forEach(function(_,j){S.chk['pf'+u.wk+'-'+j]=true})}}catch(e){}});
+  S.rlPj=upTo;try{save()}catch(e){}}
  if(ALL){try{render()}catch(e){}return true}
 
  /* which chapter-bar button belongs to which section: draw the bar once per unit and see which button lights up */
