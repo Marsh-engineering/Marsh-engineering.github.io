@@ -178,16 +178,24 @@ bars.forEach(function(bar){
  knob.addEventListener('pointerup',end);knob.addEventListener('pointercancel',end);knob.addEventListener('lostpointercapture',end);
  knob.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false})});
 sync();});})();</script>
-<script>/* A small full-screen button in the top corner (no prompt, nothing else). Swiping to scroll may still drop an iPad out of full screen: that is the iPad's own gesture. */
+<script>/* A small full-screen button in the top corner (no prompt, nothing else). It matches the page's colors, shows "Full screen" when you point at it,
+   and the page fades in gently when it switches. Swiping to scroll may still drop an iPad out of full screen: that is the iPad's own gesture. */
 (function(){var D=document,R=D.documentElement;
 var fsEl=function(){return D.fullscreenElement||D.webkitFullscreenElement};
 var can=function(){return !!(R.requestFullscreen||R.webkitRequestFullscreen)&&!!(D.fullscreenEnabled||D.webkitFullscreenEnabled)};
 D.addEventListener('DOMContentLoaded',function(){if(!can())return;
- var st=D.createElement('style');st.textContent='#edfsb{position:fixed;top:max(6px,env(safe-area-inset-top,0px));right:max(6px,env(safe-area-inset-right,0px));z-index:900;width:32px;height:32px;padding:0;border-radius:9px;border:1px solid rgba(100,116,139,.35);background:rgba(255,255,255,.7);color:#334155;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.75;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#edfsb:hover{opacity:1}#edfsb svg{width:16px;height:16px}html[data-theme=dark] #edfsb{background:rgba(15,23,42,.7);color:#e2e8f0}html.edcad-open #edfsb{display:none}@media print{#edfsb{display:none}}';D.head.appendChild(st);
+ var st=D.createElement('style');st.textContent='#edfsb{position:fixed;top:max(8px,env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:900;width:34px;height:34px;padding:0;border-radius:999px;border:1.5px solid var(--line,rgba(100,116,139,.3));background:var(--paper,#fff);color:var(--ink,#334155);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(15,23,42,.10);font:600 13px/1 system-ui,-apple-system,sans-serif;opacity:.85;transition:opacity .2s,box-shadow .2s,transform .2s,gap .25s,border-color .2s}'
+ +'#edfsb:hover,#edfsb:focus-visible{opacity:1;box-shadow:0 4px 16px rgba(15,23,42,.16);border-color:var(--u,#E2661E)}#edfsb:active{transform:scale(.96)}'
+ +'#edfsb svg{width:15px;height:15px;flex:none;transition:transform .3s}#edfsb:hover svg{transform:scale(1.12)}#edfsb .fsl{position:absolute;top:calc(100% + 6px);right:0;padding:5px 9px;border-radius:8px;background:var(--ink,#1A2733);color:var(--paper,#fff);font-size:12px;white-space:nowrap;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .18s,transform .18s}#edfsb:hover .fsl,#edfsb:focus-visible .fsl{opacity:1;transform:none}'
+ +'html[data-theme=dark] #edfsb{box-shadow:0 2px 12px rgba(0,0,0,.4)}html.edcad-open #edfsb{display:none}@media print{#edfsb{display:none}}'
+ +'@keyframes edfsfade{from{opacity:.35}to{opacity:1}}html.edfs-anim body{animation:edfsfade .35s ease-out}'
+ +'@media (prefers-reduced-motion:reduce){#edfsb,#edfsb svg,#edfsb .fsl{transition:none}html.edfs-anim body{animation:none}}';D.head.appendChild(st);
  var b=D.createElement('button');b.id='edfsb';b.type='button';
- var paint=function(){var on=!!fsEl();b.title=on?'Leave full screen':'Full screen';b.setAttribute('aria-label',b.title);b.innerHTML=on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'};
+ var paint=function(){var on=!!fsEl();b.title=on?'Leave full screen':'Full screen';b.setAttribute('aria-label',b.title);b.innerHTML=(on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>')+'<span class="fsl">'+b.title+'</span>'};
+ var fade=function(){R.classList.remove('edfs-anim');void R.offsetWidth;R.classList.add('edfs-anim');setTimeout(function(){R.classList.remove('edfs-anim')},400)};
  b.addEventListener('click',function(){try{if(fsEl()){(D.exitFullscreen||D.webkitExitFullscreen).call(D)}else{var r=R.requestFullscreen?R.requestFullscreen():R.webkitRequestFullscreen();if(r&&r.catch)r.catch(function(){})}}catch(e){}});
- D.addEventListener('fullscreenchange',paint);D.addEventListener('webkitfullscreenchange',paint);paint();D.body.appendChild(b)});})();</script>
+ var ch=function(){paint();fade()};D.addEventListener('fullscreenchange',ch);D.addEventListener('webkitfullscreenchange',ch);paint();D.body.appendChild(b)});})();
+</script>
 
 <title>FTC Robotics 2026–2027</title>
 <meta name="claude:search" content="A classroom course website with engineering classes: Basic Engineering, Aerospace Engineering, FTC Robotics and Advanced Engineering. Students work through lessons with animated diagrams, formula pictures, practice questions, games and projects, and track their progress. The FTC class includes a 3D robot CAD studio and field simulator.">
