@@ -19909,5 +19909,110 @@ html.ed-ftc body{box-shadow:inset 0 7px 0 var(--mva-pd),inset 0 9px 0 var(--mva-
 @media (min-width:1000px){html.ed-ftc body{box-shadow:inset 0 7px 0 var(--mva-pd),inset 0 9px 0 var(--mva-g),inset 10px 0 0 var(--mva-pd),inset -10px 0 0 var(--mva-pd)}}
 /* header buttons wrap onto a second line instead of running off narrow screens (the teacher site has extra buttons) */
 header .hbtns{flex-wrap:wrap!important;justify-content:flex-end;row-gap:6px}
-</style><script id="school-colors-ftc">(function(){var css="/* SCHOOL COLORS inside FTC */\n.cadbtn{background:linear-gradient(135deg,#7C3AED,#4C1D95)!important;box-shadow:0 4px 0 #2E1065!important;color:#FDE68A!important}\n.cadbtn small{color:#EDE9FE!important}\n.bar>i{background:linear-gradient(90deg,#6D28D9,#F4B92A)!important}\nheader{position:relative;padding-bottom:10px}\nheader::after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#6D28D9,#F4B92A 55%,transparent);opacity:.85;pointer-events:none}\n#themeBtn{background:linear-gradient(135deg,#4C1D95,#3B0764)!important;color:#FDE68A!important;border-color:#4C1D95!important}\n::selection{background:rgba(109,40,217,.28)}\n";var n=0,t=setInterval(function(){var f=document.querySelector(".edframe"),d=null;try{d=f&&f.contentDocument}catch(e){}if(d&&d.head&&d.getElementById("themeBtn")){if(!d.getElementById("school-colors")){var s=d.createElement("style");s.id="school-colors";s.textContent=css;d.head.appendChild(s)}}if(++n>150)clearInterval(t)},400)})();</script></body>
+</style><script id="school-colors-ftc">(function(){var css="/* SCHOOL COLORS inside FTC */\n.cadbtn{background:linear-gradient(135deg,#7C3AED,#4C1D95)!important;box-shadow:0 4px 0 #2E1065!important;color:#FDE68A!important}\n.cadbtn small{color:#EDE9FE!important}\n.bar>i{background:linear-gradient(90deg,#6D28D9,#F4B92A)!important}\nheader{position:relative;padding-bottom:10px}\nheader::after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#6D28D9,#F4B92A 55%,transparent);opacity:.85;pointer-events:none}\n#themeBtn{background:linear-gradient(135deg,#4C1D95,#3B0764)!important;color:#FDE68A!important;border-color:#4C1D95!important}\n::selection{background:rgba(109,40,217,.28)}\n";var n=0,t=setInterval(function(){var f=document.querySelector(".edframe"),d=null;try{d=f&&f.contentDocument}catch(e){}if(d&&d.head&&d.getElementById("themeBtn")){if(!d.getElementById("school-colors")){var s=d.createElement("style");s.id="school-colors";s.textContent=css;d.head.appendChild(s)}}if(++n>150)clearInterval(t)},400)})();</script><script id="install-guide">/* INSTALL GUIDE: "How to install this app" opens a step-by-step walkthrough for iPad/iPhone (Safari) and Android (Chrome).
+   Each step shows a small animated picture of the screen with a pulsing tap marker on where to press, and ends with this
+   class's own icon landing on the home screen. */
+(function(){
+var D=document,W=window;
+var ICON=((D.querySelector('link[rel=apple-touch-icon]')||{}).getAttribute&&D.querySelector('link[rel=apple-touch-icon]').getAttribute('href'))||'';
+var NAME=((D.querySelector('meta[name=apple-mobile-web-app-title]')||{}).content)||'Engineering';
+var HOST=location.host||'marsh-engineering.github.io',PATH=location.pathname.split('/').pop()||'';
+var CSS='#edig{position:fixed;inset:0;z-index:2147482800;background:rgba(15,10,30,.65);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:max(24px,env(safe-area-inset-top,0px)) 12px 20px;font:16px/1.45 var(--f-body,system-ui,-apple-system,sans-serif)}'
++'#edig .gb{width:min(620px,100%);background:var(--paper,#fff);color:var(--ink,#1A2733);border-radius:20px;padding:18px 20px 20px;box-shadow:0 24px 60px rgba(0,0,0,.4)}'
++'#edig .gh{display:flex;justify-content:space-between;align-items:center;gap:10px}#edig h3{margin:0;font-size:1.3rem}'
++'#edig button{font:700 15px/1.1 inherit;font-family:inherit;min-height:44px;padding:6px 16px;border-radius:99px;border:2px solid var(--line,#D3DDE5);background:var(--paper,#fff);color:var(--ink,#1A2733);cursor:pointer}'
++'#edig button.p{background:linear-gradient(135deg,#6D28D9,#3B0764);border-color:#4C1D95;color:#FDE68A}#edig button[disabled]{opacity:.4;cursor:default}'
++'#edig .gt{display:flex;gap:8px;margin:12px 0}#edig .gt button[aria-pressed=true]{background:#1A2733;color:#fff;border-color:#1A2733}'
++'#edig .gs{position:relative;height:250px;border-radius:18px;background:#0f0b1a;overflow:hidden;border:6px solid #2a2438;box-shadow:inset 0 0 0 1px #000}'
++'#edig .gcap{margin:12px 2px 6px;min-height:3em}#edig .gcap b{color:#6D28D9}[data-theme=dark] #edig .gcap b{color:#C4B5FD}'
++'#edig .gn{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}#edig .gd{display:flex;gap:6px}#edig .gd i{width:9px;height:9px;border-radius:50%;background:var(--line,#D3DDE5)}#edig .gd i.on{background:#6D28D9}'
++'#edig .gnote{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--soft,#F4F6F8);font-size:.88rem;color:var(--muted,#5A6A78)}'
+/* the little screens */
++'#edig .scr{position:absolute;inset:0;animation:edgIn .35s ease-out}@keyframes edgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}'
++'#edig .web{position:absolute;inset:0;background:#f2f4f7}#edig .bar{position:absolute;left:0;right:0;top:0;height:44px;background:#e6e8ec;display:flex;align-items:center;gap:8px;padding:0 10px;font:600 12px system-ui;color:#333}'
++'#edig .url{flex:1;height:28px;border-radius:9px;background:#fff;display:flex;align-items:center;padding:0 10px;color:#555;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 12px system-ui}'
++'#edig .ib{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#0a6cff;font:700 18px system-ui;position:relative}#edig .ib svg{width:22px;height:22px}'
++'#edig .pg{position:absolute;left:14px;right:14px;top:58px;bottom:12px;border-radius:10px;background:#fff;padding:12px}#edig .pg i{display:block;height:9px;border-radius:5px;background:#e3e6eb;margin:8px 0}#edig .pg b{display:block;height:16px;width:60%;border-radius:6px;background:linear-gradient(90deg,#6D28D9,#F4B92A)}'
++'#edig .tap{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(244,185,42,.55);box-shadow:0 0 0 3px #F4B92A;pointer-events:none;animation:edgTap 1.4s ease-out infinite;z-index:5}'
++'@keyframes edgTap{0%{transform:scale(.5);opacity:1}70%{transform:scale(1.25);opacity:.2}100%{transform:scale(1.35);opacity:0}}'
++'#edig .sheet{position:absolute;left:10%;right:10%;bottom:0;top:34px;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.35);overflow:hidden;animation:edgUp .45s ease-out}@keyframes edgUp{from{transform:translateY(100%)}to{transform:none}}'
++'#edig .rows{position:absolute;left:0;right:0;top:12px;animation:edgScroll 2.6s ease-in-out .5s both}@keyframes edgScroll{from{transform:translateY(0)}to{transform:translateY(-92px)}}'
++'#edig .row{height:40px;margin:0 12px 6px;border-radius:10px;background:#f1f2f5;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font:600 13px system-ui;color:#222}#edig .row.hl{background:#ede5ff;box-shadow:0 0 0 2px #6D28D9}'
++'#edig .dlg{position:absolute;left:50%;top:50%;width:76%;transform:translate(-50%,-50%);background:#fff;border-radius:16px;padding:14px;box-shadow:0 10px 40px rgba(0,0,0,.4);font:600 13px system-ui;color:#222;animation:edgPop .35s ease-out}@keyframes edgPop{from{transform:translate(-50%,-50%) scale(.85);opacity:0}}'
++'#edig .dlg .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:#0a6cff}#edig .dlg .top b{color:#222}#edig .dlg .me{display:flex;align-items:center;gap:10px}#edig .dlg img,#edig .home img{width:46px;height:46px;border-radius:11px;object-fit:cover;background:#2A0F4A}'
++'#edig .dlg .nm{flex:1;border-bottom:1px solid #ddd;padding:6px 0}#edig .dlg .act{display:flex;justify-content:flex-end;gap:16px;margin-top:14px;color:#0a6cff}'
++'#edig .home{position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,#5b3b9a,#1c1236 70%);display:grid;grid-template-columns:repeat(5,1fr);align-content:start;gap:14px 8px;padding:22px 18px}'
++'#edig .home .ap{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 10px system-ui;color:#fff;text-align:center}#edig .home .ap s{display:block;width:46px;height:46px;border-radius:11px;background:rgba(255,255,255,.18);text-decoration:none}'
++'#edig .home .new{animation:edgDrop .7s cubic-bezier(.3,1.6,.5,1) .4s both}#edig .home .new span{max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@keyframes edgDrop{from{transform:scale(0) translateY(-30px);opacity:0}to{transform:none;opacity:1}}'
++'#edig .menu{position:absolute;right:8px;top:40px;width:58%;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:6px 0;animation:edgPop2 .3s ease-out;transform-origin:top right}@keyframes edgPop2{from{transform:scale(.6);opacity:0}}'
++'#edig .menu .row{margin:2px 6px;height:32px;background:transparent}#edig .menu .row.hl{background:#ede5ff}'
++'@media (prefers-reduced-motion:reduce){#edig *{animation-duration:.01s!important;animation-iteration-count:1!important}}';
+var SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+var ADDSQ='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#222" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var ic='<img src="'+esc(ICON)+'" alt="">';
+var web=function(right,left){return '<div class="web"><div class="bar">'+(left||'')+'<div class="url">🔒 '+esc(HOST+'/'+PATH)+'</div>'+right+'</div><div class="pg"><b></b><i></i><i style="width:80%"></i><i></i><i style="width:65%"></i></div></div>'};
+var home=function(){var h='<div class="home">';for(var i=0;i<9;i++)h+='<div class="ap"><s></s><span>&nbsp;</span></div>';return h+'<div class="ap new" style="position:relative">'+ic+'<span>'+esc(NAME)+'</span>'+'<i class="tap" style="left:50%;top:23px;animation-delay:1.2s"></i></div></div>'};
+var tap=function(x,y,delay){return '<i class="tap" style="left:'+x+';top:'+y+(delay?';animation-delay:'+delay:'')+'"></i>'};
+var STEPS={
+ ios:[
+  {s:function(){return web('<span class="ib">'+SHARE+'</span><span class="ib">＋</span>')+tap('calc(100% - 62px)','22px')},
+   c:'Open this page in <b>Safari</b>. Tap the <b>Share</b> button: the square with an arrow pointing up. On an iPad it is at the top right, next to the address bar. On an iPhone it is at the bottom. Don’t see it? Tap <b>···</b> first, then <b>Share</b>.'},
+  {s:function(){return web('<span class="ib">'+SHARE+'</span>')+'<div class="sheet"><div class="rows"><div class="row">Copy <span>⧉</span></div><div class="row">Add to Reading List <span>👓</span></div><div class="row">Add Bookmark <span>📖</span></div><div class="row hl">Add to Home Screen '+ADDSQ+'</div><div class="row">Find on Page <span>🔍</span></div></div></div>'+tap('50%','148px','2.6s')},
+   c:'A menu slides up. Scroll down and tap <b>Add to Home Screen</b>.'},
+  {s:function(){return web('')+'<div class="dlg"><div class="top"><span>Cancel</span><b>Add to Home Screen</b><span style="font-weight:800">Add</span></div><div class="me">'+ic+'<div class="nm">'+esc(NAME)+'</div></div><div style="margin-top:10px;color:#666;font-weight:500">Open as Web App <span style="float:right;display:inline-block;width:34px;height:20px;border-radius:10px;background:#34c759"></span></div></div>'+tap('calc(88% - 14px)','78px','.4s')},
+   c:'Leave the name as it is (<b>'+esc(NAME)+'</b>). If you see <b>Open as Web App</b>, keep it on. Tap <b>Add</b>.'},
+  {s:function(){return home()},
+   c:'The app is on your Home Screen with this class’s picture. Tap it to open the class full screen, just like an app.'}],
+ android:[
+  {s:function(){return web('<span class="ib" style="color:#333">⋮</span>','<span class="ib" style="color:#333">⌂</span>')+tap('calc(100% - 25px)','22px')},
+   c:'Open this page in <b>Chrome</b>. Tap the <b>⋮</b> menu (three dots) at the top right. It is in the same place on Android tablets and phones. On a tablet you may also see an <b>Install</b> icon in the address bar: tapping it skips to step 3.'},
+  {s:function(){return web('<span class="ib" style="color:#333">⋮</span>')+'<div class="menu"><div class="row">New tab</div><div class="row">History</div><div class="row">Downloads</div><div class="row hl">📲 Add to Home screen</div><div class="row">Settings</div></div>'+tap('72%','156px','.5s')},
+   c:'Tap <b>Add to Home screen</b>. On some phones it says <b>Install app</b> instead.'},
+  {s:function(){return web('')+'<div class="dlg"><b style="display:block;margin-bottom:10px">Install app?</b><div class="me">'+ic+'<div class="nm">'+esc(NAME)+'<br><small style="color:#777;font-weight:500">'+esc(HOST)+'</small></div></div><div class="act"><span>Cancel</span><span style="font-weight:800">Install</span></div></div>'+tap('calc(88% - 22px)','168px','.4s')},
+   c:'Tap <b>Install</b> (or <b>Add</b>). If it asks again, choose <b>Add automatically</b>.'},
+  {s:function(){return home()},
+   c:'The app is on your home screen (and in your app list) with this class’s picture. Tap it to open the class full screen.'}]};
+function guess(){var u=navigator.userAgent||'';if(/Android/i.test(u))return 'android';return 'ios'}
+function open(){
+ if(!D.getElementById('edig-css')){var st=D.createElement('style');st.id='edig-css';st.textContent=CSS;D.head.appendChild(st)}
+ var old=D.getElementById('edig');if(old)old.remove();
+ var os=guess(),i=0;
+ var m=D.createElement('div');m.id='edig';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','How to install this app');
+ m.innerHTML='<div class="gb"><div class="gh"><h3>📲 Install '+esc(NAME)+' as an app</h3><button type="button" data-x>✕ Close</button></div>'
+  +'<div class="gt"><button type="button" data-os="ios">🍎 iPad / iPhone</button><button type="button" data-os="android">🤖 Android tablet / phone</button></div>'
+  +'<div class="gs" aria-hidden="true"></div><p class="gcap" aria-live="polite"></p>'
+  +'<div class="gn"><button type="button" data-b>← Back</button><div class="gd"></div><button type="button" class="p" data-n>Next →</button></div>'
+  +'<div class="gnote"><b>Already started in the browser?</b> The app keeps its own progress. Before you switch, tap <b>💾 Save my progress</b> here, then <b>📂 Load my progress</b> in the app. New sections: paste the newest Canvas link into <b>Progress/Info</b> in the app.</div></div>';
+ var stage=m.querySelector('.gs'),cap=m.querySelector('.gcap'),dots=m.querySelector('.gd'),bb=m.querySelector('[data-b]'),nb=m.querySelector('[data-n]');
+ function draw(){var L=STEPS[os],s=L[i];stage.innerHTML='<div class="scr">'+s.s()+'</div>';cap.innerHTML='<b>Step '+(i+1)+' of '+L.length+'.</b> '+s.c;
+  dots.innerHTML=L.map(function(_,k){return '<i class="'+(k===i?'on':'')+'"></i>'}).join('');bb.disabled=i===0;nb.textContent=i===L.length-1?'Done ✓':'Next →';
+  m.querySelectorAll('[data-os]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.os===os))})}
+ var close=function(){m.remove()};
+ m.querySelector('[data-x]').onclick=close;m.addEventListener('click',function(e){if(e.target===m)close()});
+ m.querySelectorAll('[data-os]').forEach(function(b){b.onclick=function(){os=b.dataset.os;i=0;draw()}});
+ bb.onclick=function(){if(i>0){i--;draw()}};nb.onclick=function(){if(i<STEPS[os].length-1){i++;draw()}else close()};
+ m.addEventListener('keydown',function(e){if(e.key==='Escape')close();if(e.key==='ArrowRight')nb.click();if(e.key==='ArrowLeft')bb.click()});
+ D.body.appendChild(m);draw();nb.focus()}
+W.EDINSTALL=open;
+})();
+</script>
+<script id="teacher-install">/* TEACHER APP: a "How to install this app" button at the top of Progress/Info (every class, FTC too) that opens the install walkthrough. */
+(function(){
+var D=document,W=window;
+var CSS='.edtinst{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 16px;padding:12px 14px;border-radius:14px;border:2px solid color-mix(in srgb,#6D28D9 40%,var(--line,#D3DDE5));background:color-mix(in srgb,#6D28D9 6%,var(--paper,#fff));color:var(--ink,#1A2733)}'
++'.edtinst button{min-height:44px;padding:6px 16px;border-radius:99px;border:2px solid #4C1D95;background:linear-gradient(135deg,#6D28D9,#3B0764);color:#FDE68A;font:700 15px/1.1 inherit;font-family:inherit;cursor:pointer}.edtinst span{font-size:.9rem;color:var(--muted,#5A6A78)}';
+function box(d){if(!d.getElementById('edtinst-css')){var st=d.createElement('style');st.id='edtinst-css';st.textContent=CSS;d.head.appendChild(st)}
+ var b=d.createElement('div');b.className='edtinst';b.id='edtinst';b.innerHTML='<button type="button">📲 How to install this app</button><span>Step-by-step for iPad, iPhone, and Android tablets and phones. Students have the same guide in each class app.</span>';
+ b.querySelector('button').onclick=function(){if(W.EDINSTALL)W.EDINSTALL()};return b}
+function core(){if(typeof S==='undefined'||typeof render!=='function')return false;
+ var place=function(){try{if(S.page!=='progress')return;var sh=D.getElementById('sheet');if(!sh||sh.querySelector('#edtinst'))return;var h2=sh.querySelector('h2'),b=box(D);if(h2)h2.insertAdjacentElement('afterend',b);else sh.insertBefore(b,sh.firstChild)}catch(e){}};
+ var o=render;window.render=function(){var r=o.apply(this,arguments);place();return r};place();return true}
+function ftc(){var f=D.querySelector('.edframe'),d=null;try{d=f&&f.contentDocument}catch(e){}if(!d||!d.body||!d.getElementById('themeBtn'))return false;
+ var place=function(){var sb=d.querySelector('.savebox');if(sb&&!d.getElementById('edtinst'))sb.parentNode.insertBefore(box(d),sb)};
+ new MutationObserver(place).observe(d.body,{childList:true,subtree:true});place();return true}
+var fn=W.ED==='ftc'?ftc:core;if(!fn()){var n=0,t=setInterval(function(){if(fn()||++n>200)clearInterval(t)},150)}
+})();
+</script>
+</body>
 </html>

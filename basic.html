@@ -21,14 +21,14 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.EDEXT)
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Basic Engineering">
 <script>/* Scroll handles for touch screens, one on each edge, each class with its own runner:
-   Basic = an orange gear on a toothed rack, Advanced = a silver gear, Honors = a gold gear,
+   Basic = an orange gear on a toothed rack, Elements = a teal gear, Advanced = a silver gear, Honors = a gold gear,
    Aerospace = a propeller along a contrail, FTC Robotics = a little rover driving along a rail.
    Drag it to move far through a page without swiping (which also keeps an iPad from treating fast swipes as "swipe down to exit").
    The page glides after your finger and keeps coasting after a flick. Mouse users get a matching scroll bar. */
 (function(){var D=document,W=window;
 D.addEventListener('DOMContentLoaded',function(){
 var ED=W.ED||'basic';
-var SK={basic:{kind:'gear',c:'#7C3AED',metal:'mvaB'},adv:{kind:'gear',c:'#7C3AED',metal:'mvaA'},hon:{kind:'gear',c:'#d4a017',metal:'mvaH'},aero:{kind:'prop',c:'#7c3aed'},ftc:{kind:'rover',c:'#6D28D9'}};
+var SK={basic:{kind:'gear',c:'#7C3AED',metal:'mvaB'},ele:{kind:'gear',c:'#0d9488',metal:null},adv:{kind:'gear',c:'#7C3AED',metal:'mvaA'},hon:{kind:'gear',c:'#d4a017',metal:'mvaH'},aero:{kind:'prop',c:'#7c3aed'},ftc:{kind:'rover',c:'#6D28D9'}};
 var S=SK[ED]||SK.basic,C=S.c;
 var METAL={silver:{stops:[[0,'#f8fafc'],[.32,'#cbd5e1'],[.52,'#64748b'],[.72,'#e2e8f0'],[1,'#94a3b8']],edge:'#475569',hub:'#e5e7eb',bolt:'#475569',thumb:'linear-gradient(90deg,#64748b,#e2e8f0 45%,#94a3b8 70%,#475569)',icon:'#334155'},
  gold:{stops:[[0,'#fff7c2'],[.3,'#f6c945'],[.55,'#a8720a'],[.76,'#ffe08a'],[1,'#c8941a']],edge:'#7c5a06',hub:'#fff4cc',bolt:'#a8720a',thumb:'linear-gradient(90deg,#8a5a00,#ffe08a 45%,#f6c945 65%,#8a5a00)',icon:'#5c3d00'}};
@@ -72,8 +72,7 @@ function runnerSVG(side){var id='eds'+side;
  if(S.kind==='gear'){
   var fill=M?'url(#'+id+'g)':C,edge=M?M.edge:'none',defs='';
   if(M)defs='<defs><linearGradient id="'+id+'g" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="40" y2="40">'+M.stops.map(function(s){return '<stop offset="'+s[0]+'" stop-color="'+s[1]+'"/>'}).join('')+'</linearGradient></defs>';
-  var hub=ED==='hon'?'<path d="M22 14.6l2.2 4.5 5 .7-3.6 3.5.9 4.9L22 25.9l-4.5 2.3.9-4.9-3.6-3.5 5-.7z" fill="'+M.bolt+'"/>'
-   :'<g fill="'+(M?M.bolt:C)+'"><circle cx="22" cy="22" r="3.4"/><circle cx="22" cy="15.6" r="1.25"/><circle cx="22" cy="28.4" r="1.25"/><circle cx="15.6" cy="22" r="1.25"/><circle cx="28.4" cy="22" r="1.25"/></g><circle cx="22" cy="22" r="1.4" fill="#fff"/>';
+  var hub='<g fill="'+(M?M.bolt:C)+'"><circle cx="22" cy="22" r="3.4"/><circle cx="22" cy="15.6" r="1.25"/><circle cx="22" cy="28.4" r="1.25"/><circle cx="15.6" cy="22" r="1.25"/><circle cx="28.4" cy="22" r="1.25"/></g><circle cx="22" cy="22" r="1.4" fill="#fff"/>';
   return '\u0001'+defs+'<g class="gr"><path d="'+gearD(N,RO,RI,K)+'" fill="'+fill+'" stroke="'+edge+'" stroke-width=".7" stroke-linejoin="round"/><circle cx="22" cy="22" r="'+(RI-1.6)+'" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/></g>'
    +'\u0002<circle class="hubc" cx="22" cy="22" r="11.6"'+(M?' style="fill:'+M.hub+'" stroke="'+M.edge+'" stroke-width=".6"':'')+'/>'+hub;}
  if(S.kind==='prop'){
@@ -104,7 +103,7 @@ var st=D.createElement('style');st.textContent='.edscr{position:fixed;top:52px;b
  +'.edscr::before,.edscr i{content:"";position:absolute;top:6px;background-repeat:repeat-y;background-position:center 0}'
  +'.edscr.r::before,.edscr.r i{left:'+railX.r+'px}.edscr.l::before,.edscr.l i{left:'+railX.l+'px}'
  +'.edscr::before{bottom:6px;'+trackCss+'}'
- +'.edscr i{height:0;will-change:height;'+trackCss.replace(/background-image:[^;]+;?/,'')+';'+fillCss+'}'
+ +'.edscr i{bottom:6px;clip-path:inset(0 0 100% 0);will-change:clip-path;'+trackCss.replace(/background-image:[^;]+;?/,'')+';'+fillCss+'}'
  +'.edscr b{position:absolute;left:0;top:0;width:44px;height:44px;margin-top:-22px;will-change:transform;pointer-events:auto;touch-action:none;cursor:grab}.edscr b::after{content:"";position:absolute;inset:-14px -6px}'
  +'.edscr .gk{display:block;width:44px;height:44px;transition:transform .28s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))}'
  +'.edscr.drag .gk{transform:scale(1.16)}.edscr svg{display:block;overflow:visible}'
@@ -119,7 +118,7 @@ var LBL={gear:'Drag the gear to scroll the page',prop:'Drag the propeller to scr
 var bars=['r','l'].map(function(side){var bar=D.createElement('div');bar.className='edscr '+side;bar.setAttribute('role','scrollbar');bar.setAttribute('aria-label',LBL[S.kind]);bar.setAttribute('aria-orientation','vertical');
  var rs=runnerSVG(side),sv='<svg width="44" height="44" viewBox="0 0 44 44"';
  bar.innerHTML='<i></i><b><span class="gk">'+(rs.charAt(0)==='\u0001'?'<span class="gsh"></span>'+sv+' class="grs">'+rs.slice(1).split('\u0002')[0]+'</svg>'+sv+' class="hbs">'+rs.split('\u0002')[1]+'</svg>':sv+'>'+rs+'</svg>')+'</span></b>';
- D.body.appendChild(bar);bar._t=null;bar._dist=0;bar._dir=1;bar._spd=0;return bar});
+ D.body.appendChild(bar);D.documentElement.classList.add('edtouch');bar._t=null;bar._dist=0;bar._dir=1;bar._spd=0;return bar});
 var placeBars=function(){var h=null;try{h=D.querySelector('header .hbtns');var f=D.querySelector('.edframe');if((!h||!h.offsetParent)&&f&&f.contentDocument){var fh=f.contentDocument.querySelector('header .hbtns');if(fh){var fr=f.getBoundingClientRect(),r2=fh.getBoundingClientRect();h={getBoundingClientRect:function(){return {bottom:fr.top+r2.bottom}},offsetParent:1}}}}catch(e){}var t=52;if(h&&h.offsetParent){t=Math.round(h.getBoundingClientRect().bottom+(W.scrollY||0)+44)}t=Math.max(52,Math.min(t,330));bars.forEach(function(b){b.style.top=t+'px'})};placeBars();setTimeout(placeBars,1500);setTimeout(placeBars,4000);W.addEventListener('resize',function(){setTimeout(placeBars,200)});var drag=false,raf=0,fxRaf=0;
 /* the page height is measured at most twice a second, not on every frame while scrolling (much smoother on iPads) */
 var MX=0,mxT=-1e9,max=function(){var n=performance.now();if(n-mxT>500){MX=Math.max(0,D.documentElement.scrollHeight-innerHeight);mxT=n}return MX};var mxReset=function(){mxT=-1e9};W.addEventListener('resize',mxReset);D.addEventListener('fullscreenchange',mxReset);D.addEventListener('webkitfullscreenchange',mxReset);
@@ -127,7 +126,7 @@ var MX=0,mxT=-1e9,max=function(){var n=performance.now();if(n-mxT>500){MX=Math.m
 var fx=function(){fxRaf=0;var more=false;bars.forEach(function(bar){bar._spd*=.86;if(bar._spd>.02)more=true;paintSpeed(bar)});if(more)fxRaf=requestAnimationFrame(fx)};
 var paintSpeed=function(bar){if(S.kind!=='prop')return;var s=Math.min(1,bar._spd),d=bar.querySelector('.pdisc'),p=bar.querySelector('.pr');d.setAttribute('opacity',f2(s*.9));p.setAttribute('opacity',f2(1-s*.55))};
 var pos=function(f){bars.forEach(function(bar){var h=bar.clientHeight-12,travel=f*h,y=6+travel,knob=bar.querySelector('b'),fill=bar.querySelector('i'),L=bar.classList.contains('l');
- knob.style.transform='translate3d(0,'+f2(y)+'px,0)';fill.style.height=travel.toFixed(1)+'px';
+ knob.style.transform='translate3d(0,'+f2(y)+'px,0)';fill.style.clipPath='inset(0 0 '+Math.max(0,h-travel).toFixed(1)+'px 0)';
  var d=bar._t===null?0:travel-bar._t;bar._t=travel;
  if(S.kind==='gear'){
   // it rolls along the rack: it turns by exactly the distance it travels
@@ -152,7 +151,7 @@ var watch=function(){pollUntil=performance.now()+700;if(!polling){polling=true;r
 var bgT=0,bgHold=function(){var R=D.documentElement;if(!R.classList.contains('edbgpause'))R.classList.add('edbgpause');clearTimeout(bgT);bgT=setTimeout(function(){R.classList.remove('edbgpause')},700)};var bgs=D.createElement('style');bgs.textContent='html.edbgpause .edbg,html.edbgpause .edbg *{animation-play-state:paused!important}';D.head.appendChild(bgs);W.addEventListener('scroll',function(){req();watch();bgHold()},{passive:true});D.addEventListener('touchstart',bgHold,{passive:true});D.addEventListener('touchmove',watch,{passive:true});D.addEventListener('touchend',watch,{passive:true});W.addEventListener('wheel',watch,{passive:true});W.addEventListener('resize',req);
 if(W.ResizeObserver)new ResizeObserver(function(){mxReset();req()}).observe(D.body);setInterval(req,1500);
 // smooth follow: the page eases toward where your finger points, then coasts after a flick
-var target=null,cur=0,vel=0,lastT=0,looping=false,samples=[];
+var target=null,cur=0,vel=0,lastT=0,looping=false,samples=[],aimRaf=0,aimF=0;
 var stop=function(){target=null;vel=0};
 var to=function(y){try{W.scrollTo({top:y,left:0,behavior:'instant'})}catch(e){W.scrollTo(0,y)}};
 var loop=function(t){var dt=Math.min(.05,lastT?(t-lastT)/1000:.016);lastT=t;
@@ -170,7 +169,8 @@ D.addEventListener('touchstart',function(e){if(!drag&&!(e.target.closest&&e.targ
 bars.forEach(function(bar){
  var knob=bar.querySelector('b'),off=0;
  var aim=function(y){var r=bar.getBoundingClientRect(),f=Math.min(1,Math.max(0,(y-off-r.top-6)/(r.height-12)));target=f*max();
-  var now=performance.now();samples.push([now,target]);while(samples.length>2&&now-samples[0][0]>90)samples.shift();kick()};
+  var now=performance.now();samples.push([now,target]);while(samples.length>2&&now-samples[0][0]>90)samples.shift();
+   if(drag){aimF=f;if(!aimRaf)aimRaf=requestAnimationFrame(function(){aimRaf=0;if(!drag)return;cur=target;to(cur);pos(aimF)})}else kick()};
  // only the gear itself can be grabbed (the strip along the edge lets ordinary swipes through), and it moves with your finger from where you grabbed it, with no jump
  knob.addEventListener('pointerdown',function(e){drag=true;vel=0;samples=[];if(target===null)cur=scrollY;var kr=knob.getBoundingClientRect();off=e.clientY-(kr.top+kr.height/2);bar.classList.add('drag');try{knob.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();aim(e.clientY)});
  knob.addEventListener('pointermove',function(e){if(!drag)return;e.preventDefault();aim(e.clientY)});
@@ -16295,7 +16295,50 @@ html.ed-ftc body{box-shadow:inset 0 7px 0 var(--mva-pd),inset 0 9px 0 var(--mva-
 @media (min-width:1000px){html.ed-ftc body{box-shadow:inset 0 7px 0 var(--mva-pd),inset 0 9px 0 var(--mva-g),inset 10px 0 0 var(--mva-pd),inset -10px 0 0 var(--mva-pd)}}
 /* header buttons wrap onto a second line instead of running off narrow screens (the teacher site has extra buttons) */
 header .hbtns{flex-wrap:wrap!important;justify-content:flex-end;row-gap:6px}
-</style><script id="school-colors-ftc">(function(){var css="/* SCHOOL COLORS inside FTC */\n.cadbtn{background:linear-gradient(135deg,#7C3AED,#4C1D95)!important;box-shadow:0 4px 0 #2E1065!important;color:#FDE68A!important}\n.cadbtn small{color:#EDE9FE!important}\n.bar>i{background:linear-gradient(90deg,#6D28D9,#F4B92A)!important}\nheader{position:relative;padding-bottom:10px}\nheader::after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#6D28D9,#F4B92A 55%,transparent);opacity:.85;pointer-events:none}\n#themeBtn{background:linear-gradient(135deg,#4C1D95,#3B0764)!important;color:#FDE68A!important;border-color:#4C1D95!important}\n::selection{background:rgba(109,40,217,.28)}\n";var n=0,t=setInterval(function(){var f=document.querySelector(".edframe"),d=null;try{d=f&&f.contentDocument}catch(e){}if(d&&d.head&&d.getElementById("themeBtn")){if(!d.getElementById("school-colors")){var s=d.createElement("style");s.id="school-colors";s.textContent=css;d.head.appendChild(s)}}if(++n>150)clearInterval(t)},400)})();</script><script id="install-guide">/* INSTALL GUIDE: "How to install this app" opens a step-by-step walkthrough for iPad/iPhone (Safari) and Android (Chrome).
+</style><script id="school-colors-ftc">(function(){var css="/* SCHOOL COLORS inside FTC */\n.cadbtn{background:linear-gradient(135deg,#7C3AED,#4C1D95)!important;box-shadow:0 4px 0 #2E1065!important;color:#FDE68A!important}\n.cadbtn small{color:#EDE9FE!important}\n.bar>i{background:linear-gradient(90deg,#6D28D9,#F4B92A)!important}\nheader{position:relative;padding-bottom:10px}\nheader::after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#6D28D9,#F4B92A 55%,transparent);opacity:.85;pointer-events:none}\n#themeBtn{background:linear-gradient(135deg,#4C1D95,#3B0764)!important;color:#FDE68A!important;border-color:#4C1D95!important}\n::selection{background:rgba(109,40,217,.28)}\n";var n=0,t=setInterval(function(){var f=document.querySelector(".edframe"),d=null;try{d=f&&f.contentDocument}catch(e){}if(d&&d.head&&d.getElementById("themeBtn")){if(!d.getElementById("school-colors")){var s=d.createElement("style");s.id="school-colors";s.textContent=css;d.head.appendChild(s)}}if(++n>150)clearInterval(t)},400)})();</script><style id="edmob">/* ==== Phones and tablets (Dec 2026): room for the scroll gear, less crowding ==== */
+/* touch screens: keep content clear of the gear rails */
+@media (min-width:601px){html.edtouch .wrap{padding-left:max(52px,env(safe-area-inset-left,0px));padding-right:max(52px,env(safe-area-inset-right,0px))}}
+/* header buttons wrap instead of pushing the page sideways */
+.hrow{min-width:0}.hbtns{min-width:0;max-width:100%}
+@media (max-width:820px){.hrow{flex-wrap:wrap}.hbtns{flex-wrap:wrap}}
+html,body{overflow-x:clip}
+@media (max-width:600px){
+ /* one gear on the right edge only (thumb side), with a gutter for it */
+ html.edtouch .edscr.l{display:none!important}
+ html.edtouch .wrap{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(42px,env(safe-area-inset-right,0px))}
+ .wrap{padding-left:8px;padding-right:8px;gap:10px}
+ .hbtns{gap:5px}.hbtns .themebtn{flex:1 1 auto;min-height:38px;padding:4px 9px;font-size:.76rem}
+ h1{font-size:1.5rem}
+ /* chapters: 4 per row so names fit */
+ #secs.secs{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px;padding:4px}
+ #secs .sec{font-size:.74rem;padding:4px 2px;min-height:40px;overflow-wrap:anywhere;hyphens:auto}
+ /* the lesson sheet and the boxes inside it: less nesting padding */
+ .sheet{padding:12px 10px;gap:12px;border-radius:14px;border-top-width:5px}
+ .lesson{gap:12px}
+ section.lv-see,section.kf,.example,.fig,.fig.sim,.ggbox,.kfc,.aerocard,.rule,.projbar,details.lv-more,details.wu,.q{padding-left:10px!important;padding-right:10px!important}
+ .lvf{padding-left:8px!important;padding-right:8px!important}
+ ul,ol{padding-left:1.15em}
+ /* lesson and day buttons */
+ .daytabs{gap:4px}
+ .dtab{min-width:0;padding:5px 3px;border-radius:10px}
+ .dtab span{font-size:.68rem!important;white-space:normal!important;text-align:center!important;display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .viewnav .vbtn{font-size:.88rem;padding:4px 6px}
+ /* simulators: stage on top, controls below, full width */
+ .simdock{gap:6px}.simdock .sdl{display:flex;flex-wrap:wrap;gap:6px}.simdock .sdl button{flex:1 1 auto;min-height:40px;font-size:.82rem;padding:4px 10px}
+ .simbody{display:flex!important;flex-direction:column;gap:10px}
+ .simstage,.simside{width:100%!important;min-width:0!important;max-width:none!important}
+ .simstage svg,.fig svg{max-width:100%;height:auto}
+ .ctrl,.readout{min-width:0}
+ .ixsl,.sxsl{min-width:0}
+ /* wide tables scroll inside their box rather than squashing */
+ table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media (max-width:380px){#secs.secs{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+</style>
+<style id="edmob-classes">/* phones: section tabs in 3 columns, whole words, no lock or project icons squeezing the names (locked tabs stay grey) */
+@media (max-width:600px){#secs.secs{grid-template-columns:repeat(3,minmax(0,1fr))!important}#secs .sec{overflow-wrap:normal!important;hyphens:none!important;word-break:normal!important;font-size:.72rem}#secs .sec .rl-ic,#secs .sec .pjic,#secs .sec > svg{display:none!important}#secs .sec small.secsub{font-size:.62rem!important}}
+@media (max-width:340px){#secs.secs{grid-template-columns:repeat(2,minmax(0,1fr))!important}}</style>
+<script id="install-guide">/* INSTALL GUIDE: "How to install this app" opens a step-by-step walkthrough for iPad/iPhone (Safari) and Android (Chrome).
    Each step shows a small animated picture of the screen with a pulsing tap marker on where to press, and ends with this
    class's own icon landing on the home screen. */
 (function(){
@@ -16343,7 +16386,7 @@ var tap=function(x,y,delay){return '<i class="tap" style="left:'+x+';top:'+y+(de
 var STEPS={
  ios:[
   {s:function(){return web('<span class="ib">'+SHARE+'</span><span class="ib">＋</span>')+tap('calc(100% - 62px)','22px')},
-   c:'Open this page in <b>Safari</b>. Tap the <b>Share</b> button: the square with an arrow pointing up. On an iPad it is at the top right. On an iPhone it is at the bottom.'},
+   c:'Open this page in <b>Safari</b>. Tap the <b>Share</b> button: the square with an arrow pointing up. On an iPad it is at the top right, next to the address bar. On an iPhone it is at the bottom. Don’t see it? Tap <b>···</b> first, then <b>Share</b>.'},
   {s:function(){return web('<span class="ib">'+SHARE+'</span>')+'<div class="sheet"><div class="rows"><div class="row">Copy <span>⧉</span></div><div class="row">Add to Reading List <span>👓</span></div><div class="row">Add Bookmark <span>📖</span></div><div class="row hl">Add to Home Screen '+ADDSQ+'</div><div class="row">Find on Page <span>🔍</span></div></div></div>'+tap('50%','148px','2.6s')},
    c:'A menu slides up. Scroll down and tap <b>Add to Home Screen</b>.'},
   {s:function(){return web('')+'<div class="dlg"><div class="top"><span>Cancel</span><b>Add to Home Screen</b><span style="font-weight:800">Add</span></div><div class="me">'+ic+'<div class="nm">'+esc(NAME)+'</div></div><div style="margin-top:10px;color:#666;font-weight:500">Open as Web App <span style="float:right;display:inline-block;width:34px;height:20px;border-radius:10px;background:#34c759"></span></div></div>'+tap('calc(88% - 14px)','78px','.4s')},
@@ -16352,13 +16395,13 @@ var STEPS={
    c:'The app is on your Home Screen with this class’s picture. Tap it to open the class full screen, just like an app.'}],
  android:[
   {s:function(){return web('<span class="ib" style="color:#333">⋮</span>','<span class="ib" style="color:#333">⌂</span>')+tap('calc(100% - 25px)','22px')},
-   c:'Open this page in <b>Chrome</b>. Tap the <b>⋮</b> menu (three dots) at the top right.'},
+   c:'Open this page in <b>Chrome</b>. Tap the <b>⋮</b> menu (three dots) at the top right. It is in the same place on Android tablets and phones. On a tablet you may also see an <b>Install</b> icon in the address bar: tapping it skips to step 3.'},
   {s:function(){return web('<span class="ib" style="color:#333">⋮</span>')+'<div class="menu"><div class="row">New tab</div><div class="row">History</div><div class="row">Downloads</div><div class="row hl">📲 Add to Home screen</div><div class="row">Settings</div></div>'+tap('72%','156px','.5s')},
    c:'Tap <b>Add to Home screen</b>. On some phones it says <b>Install app</b> instead.'},
   {s:function(){return web('')+'<div class="dlg"><b style="display:block;margin-bottom:10px">Install app?</b><div class="me">'+ic+'<div class="nm">'+esc(NAME)+'<br><small style="color:#777;font-weight:500">'+esc(HOST)+'</small></div></div><div class="act"><span>Cancel</span><span style="font-weight:800">Install</span></div></div>'+tap('calc(88% - 22px)','168px','.4s')},
    c:'Tap <b>Install</b> (or <b>Add</b>). If it asks again, choose <b>Add automatically</b>.'},
   {s:function(){return home()},
-   c:'The app is on your home screen with this class’s picture. Tap it to open the class full screen.'}]};
+   c:'The app is on your home screen (and in your app list) with this class’s picture. Tap it to open the class full screen.'}]};
 function guess(){var u=navigator.userAgent||'';if(/Android/i.test(u))return 'android';return 'ios'}
 function open(){
  if(!D.getElementById('edig-css')){var st=D.createElement('style');st.id='edig-css';st.textContent=CSS;D.head.appendChild(st)}
@@ -16366,7 +16409,7 @@ function open(){
  var os=guess(),i=0;
  var m=D.createElement('div');m.id='edig';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','How to install this app');
  m.innerHTML='<div class="gb"><div class="gh"><h3>📲 Install '+esc(NAME)+' as an app</h3><button type="button" data-x>✕ Close</button></div>'
-  +'<div class="gt"><button type="button" data-os="ios">iPad / iPhone</button><button type="button" data-os="android">Android</button></div>'
+  +'<div class="gt"><button type="button" data-os="ios">🍎 iPad / iPhone</button><button type="button" data-os="android">🤖 Android tablet / phone</button></div>'
   +'<div class="gs" aria-hidden="true"></div><p class="gcap" aria-live="polite"></p>'
   +'<div class="gn"><button type="button" data-b>← Back</button><div class="gd"></div><button type="button" class="p" data-n>Next →</button></div>'
   +'<div class="gnote"><b>Already started in the browser?</b> The app keeps its own progress. Before you switch, tap <b>💾 Save my progress</b> here, then <b>📂 Load my progress</b> in the app. New sections: paste the newest Canvas link into <b>Progress/Info</b> in the app.</div></div>';
@@ -16567,8 +16610,8 @@ function shoot(card,btn,name){
  .catch(function(){fin();alert('The picture could not be made. The first time, this needs the internet. You can still take a screenshot instead.')});
 }
 function add(){var sh=D.getElementById('sheet');if(!sh)return;
- sh.querySelectorAll('section.sub-card').forEach(function(c){var nx=c.nextElementSibling;if(nx&&nx.classList.contains('edshot'))return;
-  var w=D.createElement('div');w.className='edshot';w.innerHTML='<button type="button">📸 Save card as a picture</button><span>For your Canvas submission. It looks just like the card above.</span>';
+ sh.querySelectorAll('section.sub-card:not(.pjcard)').forEach(function(c){var nx=c.nextElementSibling;if(nx&&nx.classList.contains('edshot'))return;
+  var w=D.createElement('div');w.className='edshot';w.innerHTML='<button type="button">📥 Save for Canvas</button><span>Saves a picture of this card, the same as a screenshot. Turn that picture in on Canvas.</span>';
   w.querySelector('button').onclick=function(){shoot(c,this)};c.insertAdjacentElement('afterend',w)})}
 function start(){var sh=D.getElementById('sheet');if(!sh)return false;style();
  var q=false;new MutationObserver(function(){if(q)return;q=true;requestAnimationFrame(function(){q=false;add()})}).observe(sh,{childList:true,subtree:true});add();
