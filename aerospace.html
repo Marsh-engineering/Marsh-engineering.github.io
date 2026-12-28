@@ -28,11 +28,11 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.EDEXT)
 (function(){var D=document,W=window;
 D.addEventListener('DOMContentLoaded',function(){
 var ED=W.ED||'basic';
-var SK={basic:{kind:'gear',c:'#d4a017',metal:'mva'},adv:{kind:'gear',c:'#94a3b8',metal:'silver'},hon:{kind:'gear',c:'#d4a017',metal:'gold'},aero:{kind:'prop',c:'#7c3aed'},ftc:{kind:'rover',c:'#6D28D9'}};
+var SK={basic:{kind:'gear',c:'#7C3AED',metal:'mvaB'},adv:{kind:'gear',c:'#7C3AED',metal:'mvaA'},hon:{kind:'gear',c:'#d4a017',metal:'mvaH'},aero:{kind:'prop',c:'#7c3aed'},ftc:{kind:'rover',c:'#6D28D9'}};
 var S=SK[ED]||SK.basic,C=S.c;
 var METAL={silver:{stops:[[0,'#f8fafc'],[.32,'#cbd5e1'],[.52,'#64748b'],[.72,'#e2e8f0'],[1,'#94a3b8']],edge:'#475569',hub:'#e5e7eb',bolt:'#475569',thumb:'linear-gradient(90deg,#64748b,#e2e8f0 45%,#94a3b8 70%,#475569)',icon:'#334155'},
  gold:{stops:[[0,'#fff7c2'],[.3,'#f6c945'],[.55,'#a8720a'],[.76,'#ffe08a'],[1,'#c8941a']],edge:'#7c5a06',hub:'#fff4cc',bolt:'#a8720a',thumb:'linear-gradient(90deg,#8a5a00,#ffe08a 45%,#f6c945 65%,#8a5a00)',icon:'#5c3d00'}};
-METAL.mva={stops:[[0,'#fff7c2'],[.3,'#f6c945'],[.55,'#b8860b'],[.76,'#ffe08a'],[1,'#d4a017']],edge:'#4C1D95',hub:'#F5F3FF',bolt:'#6D28D9',thumb:'linear-gradient(90deg,#4C1D95,#F4B92A 50%,#d4a017 70%,#4C1D95)',icon:'#3B0764'};var M=S.metal?METAL[S.metal]:null;
+var PURP=[[0,'#ede9fe'],[.3,'#8b5cf6'],[.55,'#4c1d95'],[.76,'#a78bfa'],[1,'#6d28d9']];METAL.mvaB={stops:PURP,edge:'#2e1065',hub:'#F6C945',bolt:'#7c5a06',thumb:'linear-gradient(90deg,#4C1D95,#8B5CF6 45%,#F4B92A 70%,#4C1D95)',icon:'#FDE68A'};METAL.mvaA={stops:PURP,edge:'#2e1065',hub:'#E5E7EB',bolt:'#475569',thumb:'linear-gradient(90deg,#4C1D95,#8B5CF6 45%,#E2E8F0 70%,#4C1D95)',icon:'#F1F5F9'};METAL.mvaH={stops:METAL.gold.stops,edge:'#7c5a06',hub:'#6D28D9',bolt:'#F4B92A',thumb:'linear-gradient(90deg,#8a5a00,#ffe08a 45%,#6D28D9 70%,#8a5a00)',icon:'#3B0764'};var M=S.metal?METAL[S.metal]:null;
 var enc=function(s){return 'url("data:image/svg+xml,'+encodeURIComponent(s)+'")'};
 var f2=function(n){return n.toFixed(2)};
 // ---- gear geometry: 12 teeth on a 44 px knob; the rack's tooth spacing matches the gear's pitch so they mesh ----
@@ -62,7 +62,7 @@ ds.textContent='html::-webkit-scrollbar{width:16px}'
  +'html::-webkit-scrollbar-thumb:hover{border-width:2px}'
  +'html::-webkit-scrollbar-thumb:active{border-width:1.5px;background:'+tIcon+' center/11px 11px no-repeat padding-box,'+tFill+' padding-box}'
  +'html::-webkit-scrollbar-corner{background:transparent}'
- +'@supports not selector(::-webkit-scrollbar){html{scrollbar-color:'+(S.metal==='silver'?'#94a3b8':S.metal==='gold'?'#c8941a':S.metal==='mva'?'#7C3AED':C)+' rgba(100,116,139,.18)}}';
+ +'@supports not selector(::-webkit-scrollbar){html{scrollbar-color:'+(S.metal==='silver'?'#94a3b8':S.metal==='gold'?'#c8941a':S.metal==='mvaH'?'#c8941a':/^mva/.test(S.metal)?'#7C3AED':C)+' rgba(100,116,139,.18)}}';
 D.head.appendChild(ds);
 
 try{if(!matchMedia('(any-pointer: coarse)').matches)return}catch(e){return}

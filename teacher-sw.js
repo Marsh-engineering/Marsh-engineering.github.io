@@ -1,8 +1,8 @@
 /* Teacher app: keeps a copy of the teacher site so the installed app opens even without internet.
    The page itself is always fetched fresh when online (so updates show up right away); the saved copy is used only when offline.
    Only the teacher page is controlled. Student pages are never touched. */
-const CACHE = 'engineering-teacher-v7';
-const CORE = ['teacher-asd123.html', 'teacher.webmanifest', 'mva-teacher-icon-192.png', 'mva-teacher-icon-512.png', 'mva-teacher-icon-maskable-512.png', 'mva-teacher-apple-touch-icon.png'];
+const CACHE = 'engineering-teacher-v8';
+const CORE = ['teacher-asd123.html', 'teacher.webmanifest', 'mva2-icon-192.png', 'mva2-icon-512.png', 'mva2-icon-maskable-512.png', 'mva2-apple-touch-icon.png'];
 const CDN = /^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('engineering-teacher-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
