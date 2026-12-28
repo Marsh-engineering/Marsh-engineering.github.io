@@ -2491,7 +2491,8 @@ function LITEPROG() {
             if (!dq.length) { /* Tinkercad and project days: done when every box is checked */
               var cy = typeof ckDay === 'function' ? ckDay(u, d) : null; if (!cy) return;
               ct++; all++; var okc = cy.n === cy.of; if (okc) { cd++; done++; }
-              chips += '<button type="button" class="pgc' + (okc ? ' ok' : cy.n ? ' mid' : '') + '" data-pgo="' + ui + ',' + d + '" title="' + e2(x.t || '') + '">' + e2(String(u.dn(d))) + '</button>';
+              var lb = String(u.dn(d)); if (u.named && /^Exam/.test(u.title || '')) lb = (u.title.replace('Exam ', 'E')) + ' · ' + lb;
+              chips += '<button type="button" class="pgc' + (okc ? ' ok' : cy.n ? ' mid' : '') + '" data-pgo="' + ui + ',' + d + '" title="' + e2(x.t || '') + '">' + e2(lb) + '</button>';
               return; }
             ct++; all++;
             var n = dq.filter(function (q) { return S.q[q.id] && S.q[q.id].done; }).length;
@@ -5979,13 +5980,13 @@ document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.t
 // Day 1 define the scope and start · Day 2 finalize · Day 3 test, then revise · Day 4 revise again · Day 5 final test and complete.
 // Every day has an engineering notebook, a checklist, a data form and a quick check. Day 5 ends with a project snapshot card that compiles everything.
 const FLOW=[['Define the scope and start','🎯'],['Finalize','🔧'],['Test, then revise','🧪'],['Revise again','🔁'],['Final test and complete','🏁']];
-const FLOWX={27:[['Rubric and team','🎯'],['Cardboard prototype','📦'],['Final cardboard prototype','📦'],['Tinkercad base','🧩'],['Tinkercad finish','🧩'],['Print and assemble','🖨️'],['Finish the build','🔧'],['Make your slides','📊'],['Driving day','🏎️'],['Present','🏆']]},flowOf=wk=>FLOWX[wk]||FLOW,revOf=wk=>(PFLOW[wk]&&PFLOW[wk].rev)||{3:1,4:2};
+const FLOWX={27:[['Rubric and team','🎯'],['Cardboard prototype','📦'],['Final cardboard prototype','📦'],['Tinkercad base','🧩'],['Tinkercad finish','🧩'],['Print and assemble','🖨️'],['Finish the build','🔧'],['Test + catch up','🔧'],['Make your slides','📊'],['Driving day','🏎️'],['Present','🏆']]},flowOf=wk=>FLOWX[wk]||FLOW,revOf=wk=>(PFLOW[wk]&&PFLOW[wk].rev)||{3:1,4:2};
 const FLOWBAR=d=>`<div class="pflow" role="list" aria-label="Project week plan">${FLOW.map((f,k)=>`<div role="listitem" class="pfs${k+1===d?' now':k+1<d?' past':''}"${k+1===d?' aria-current="step"':''}><b>Day ${k+1}</b><span>${f[1]} ${f[0]}</span></div>`).join('')}</div>`;
 const PJROLES=['Project manager','Lead builder','Recorder (data and notes)','Tester and safety','Presenter'];
 const TEAM=wk=>`<section class="pjf pteam"><h3>👥 Your team</h3><p class="cap">Fill this in together today. It prints on your project snapshot card.</p><p class="cap">No job titles: everyone takes a turn at every task, building, measuring, recording, testing and presenting.</p><div class="pjgrid"><label class="pjfld"><span>Team name</span><input type="text" data-pjk="t${wk}_name" autocomplete="off"></label><label class="pjfld"><span>Class period</span><input type="text" data-pjk="t${wk}_per" autocomplete="off"></label></div><div class="pjgrid pmem">${[1,2,3,4,5,6].map(i=>`<label class="pjfld"><span>Member ${i}${i>2?' (if you have one)':''}</span><input type="text" data-pjk="t${wk}_m${i}" autocomplete="off" placeholder="Name"></label>`).join('')}</div></section>`;
 const SCOPE=(wk,P,target)=>`<section class="example pscope"><span class="eyebrow">🎯 Define the scope</span><p>The <b>scope</b> says exactly what your team will build this week, and what it will not. Writing it first keeps everyone working on the same thing and keeps the project small enough to finish in 5 days.</p><h4>Constraints: the rules you must meet</h4><ul>${P.rules.map(x=>`<li>${x}</li>`).join('')}</ul>${PNT(wk,'sc1','1. Our problem in one sentence: we will design and build…',2)}${PNT(wk,'sc2','2. Our criteria: what makes our project a success? List at least 3.',3)}${PNT(wk,'sc3','3. '+target,2)}${PNT(wk,'sc4','4. Not in scope: ideas we will NOT try this week, so we finish on time',2)}</section>`;
 const PLAN=a=>`<h3>Your 5-day plan</h3><table class="rub pplan"><thead><tr><th scope="col">Day</th><th scope="col">What you do</th></tr></thead><tbody>${a.map((t,k)=>`<tr><td><b>Day ${k+1}</b><small>${FLOW[k][1]} ${FLOW[k][0]}</small></td><td>${t}</td></tr>`).join('')}</tbody></table>`;
-const NBQ=[[],...[1,2,3,4,5,6,7,8,9,10].map(()=>['In 2 to 4 sentences: what did your team get done today, what did you do, and what is next?'])];
+const NBQ=[[],...[1,2,3,4,5,6,7,8,9,10,11].map(()=>['In 2 to 4 sentences: what did your team get done today, what did you do, and what is next?'])];
 const PJNB=(wk,d)=>`<section class="pjf pnb"><h3>📓 Engineering notebook · Day ${d}</h3><p class="cap">Write in full sentences before you leave today. Your notes save on this device and print on your project snapshot card.</p>${NBQ[d].map((q,k)=>PNT(wk,'nb'+d+'-'+k,q,3)).join('')}</section>`;
 const REVF=['Problem we found','Change we made','Did it work?'];
 const REVO=[['It broke, bent or sagged','It wobbled, slipped or jammed','A part did not fit','A part came off','Too heavy','It did not run or fly right','Something else'],['Made a part stronger or thicker','Made a part smaller or lighter','Added bracing or support','Fixed a fit (trimmed, sanded or resized)','Rebuilt or reprinted a part','Changed the code or a setting','Something else'],['Yes, it is clearly better','A little better','No change','It got worse']];
@@ -6203,14 +6204,17 @@ PFLOW[27]={u:PROJ27,g:'f',F:PJ_FF,rev:{3:1,7:2},days:[
   {t:'Finish build',h:'Finish and fix the build',
    todo:(O,F,P,wk)=>['Check every rule: size limit, nothing glued or taped to the kit, every part drops in by hand','Fix anything loose, tight or rubbing. Reprint a part only if you need to',['Log what you fixed',REVL(wk,2)],'Take a final photo of your finished robot',NOTEI(wk,7)],
    help:()=>PB('Finished means neat','Trim rough edges, tidy the cables, and make sure nothing wiggles. The build is 30 points of your grade.')},
+  {t:'Test + catch up',h:'Test it, fix it and catch up',
+   todo:(O,F,P,wk)=>['Test your project once with your teacher and watch what happens','Fix the one thing that would help most','Catch up: finish any step from an earlier day that is not done yet','Take a photo of what you tested or fixed',NOTEI(wk,8)],
+   help:()=>PB('A day to catch up','Use today to get back on schedule. Teams that are already caught up can polish the build or start their slides early.')},
   {t:'Slides',h:'Make your 6-slide presentation',
-   todo:(O,F,P,wk)=>[['Make your 6 slides',FTFINAL],'Add your photos and screenshots: both cardboard prototypes, the Tinkercad model and the finished robot','Practice it once all the way through',NOTEI(wk,8)],
+   todo:(O,F,P,wk)=>[['Make your 6 slides',FTFINAL],'Add your photos and screenshots: both cardboard prototypes, the Tinkercad model and the finished robot','Practice it once all the way through',NOTEI(wk,9)],
    help:()=>PB('Few words, big pictures','One idea per slide. A photo with a short caption beats a paragraph.')},
   {t:'Driving day',h:'Driving day (just for fun)',
-   todo:(O,F,P,wk)=>[['When it is your turn with the kit',FTTURN],'Time how fast your team can put the robot together','Drive the course your teacher sets up','Take a photo or a short video and add it to slide 5',NOTEI(wk,9)],
+   todo:(O,F,P,wk)=>[['When it is your turn with the kit',FTTURN],'Time how fast your team can put the robot together','Drive the course your teacher sets up','Take a photo or a short video and add it to slide 5',NOTEI(wk,10)],
    help:()=>PB('Not graded','Your assembly time and course time do not change your grade. Enjoy it, and cheer for every team.')},
   {t:'Present',h:'Present your robot',
-   todo:(O,F,P,wk)=>[['Give your final presentation',FTFINAL],['Turn in everything',TURNL(wk,P)],NOTEI(wk,10),SNAP(wk)],
+   todo:(O,F,P,wk)=>[['Give your final presentation',FTFINAL],['Turn in everything',TURNL(wk,P)],NOTEI(wk,11),SNAP(wk)],
    help:(O,F,P)=>RUBRIC(P)}]};
 
 // ================= Relaxed project weeks (balsa bridge, LEGO clock, bottle rocket) =================
@@ -6244,6 +6248,7 @@ const PJLAX=[23,24,26];
  FLOWX[24]=[['Start','🚀'],['Build','🔧'],['Program','💻'],['Test','🧪'],['Finish','🏁']];
  FLOWX[26]=[['Start','🚀'],['Build','🔧'],['Test','🧪'],['Improve','🔁'],['Finish','🏁']];}
 
+if(LAY[27]&&LAY[27].length===10)LAY[27].push([11]); /* final project: 11 days */
 // what each day collects, for the snapshot card
 const PJDAY={};
 Object.entries(PFLOW).forEach(([wkS,o])=>{const wk=+wkS,u=o.u,old=u.qs.slice(),P=PROJ[SECT.find(s=>s.ids.includes(wk)).n];
@@ -13773,8 +13778,14 @@ function verTab(u,d){const vs=u.days.map((_,k)=>k+1).filter(k=>k>=u.verFrom),don
 // ---- days with no questions (Tinkercad weeks and project weeks) count as done when every box is checked ----
 function ckDay(u,d){if(!u||u.qs.some(q=>q.d===d))return null;
  if(PJDAY[u.wk]&&PJLAX.includes(u.wk)){const ck=((PJDAY[u.wk][d-1])||{ck:[]}).ck;if(!ck.length)return null;return {n:ck.filter(z=>S.chk&&S.chk[z[0]]).length,of:ck.length,at:(S.ckAt||{})[`w${u.wk}d${d}`]};}
+ if(PJDAY[u.wk]&&PJDAY[u.wk][d-1]){const ck=PJDAY[u.wk][d-1].ck,nb=((S.notes&&S.notes[`p${u.wk}-nb${d}-0`])||'').trim()?1:0; /* final project: every box checked and the day's notebook response written */
+  return {n:ck.filter(z=>S.chk&&S.chk[z[0]]).length+nb,of:ck.length+1};}
+ if(window.ADV_TESTDAYS&&u.named&&u.days[d-1]&&u.days[d-1].t==='Test day'){const m=/Exam (\d+)/.exec(u.title||'');if(!m)return null;const F=['used','best','least','min','conf','help']; /* Advanced: the exam test day counts when its feedback form is filled in */
+  return {n:F.filter(f=>String((S.pj&&S.pj[`ex${m[1]}_${f}`])||'').trim()).length,of:F.length};}
  let L=null;try{L=tckItems(u,d);}catch(e){}if(L){const r=(S.tck||{})[`tc${u.wk}d${d}`]||{c:[]};return {n:L.filter((_,i)=>r.c[i]).length,of:L.length,at:r.e};}
  return null;}
+{let ckT=null;const ckUp=()=>{clearTimeout(ckT);ckT=setTimeout(()=>{try{const u=UNITS.find(x=>x.id===S.tab);if(u&&!S.page)renderDayTabs(u);}catch(e){}},500);}; /* typing in a form or note updates the day tabs */
+ document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('[data-pjk],[data-note]'))ckUp();});document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('[data-pjk]'))ckUp();});}
 function renderDayTabs(u){
   const el=document.getElementById('daytabs'); if(!el) return; const d=S.day||1; el.innerHTML='';
   const ci=SECT.findIndex(x=>x.ids.includes(u.wk)), cr=document.getElementById('crumb');
@@ -14062,7 +14073,7 @@ function renderHelp(){const sheet=document.getElementById('sheet'),cr=document.g
  ${sec('Inside a lesson',['<b>Review:</b> a short warm-up game on the last lesson. Not graded.','<b>Learning material:</b> read it, try the worked examples, and use any models or pictures.','<b>Questions:</b> the practice that counts. Show your work on paper.'])}
  ${sec('The mastery rule (regular lessons)',['You need <b>100%</b> to finish a lesson.','You get <b>one free miss</b> per attempt: you can try that question again. A second miss ends the attempt.','A new attempt brings shuffled questions and new numbers, so you can’t memorize answers.','If your digits are right but the decimal point is off, you get a warning that does not count as a miss.','Use the hints. They are there to help, not to trick you.'])}
  ${sec('Completion cards and Canvas',['When you finish, answer the quick feedback question, and your completion card appears.','Screenshot the card and add it to your Canvas document. The code on it proves the card is yours.','Use the feedback box to report anything confusing or wrong. Your teacher reads it.'])}
- ${sec('Section mastery and exams',['Each section ends with a <b>section mastery</b> lesson that reviews that section and has a 30-question <b>section mastery check</b>. Questions are mostly vocabulary and big ideas, with a little math, and every question is multiple choice with unlimited hints. There are three <b>exams</b> on paper in class: Exam 1 (Intro and Civil) at the end of Civil, Exam 2 (Mechanical and Electrical) at the end of Electrical, and Exam 3 (Aerospace, Chemical and Nuclear) at the end of Nuclear. Each one has a <b>test week</b> first: 3 prep days with flashcards, matching, games and 2 practice exams, then the test day. The course ends with a 10-day <b>final project</b>: teams design, 3D print and present a tricycle robot.','Section mastery checks, practice exams and practice finals are scored: one answer per question, and your score is the percent you get right.','Use the <b>Study</b> tab first: flashcards, matching, fill in the blank, and mini quizzes.','You can take them again with new numbers, and your best score is kept.'])}
+ ${sec('Section mastery and exams',['Each section ends with a <b>section mastery</b> lesson that reviews that section and has a 30-question <b>section mastery check</b>. Questions are mostly vocabulary and big ideas, with a little math, and every question is multiple choice with unlimited hints. There are three <b>exams</b> on paper in class: Exam 1 (Intro and Civil) at the end of Civil, Exam 2 (Mechanical and Electrical) at the end of Electrical, and Exam 3 (Aerospace, Chemical and Nuclear) at the end of Nuclear. Each one has a <b>test week</b> first: 3 prep days with flashcards, matching, games and 2 practice exams, then the test day. The course ends with an 11-day <b>final project</b>: teams design, 3D print and present a tricycle robot.','Section mastery checks, practice exams and practice finals are scored: one answer per question, and your score is the percent you get right.','Use the <b>Study</b> tab first: flashcards, matching, fill in the blank, and mini quizzes.','You can take them again with new numbers, and your best score is kept.'])}
  ${sec('Projects',['Civil, Mechanical and Aerospace each end with a project week: a balsa bridge, a LEGO clock and a water bottle rocket. They are pass or fail and kept simple: who is in your group, a sim to try, then build, test, make one thing better and finish.','Each project day lists what to do. Check off each step when your team finishes it. There is nothing to write.','There are no job titles: everyone takes a turn at every task.','On Day 5, your <b>project snapshot card</b> shows every day you checked off. Screenshot it (or save it as an image) for Canvas.','The final project is a 3D-printed tricycle robot: cardboard prototypes, a Tinkercad model, a printed build, a driving day just for fun, and a 6-slide presentation. Build 30 points, presentation 30, cardboard prototype 20, Tinkercad model 20.'])}
  ${sec('Save your progress',['Your progress is stored only in this browser on this device. Clearing browser data or switching devices loses it.','Open <b>📋 My progress</b> and tap <b>💾 Save my progress</b>. Keep the file in your Google Drive.','On a new device, tap <b>📂 Load my progress</b> and pick the file.','When you see the yellow reminder, save.'])}
  ${sec('Tools',['<b>∑ Formulas:</b> every formula in the course. Search it, or see the ones for the lesson you are on.','<b>🖩 Calculator:</b> a calculator you can drag anywhere on the screen.','<b>📋 My progress:</b> every lesson’s score, date, and code in one place.','<b>Dark mode:</b> easier on the eyes at night.'])}
@@ -15503,7 +15514,7 @@ function basicCondense(){const U=w=>UNITS.find(x=>x.wk===w);
  const PLAN={2:[[[1,2],[3,4]],['Loads + forces','Safety + weight'],['Loads, tension and compression','Factor of safety, weight and density']],3:[[[1,2,3],[4]],['Supports + trusses',null],['Supports, moments and trusses',null]],4:[[[1,2,3]],['Lengths, stress + failure'],['Truss lengths, stress and how bridges fail']],
   5:[[[1,2]],['Motion and speed'],['Motion, speed and graphs']],6:[[[1,2]],['Levers + pulleys'],['Levers, pulleys and mechanical advantage']],7:[[[1],[2,3,4],[5]],[null,'Gear math + motors',null],[null,'Gear math and motors',null],[null,[12,4,4],null]],
   9:[[[1],[2]],[null,null],[null,null]],10:[[[1],[2],[3]],[null,null,null],[null,null,null]],
-  11:[[[1],[2],[3,4],[5]],[null,null,'pH lab + filter',null],[null,null,'The pH lab, practice and the water filter',null]],12:[[[1],[2],[3,4],[5]],[null,null,'Shielding + coin lab',null],[null,null,'Shielding, half-life and the coin lab',null]]};
+  11:[[[1],[2],[3],[4],[5]],[null,null,null,null,null],[null,null,null,null,null]],12:[[[1],[2],[3],[4],[5]],[null,null,null,null,null],[null,null,null,null,null]]};
  const oldNum={};UNITS.forEach(u=>{if(u.pw||u.named)return;u.days.forEach((_,k)=>{oldNum[`${u.wk}:${k+1}`]=String(u.dn(k+1));});});
  const strip=h=>h.replace(/^<span class="eyebrow">[\s\S]*?<\/span>/,'').replace(/<h2>[\s\S]*?<\/h2>/,'');
  const objRe=/<div class="example obj">[\s\S]*?<ul>([\s\S]*?)<\/ul><\/div>/;
