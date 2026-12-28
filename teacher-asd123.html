@@ -2158,7 +2158,7 @@ window.AEROBUILD = function (raw) {
       b = sub(b, "ids:[2,3,4,23,41]", "ids:[2,3,4,41]");
       b = sub(b, "ids:[5,6,7,22,24]", "ids:[5,6,7,22]");
       b = sub(b, "ids:[8,25,42]", "ids:[8,42]");
-      return sub(b, "ids:[51,52,9,53,54,10,56,26]", "ids:[51,52,61,9,53,62,54,64,10,56,26]");
+      return sub(b, "ids:[51,52,9,53,54,10,56,26]", "ids:[51,52,61,9,54,53,62,10,56,26]");
     },
     4: function (b) {
       b = sub(b, "27:[[1],[2],[3],[4],[5],[6],[7],[8],[9],[10]]};", "27:[[1],[2],[3],[4],[5],[6],[7],[8],[9],[10]],61:[[1],[2],[3],[4],[5]],62:[[1],[2],[3],[4],[5]],64:[[1],[2],[3],[4],[5]]};");
@@ -2169,7 +2169,7 @@ window.AEROBUILD = function (raw) {
     13: A, 14: A, 15: A, 16: A, 17: A, 18: A, 19: A,
     20: function (b, a) {
       a = sub(a, 'const PROJ61=PU(61', 'PROJW[61]=PROJ.Forces;PROJW[62]=PROJ.Airplanes;\nconst PROJ61=PU(61');
-      return sub(a, 'UNITS.push(...[PROJ61,PROJ62].filter(Boolean));', HELI_DEF + '\nUNITS.push(...[PROJ61,PROJ62,PROJ64].filter(Boolean));');
+      return sub(a, 'UNITS.push(...[PROJ61,PROJ62].filter(Boolean));', HELI_DEF + '\nUNITS.push(...[PROJ61,PROJ62].filter(Boolean));');
     },
     21: A, 22: A, 23: A, 24: A,
     25: function (b, a) { // only the water rocket final project (not the old one-week chapter boxes)
@@ -2188,11 +2188,11 @@ window.AEROBUILD = function (raw) {
     70: A, 71: A, 72: A, 73: A, 75: A, 76: A, 77: A,
     78: function (b) {
       b = sub(b, 'The course ends with a 10-day <b>final project</b>: teams design, 3D print and present a tricycle robot.', 'The course ends with a 10-day <b>final project</b>: teams design, 3D print, test and launch a water rocket.');
-      return b.replace(/\$\{sec\('Projects',\[[\s\S]*$/, "${sec('Projects',['The Aerospace chapter has 4 project weeks: a payload parachute, a paper airplane, a paper helicopter and a water bottle rocket. They are pass or fail and kept simple: who is in your group, a sim to try, then build, test, make one thing better and finish.','Each project day lists what to do. Check off each step when your team finishes it. There is nothing to write.','There are no job titles: everyone takes a turn at every task.','On Day 5, your <b>project snapshot card</b> shows every day you checked off. Screenshot it (or save it as an image) for Canvas.','The final project is a 3D-printed water rocket: cardboard prototypes, a Tinkercad nose cone and fin can, a 3D-printed build, a launch day just for fun, and a 6-slide presentation. Build 30 points, presentation 30, cardboard prototype 20, Tinkercad model 20.'])}\n");
+      return b.replace(/\$\{sec\('Projects',\[[\s\S]*$/, "${sec('Projects',['The Aerospace lessons come with 3 project weeks: a payload parachute, a paper airplane and a water bottle rocket. They are pass or fail and kept simple: who is in your group, a sim to try, then build, test, make one thing better and finish.','Each project day lists what to do. Check off each step when your team finishes it. There is nothing to write.','There are no job titles: everyone takes a turn at every task.','On Day 5, your <b>project snapshot card</b> shows every day you checked off. Screenshot it (or save it as an image) for Canvas.','The final project is a 3D-printed water rocket: cardboard prototypes, a Tinkercad nose cone and fin can, a 3D-printed build, a launch day just for fun, and a 6-slide presentation. Build 30 points, presentation 30, cardboard prototype 20, Tinkercad model 20.'])}\n");
     },
     79: A, 80: A, 82: A,
     83: function (b, a) {
-      a = sub(a, '3 projects (the payload parachute, the paper airplane and the water bottle rocket), <b>pass or fail</b>, done as a group, <b>5 points each</b>.', '4 projects (the payload parachute, the paper airplane, the paper helicopter and the water bottle rocket), <b>pass or fail</b>, done as a group, <b>5 points each</b>.');
+      a = sub(a, '3 projects (the payload parachute, the paper airplane and the water bottle rocket), <b>pass or fail</b>, done as a group, <b>5 points each</b>.', '3 projects (the payload parachute, the paper airplane and the water bottle rocket), <b>pass or fail</b>, done as a group, <b>5 points each</b>.');
       a = sub(a, 'Failing projects adds up: 1 failed project = 94% (A), 2 failed = 88% (B+) and 3 failed = 82% (B−) in classwork, even with all your daily work done.', 'Failing projects adds up: each failed project costs 5 classwork points, even with all your daily work done.');
       return sub(a, 'Exam 1 (Intro through Nuclear), Exam 2 (Forces and Airplanes), Exam 3 (Helicopters, Rockets and Orbits).', 'Exam 1 (Intro and Civil), Exam 2 (Mechanical and Electrical), Exam 3 (Aerospace, Chemical and Nuclear).');
     },
@@ -2209,10 +2209,10 @@ window.AEROBUILD = function (raw) {
   if (i !== 105) miss.push('expected 106 edition blocks, found ' + (i + 1));
   function rep(a, b) { code = sub(code, a, b, 'code: '); }
   // one chapter (Aerospace) holds four project weeks: look the project up by week, not just by chapter name
-  code = 'var PROJW={};const AEGRP=[[51,52,61],[9,53,62],[54,64],[10,56,26]];const AEG=w=>AEGRP.find(g=>g.includes(w));' +
+  code = 'var PROJW={};const AEGRP=[[51,52,61],[9,54,53,62],[10,56,26]];const AEG=w=>AEGRP.find(g=>g.includes(w));' +
     'const AEPRJ=w=>{const g=AEG(w);if(!g)return null;const p=g[g.length-1];return PROJW[p]||(p===26?PROJ.Aerospace:null);};\n' +
     // the Aerospace chapter shows as 4 tabs of its own (5A to 5D). Lesson numbers stay 5.1 to 5.10, the same as Basic Engineering.
-    "const AEPARTS=[{n:'Newtonian forces',c:'--u-frc',sim:['egg','flight']},{n:'Airplanes',c:'--u-pul',sim:['flight']},{n:'Helicopters',c:'--u-hel',sim:['heli']},{n:'Rockets and orbits',c:'--u-rkt',sim:['rocket','orbit']}];\n" +
+    "const AEPARTS=[{n:'Newtonian forces',c:'--u-frc',sim:['egg','flight']},{n:'Flight',c:'--u-pul',sim:['flight','heli']},{n:'Rockets and orbits',c:'--u-rkt',sim:['rocket','orbit']}];\n" +
     "const AEPART=w=>{const j=AEGRP.findIndex(g=>g.includes(w));return j<0?null:AEPARTS[j];};\n" +
     "const AESIM=w=>{const p=AEPART(w);if(!p)return null;const L=(SIMDOCK().Aerospace||[]);return p.sim.map(k=>L.find(x=>x[0]===k)).filter(Boolean);};\n" +
     "const AEUN=w=>UNITS.find(z=>z.wk===w);\n" +
@@ -2240,6 +2240,7 @@ window.AEROBUILD = function (raw) {
   var MARK = '// every question the page can show, after all the course changes above';
   if (code.indexOf(MARK) < 0) miss.push('render marker');
   else { var ins = '(' + AEROPATCH.toString() + ')();\n(' + AEROORDER.toString() + ')();\n' + MARK; code = code.replace(MARK, function () { return ins; }); }
+  rep(',51:[[1,2,3,4]],52:[[1,2,3,4]],53:[[1,2,3,4]],54:[[1,2,3,4]],56:[[1,2,3,4]]};globalThis.LAYOLD', ',51:[[1],[2,3,4]],52:[[1],[2,3,4]],53:[[1],[2,3,4]],54:[[1],[2,3,4]],56:[[1],[2,3,4]]};globalThis.LAYOLD');
   if (miss.length) console.warn('Aerospace Engineering build: not found:', miss);
   window.__aeroMiss = miss;
   return code;
@@ -4854,7 +4855,7 @@ function LITEPROG() {
       sheet.style.setProperty('--u', 'var(--u-sum)'); sheet.style.setProperty('--on-u', 'var(--paper)');
       if (cr) cr.innerHTML = '<b>My progress</b>';
       var all = 0, done = 0;
-      var rows = SECT.map(function (sc, ci) {
+      var rows = (window.EDTABS || SECT).map(function (sc, ci) {
         var cd = 0, ct = 0, chips = '';
         sc.ids.forEach(function (w) {
           var u = UNITS.find(function (x) { return x.wk === w; }); if (!u) return;
@@ -4878,11 +4879,11 @@ function LITEPROG() {
           });
         });
         if (!ct) return '';
-        return '<div class="pgr"><b>' + (ci + 1) + '. ' + e2(sc.n) + '</b><span>' + cd + '/' + ct + '</span><div class="pgchips">' + chips + '</div></div>';
+        return '<div class="pgr"><b>' + (window.EDTABS ? '' : (ci + 1) + '. ') + e2(sc.n) + '</b><span>' + cd + '/' + ct + '</span><div class="pgchips">' + chips + '</div></div>';
       }).join('');
       var course = (document.querySelector('header h1') || {}).textContent || 'Engineering';
       sheet.innerHTML = '<section class="lesson"><span class="eyebrow">' + e2(course) + ' · progress</span><h2>My progress</h2>' +
-        '<div class="pgtop"><div class="sc-field"><label for="nameIn-pg">Name</label><input type="text" id="nameIn-pg" class="nameIn" placeholder="Type your name" value="' + e2(S.name || '') + '" autocomplete="name"></div>' +
+        '<div class="pgtop">' +
         '<div class="pgsum"><b>' + done + ' of ' + all + '</b> days completed <div class="pgbar"><i style="width:' + (all ? Math.round(100 * done / all) : 0) + '%"></i></div></div></div>' +
         (typeof saveBlock === 'function' ? saveBlock() : '') +
         '<div class="pgopen"><button type="button" class="btn ghost" data-edopen>🌐 Open in a browser</button><span class="cap">Opening from Canvas or a downloaded file? Try a browser instead.</span></div>' +
@@ -7078,11 +7079,11 @@ function projHTML(u,d,place){
  const pu=UNITS.find(x=>x.wk===P.wk);if(!pu)return '';
  if(place==='end')return '';
  const due=pu.dn(pu.days.length),flat=sc.ids.flatMap(w=>{const x=UNITS.find(z=>z.wk===w);return x?x.days.map((_,k)=>[w,k+1]):[];}),pos=flat.findIndex(f=>f[0]===u.wk&&f[1]===d)+1,end=flat.findIndex(f=>f[0]===pu.wk&&f[1]===pu.days.length)+1,left=end-pos;
- if(u.wk!==P.wk){if(sc.ids[0]!==u.wk||d!==1)return '';return `<div class="projbar" role="note"><span>${P.icon} <b>${P.pt?'Coming up':'Chapter project'}: ${P.name}</b></span><span class="due">${P.pt?'Tinkercad week after the lessons':'Due at the end of the project week'} · ${left} class day${left===1?'':'s'} left</span><button type="button" data-pjtab="${pu.id}">⭐ ${P.pt?'See the Tinkercad week':'Open the project rules'} →</button></div>`;}
+ if(u.wk!==P.wk){if(sc.ids[0]!==u.wk||d!==1)return '';return `<div class="projbar" role="note"><span>${P.icon} <b>${P.pt?'Coming up':'Chapter project'}: ${P.name}</b></span><span class="due">${P.pt?'Tinkercad week after the lessons':'Due at the end of the project week'}</span><button type="button" data-pjtab="${pu.id}">⭐ ${P.pt?'See the Tinkercad week':'Open the project rules'} →</button></div>`;}
  const tl=sgTop(sc.ids).map(w=>{const x=UNITS.find(z=>z.wk===w),gm=sgMem(w),lx=gm[gm.length-1]||x;return x?`<li${gm.some(m=>m.wk===u.wk)?' class="now"':''}><b>${w===P.wk?(P.pt?'Tinkercad week':'Project week'):x.rt?x.title:'Lessons'}${x.named||x.pw?'':` ${x.dn(1)}–${lx.dn(lx.days.length)}`}.</b> ${gm.map(m=>P.steps[m.wk]).find(Boolean)||(x.rt?(x.named?'Study guide and practice exam.':'Review the chapter and take the section mastery check.'):'')}</li>`:'';}).join('');
  const body=`<p>${P.goal}</p><h4>Rules</h4><ul>${P.rules.map(x=>`<li>${x}</li>`).join('')}</ul><h4>What you turn in</h4><ul>${P.deliver.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Timeline</h4><ol class="ptl">${tl}</ol>${RUBRIC(P)}`;
  if(d===1&&!PFLOW[u.wk])return `<section class="proj gold"><span class="eyebrow">⭐ ${P.pt?'Tinkercad week · a regular participation week, done on your own':'Project week · everything about your project is here'}</span><h3>${P.icon} ${P.name}</h3><p class="due">${P.pt?'Turn in all 25 screenshots at the end of Day 5.':'Due at the end of the project week.'}</p>${P.fig?P.fig():''}${body}</section>`;
- return `<details class="proj gold"><summary><span>⭐ ${P.icon} <b>${P.pt?'Rules and what to turn in':'Project rules, what to turn in, and grading'}</b></span><span class="due">${P.pt?'Screenshots due at the end of Day 5':'Due at the end of the project week'} · ${left===0?'due today':left+' day'+(left>1?'s':'')+' left'}</span></summary>${body}</details>`;
+ return `<details class="proj gold"><summary><span>⭐ ${P.icon} <b>${P.pt?'Rules and what to turn in':'Project rules, what to turn in, and grading'}</b></span><span class="due">${P.pt?'Screenshots due at the end of Day 5':'Due at the end of the project week'}</span></summary>${body}</details>`;
 }
 
 //@@ED-B
@@ -16901,8 +16902,11 @@ function verTab(u,d){const vs=u.days.map((_,k)=>k+1).filter(k=>k>=u.verFrom),don
  const b=document.createElement('button');b.className='dtab'+(nd===vs.length?' done':'');b.role='tab';b.setAttribute('aria-selected',d>=u.verFrom);
  b.innerHTML=`<b>Practice final</b><span>A, B and C</span><small>${nd} of ${vs.length} done</small>`;
  b.onclick=()=>{keepAt('#daytabs',()=>{S.day=d>=u.verFrom?d:(vs.find(x=>!done(x))||u.verFrom);save();render();});};return b;}
+// ---- no save/load files where the course opens one section at a time (Basic, Aerospace) and in the teacher's master ----
+function NOSAVE(){return window.EDLOCK===''||window.EDLOCK==='basic'||window.EDLOCK==='aero'||window.EDLOCK==='adv';}
 // ---- days with no questions (Tinkercad weeks and project weeks) count as done when every box is checked ----
 function ckDay(u,d){if(!u||u.qs.some(q=>q.d===d))return null;
+ if(S.tmk&&S.tmk[`w${u.wk}d${d}`])return {n:1,of:1}; /* marked complete by the teacher (master file) */
  if(PJDAY[u.wk]&&PJLAX.includes(u.wk)){const ck=((PJDAY[u.wk][d-1])||{ck:[]}).ck;if(!ck.length)return null;return {n:ck.filter(z=>S.chk&&S.chk[z[0]]).length,of:ck.length,at:(S.ckAt||{})[`w${u.wk}d${d}`]};}
  if(PJDAY[u.wk]&&PJDAY[u.wk][d-1]){const ck=PJDAY[u.wk][d-1].ck,nb=((S.notes&&S.notes[`p${u.wk}-nb${d}-0`])||'').trim()?1:0; /* final project: every box checked and the day's notebook response written */
   return {n:ck.filter(z=>S.chk&&S.chk[z[0]]).length+nb,of:ck.length+1};}
@@ -17118,10 +17122,10 @@ function loadPick(){const i=document.createElement('input');i.type='file';i.acce
 //@@ED-A
     catch(e){PENDING=null;if(box)box.innerHTML=`<p class="sgfb bad">That file is not an Aerospace Engineering progress file. Pick the .json file you saved from this site.</p>`;}};r.readAsText(f);};i.click();}
 //@@ED-END
-function saveNag(){const n=countDone(S),since=n-(S.doneAtSave||0),old=S.lastSave&&Date.now()-S.lastSave>7*864e5,snz=S.snooze&&Date.now()-S.snooze<864e5;
+function saveNag(){if(NOSAVE())return '';const n=countDone(S),since=n-(S.doneAtSave||0),old=S.lastSave&&Date.now()-S.lastSave>7*864e5,snz=S.snooze&&Date.now()-S.snooze<864e5;
   if(snz||since<=0||!(since>=3||old))return '';
   return `<div class="savenag" id="saveNag" role="status"><span>💾 <b>${since} lesson${since>1?'s':''} done since your last save.</b> ${S.lastSave?`Last saved ${fmtDay(S.lastSave)}.`:'You have not saved your progress yet.'} Save a copy so you don’t lose it.</span><span class="savebtns"><button type="button" class="btn" data-savefile>Save now</button><button type="button" class="btn ghost" data-savelater>Later</button></span></div>`;}
-function saveBlock(){return `<section class="savebox"><h3>Save your progress</h3><p>Your progress is stored only in this browser on this device. Save a file to keep a copy, then load it on any device, in any browser, or after your browser data gets cleared.</p>
+function saveBlock(){if(NOSAVE())return '';return `<section class="savebox"><h3>Save your progress</h3><p>Your progress is stored only in this browser on this device. Save a file to keep a copy, then load it on any device, in any browser, or after your browser data gets cleared.</p>
   <div class="nextrow" style="justify-content:flex-start;gap:10px;flex-wrap:wrap"><button type="button" class="btn" data-savefile>💾 Save my progress</button><button type="button" class="btn ghost" data-loadfile>📂 Load my progress</button></div>
   <p class="cap" id="saveMsg">${S.lastSave?`Last saved ${fmtDay(S.lastSave)}.`:'You have not saved a copy yet.'}</p><div id="loadBox"></div></section>`;}
 document.addEventListener('click',e=>{
@@ -17239,7 +17243,7 @@ function renderHelp(){const sheet=document.getElementById('sheet'),cr=document.g
  ${sec('Section mastery and exams',['Each section ends with a <b>section mastery</b> lesson that reviews that section and has a 30-question <b>section mastery check</b>. The course starts with two weeks of Intro (the second is a Tinkercad 3D modeling week), then four days each on Civil, Mechanical, Electrical, Chemical and Nuclear engineering, each tied to flight and spaceflight. Civil and Electrical each spend 3 days on lessons and the fourth day building in Tinkercad. Then it turns to aerospace: Forces, Airplanes, Helicopters, Rockets and Orbits. Forces, Airplanes and Rockets each have a week of lessons and a project week. There are three <b>exams</b> on paper in class: Exam 1 (Intro through Nuclear) at the end of Nuclear, Exam 2 (Forces and Airplanes) at the end of Airplanes, and Exam 3 (Helicopters, Rockets and Orbits) at the end of Orbits. Each one has a <b>test week</b> first: 3 prep days with flashcards, games and 2 practice exams, then the test day. The course ends with a 10-day <b>final project</b>: teams design, 3D print, test, improve and launch a water rocket.','Section mastery checks, practice exams and practice finals are scored: one answer per question, and your score is the percent you get right.','Use the <b>Study</b> tab first: flashcards, matching, fill in the blank, and mini quizzes.','You can take them again with new numbers, and your best score is kept.'])}
  ${sec('Projects',['Forces, Airplanes and Rockets each have a project: a payload parachute, a paper airplane and a standard water bottle rocket. Each chapter ends with a project week that walks you through it.','The final project is a 3D-printed water rocket: cardboard prototypes, a Tinkercad nose cone and fin can, a 3D-printed build, a launch day just for fun, and a 6-slide presentation. Build 30 points, presentation 30, cardboard prototype 20, Tinkercad model 20.','Every project week runs the same 5 days: Day 1 define the scope and start, Day 2 finalize, Day 3 test, then revise, Day 4 revise again, Day 5 final test and complete.','Each project day has a checklist, an engineering notebook and data forms. The math is done for you as you type.','On Day 5, your <b>project snapshot card</b> compiles your team, scope, notes, revisions and data. Screenshot it (or save it as an image) for Canvas. The rubric shows exactly how the project is graded.'])}
 //@@ED-END
- ${sec('Save your progress',['Your progress is stored only in this browser on this device. Clearing browser data or switching devices loses it.','Open <b>📋 My progress</b> and tap <b>💾 Save my progress</b>. Keep the file in your Google Drive.','On a new device, tap <b>📂 Load my progress</b> and pick the file.','When you see the yellow reminder, save.'])}
+ ${NOSAVE()?'':sec('Save your progress',['Your progress is stored only in this browser on this device. Clearing browser data or switching devices loses it.','Open <b>📋 My progress</b> and tap <b>💾 Save my progress</b>. Keep the file in your Google Drive.','On a new device, tap <b>📂 Load my progress</b> and pick the file.','When you see the yellow reminder, save.'])}
  ${sec('Tools',['<b>∑ Formulas:</b> every formula in the course. Search it, or see the ones for the lesson you are on.','<b>🖩 Calculator:</b> a calculator you can drag anywhere on the screen.','<b>📋 My progress:</b> every lesson’s score, date, and code in one place.','<b>Dark mode:</b> easier on the eyes at night.'])}
  <div class="nextrow" style="justify-content:flex-start;margin-top:12px"><button type="button" class="btn" data-pgback>← Back to my lessons</button></div></section>`;}
 document.addEventListener('click',e=>{if(e.target.closest('#helpBtn')){S.page='help';save();render();scrollTo(0,0);}});
@@ -17265,7 +17269,7 @@ function renderProgress(){
 //@@ED-A
   sheet.innerHTML=`<section class="lesson"><span class="eyebrow">Aerospace Engineering · progress report</span><h2>My progress</h2>
 //@@ED-END
-   <div class="pgtop"><div class="sc-field"><label for="nameIn-pg">Name</label><input type="text" id="nameIn-pg" class="nameIn" placeholder="Type your name" value="${esc(S.name)}" autocomplete="name"></div>
+   <div class="pgtop">
    <div class="pgsum"><b>${done} of ${all}</b> lessons and project days done <div class="pgbar"><i style="width:${all?Math.round(100*done/all):0}%"></i></div></div></div>
    <p class="cap">Every lesson and checklist day is listed here, with its score, when you finished it, and its completion code. Screenshot one chapter at a time for Canvas, or print this page. Tap a lesson number to go to it.</p>
    ${saveBlock()}<div class="nextrow" style="justify-content:flex-start;gap:10px;flex-wrap:wrap"><button type="button" class="btn ghost" data-pgprint>Print or save as PDF</button><button type="button" class="btn ghost" data-pgback>← Back to my lessons</button></div>
@@ -17307,7 +17311,7 @@ function rerenderQ(id){
 function win(s){s.done=true;s.how='correct';s.msg='';s.at=Date.now();s.cheer=CHEERS[Math.floor(Math.random()*CHEERS.length)];}
 
 document.addEventListener('input',e=>{
-  if(e.target.classList&&e.target.classList.contains('nameIn')){S.name=e.target.value;save();document.querySelectorAll('.ccode').forEach(el=>{const u=UNITS.find(x=>x.id===el.dataset.u);if(u)el.textContent=codeText(u,+el.dataset.d);});}
+  if(e.target.classList&&e.target.classList.contains('nameIn')){S.name=e.target.value;save();document.querySelectorAll('.nameIn').forEach(x=>{if(x!==e.target&&x.value!==S.name)x.value=S.name;});try{pjCLater();}catch(x){}document.querySelectorAll('.ccode').forEach(el=>{const u=UNITS.find(x=>x.id===el.dataset.u);if(u)el.textContent=codeText(u,+el.dataset.d);});}
 });
 document.addEventListener('click',e=>{
   const rd=e.target.closest('[data-redo],[data-redo-yes],[data-redo-no]');
@@ -17358,7 +17362,7 @@ function afterFail(q){const u=unitOf(q);render();const f=document.getElementById
 setInterval(()=>document.querySelectorAll('.clock').forEach(c=>c.textContent=stampTime()),30000);
 
 function renderFoot(){
-  const f=document.getElementById('footCtl');
+  const f=document.getElementById('footCtl');if(window.EDLOCK){f.innerHTML='';return;}
   f.innerHTML=`<button id="rst">Start over</button>`;
   rst.onclick=()=>{f.innerHTML=`<span class="confirm">Erase all your answers? <button id="rY">Yes, erase</button><button id="rN">Cancel</button></span>`;
     rY.onclick=()=>{S={q:{},tab:'w21',day:1,name:'',salt:newSalt()};save();render();scrollTo(0,0);}; rN.onclick=renderFoot;};
@@ -19415,6 +19419,45 @@ basicCondense();basicKeyFormulas();
    own.slice(-10).forEach((q,k)=>{const n=pick[k],keep={id:q.id,d:q.d,n:q.n};Object.keys(q).forEach(x=>delete q[x]);Object.assign(q,JSON.parse(JSON.stringify(n)),keep);});}
   {const cs=document.createElement('style');cs.textContent='.cvrev{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.cvrev .example{margin:0}';document.head.appendChild(cs);}}}
 
+
+// ---- ONE TAB PER RELEASE (Basic and Aerospace): units are named for their branch of engineering, projects for what students build,
+//      exams by number. Each tab is one Canvas link (see the release lock). Lesson numbers stay the same. ----
+(function(){if(window.ED!=='basic'&&window.ED!=='aero')return;
+ const PLAN=window.ED==='aero'?[
+  ['unit','Intro to Engineering',[21]],['project','Tinkercad 3D modeling',[28]],['unit','Civil Engineering',[2,3,4]],['exam','Exam 1',[41]],
+  ['unit','Mechanical Engineering',[5,6,7,22]],['unit','Electrical Engineering',[8]],['exam','Exam 2',[42]],
+  ['unit','Chemical Engineering',[11]],['unit','Nuclear Engineering',[12]],
+  ['unit','Aerospace: forces',[51,52]],['project','Payload parachute',[61]],
+  ['unit','Aerospace: flight',[9,54,53]],['project','Paper airplane',[62]],
+  ['unit','Aerospace: rockets and orbits',[10,56]],['project','Bottle rocket',[26]],
+  ['exam','Exam 3',[43]],['final','3D-printed water rocket',[27]]]:[
+  ['unit','Intro to Engineering',[21]],['project','Tinkercad 3D modeling',[28]],['unit','Civil Engineering',[2,3,4]],['project','Balsa bridge',[23]],['exam','Exam 1',[41]],
+  ['unit','Mechanical Engineering',[5,6,7,22]],['project','LEGO clock',[24]],['unit','Electrical Engineering',[8]],['project','Tinkercad circuits',[25]],['exam','Exam 2',[42]],
+  ['unit','Aerospace Engineering',[51,52,9,53,54,10,56]],['project','Bottle rocket',[26]],
+  ['unit','Chemical Engineering',[11]],['unit','Nuclear Engineering',[12]],['exam','Exam 3',[43]],['final','3D-printed robot',[27]]];
+ const has=w=>UNITS.some(u=>u.wk===w);
+ const T=PLAN.map(([k,n,ids])=>({k,n,ids:ids.filter(has)})).filter(t=>t.ids.length);
+ UNITS.forEach((u,i)=>{if(T.some(t=>t.ids.includes(u.wk)))return;let j=-1;for(let p=i-1;p>=0&&j<0;p--)j=T.findIndex(t=>t.ids.includes(UNITS[p].wk));(T[j]||T[0]).ids.push(u.wk);console.warn('Tabs: unit',u.wk,'joined',(T[j]||T[0]).n);});
+ const ord=T.flatMap(t=>t.ids);UNITS.sort((a,b)=>ord.indexOf(a.wk)-ord.indexOf(b.wk));
+ const U=w=>UNITS.find(u=>u.wk===w);
+ // day tabs: the lessons of one tab show together; projects and exams stand alone
+ Object.keys(SGRP).forEach(k=>delete SGRP[k]);Object.keys(SLEAD).forEach(k=>delete SLEAD[k]);
+ T.forEach(t=>{if(t.k==='unit'&&t.ids.length>1){SGRP[t.ids[0]]={ids:t.ids.slice(),t:t.n};t.ids.forEach(w=>SLEAD[w]=t.ids[0]);}});
+ window.EDTABS=T;
+ const tabOf=w=>T.findIndex(t=>t.ids.includes(w));
+ const st=document.createElement('style');st.textContent='#secs .sec small.secsub{display:block;font-size:.72em;font-weight:600;opacity:.7;margin-top:1px;line-height:1.2}#secs .sec.pjsec{background:color-mix(in srgb,#F4B92A 16%,var(--paper,#fff));border-color:#E3A700}#secs .sec.pjsec[aria-selected="true"]{background:color-mix(in srgb,#F4B92A 38%,var(--paper,#fff))}#secs .sec .pjic{font-style:normal;margin-right:6px}#secs .sec .exsq{background:var(--u)}';document.head.appendChild(st);
+ // what each tab says under its name: the lessons, Project or Final project, or what the exam covers (worked out when drawn: numbers settle late)
+ const subs=()=>{let since=[];T.forEach(t=>{
+  if(t.k==='unit'){const a=U(t.ids[0]),b=U(t.ids[t.ids.length-1]);const n0=a.dn(1),n1=b.dn(b.days.length);t.sub=n0===n1?`Lesson ${n0}`:`Lessons ${n0}–${n1}`;const nm=t.n==='Intro to Engineering'?'Intro':t.n.replace(/ Engineering$/,'').replace(/^Aerospace: .*/,'Aerospace');if(!since.includes(nm))since.push(nm);}
+  else if(t.k==='exam'){t.sub=since.length?since.join(', ').replace(/, ([^,]*)$/,' and $1'):'';since=[];}
+  else t.sub=t.k==='final'?'Final project':'Project';});};
+ window.renderTabs=function(){subs();const cu=UNITS.find(u=>u.id===S.tab)||UNITS[0],ci=tabOf(cu.wk);const sc=document.getElementById('secs');sc.innerHTML='';
+  T.forEach((t,k)=>{const u0=U(t.ids[0]),b=document.createElement('button');b.className='sec'+(t.k==='exam'?' exsec':t.k==='unit'?'':' pjsec');b.role='tab';b.dataset.tab=k;
+   b.style.setProperty('--u',`var(${(u0&&u0.color)||'--u-sum'})`);b.setAttribute('aria-selected',String(k===ci));
+   b.innerHTML=`${t.k==='exam'?'<i class="exsq"></i>':t.k==='unit'?'<i></i>':`<i class="pjic">${t.k==='final'?'🏆':'⭐'}</i>`}<span>${esc(t.n)}<small class="secsub">${esc(t.sub||'')}</small></span>`;
+   b.onclick=()=>{keepAt('#secs',()=>{S.page=null;S.tab='w'+t.ids[0];S.day=1;save();render();});};sc.appendChild(b);});
+  const tb=document.getElementById('tabs');if(tb){tb.innerHTML='';tb.hidden=true;}};
+})();
 // every question the page can show, after all the course changes above
 ALL.length=0;UNITS.forEach(u=>ALL.push(...u.qs));
 render();
@@ -19662,7 +19705,7 @@ html,body{overflow-x:clip}
 </style>
 <script id="teacher-notes">/* TEACHER NOTES: a button beside Progress/Info that opens this semester's Canvas links and a teacher mode switch. Only in the master file. */
 (function(){
-var N={"master": "https://marsh-engineering.github.io/teacher-asd123.html", "classes": [{"n": "Basic Engineering", "note": "Opens one section at a time. Post the next link on Canvas, replacing the old one.", "links": [["Intro", "https://marsh-engineering.github.io/basic.html?release=1-intro-egehb"], ["Civil + Exam 1", "https://marsh-engineering.github.io/basic.html?release=2-civil-svbwq"], ["Mechanical", "https://marsh-engineering.github.io/basic.html?release=3-mechanical-th58c"], ["Electrical + Exam 2", "https://marsh-engineering.github.io/basic.html?release=4-electrical-kfb6g"], ["Aerospace", "https://marsh-engineering.github.io/basic.html?release=5-aerospace-xghh2"], ["Chemical", "https://marsh-engineering.github.io/basic.html?release=6-chemical-9stge"], ["Nuclear + Exam 3 + Final project", "https://marsh-engineering.github.io/basic.html?release=7-nuclear-xwhqp"]]}, {"n": "Aerospace Engineering", "note": "Opens one section at a time. Post the next link on Canvas, replacing the old one.", "links": [["Intro", "https://marsh-engineering.github.io/aerospace.html?release=1-intro-aeyug"], ["Civil + Exam 1", "https://marsh-engineering.github.io/aerospace.html?release=2-civil-72hyg"], ["Mechanical", "https://marsh-engineering.github.io/aerospace.html?release=3-mechanical-nn5r5"], ["Electrical + Exam 2", "https://marsh-engineering.github.io/aerospace.html?release=4-electrical-pfnve"], ["Chemical", "https://marsh-engineering.github.io/aerospace.html?release=5-chemical-j86m3"], ["Nuclear", "https://marsh-engineering.github.io/aerospace.html?release=6-nuclear-tspkg"], ["Aerospace (forces, airplanes, helicopters, rockets) + Exam 3 + Final project", "https://marsh-engineering.github.io/aerospace.html?release=7-aerospace-ehm4t"]]}, {"n": "Advanced Engineering", "note": "Fully open. Post this one link once.", "links": [["Whole course", "https://marsh-engineering.github.io/advanced.html"]]}, {"n": "FTC Robotics", "note": "Fully open. Post this one link once.", "links": [["Whole course", "https://marsh-engineering.github.io/ftc.html"]]}]},D=document;
+var N={"master": "https://marsh-engineering.github.io/teacher-asd123.html", "classes": [{"n": "Basic Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/basic.html?release=1-intro-4kcm9"], ["Tinkercad 3D modeling", "https://marsh-engineering.github.io/basic.html?release=2-tinkercad-dk7fg"], ["Civil Engineering", "https://marsh-engineering.github.io/basic.html?release=3-civil-ds7c6"], ["Balsa bridge", "https://marsh-engineering.github.io/basic.html?release=4-balsa-bridge-e4ghf"], ["Exam 1", "https://marsh-engineering.github.io/basic.html?release=5-exam-1-8bxpj"], ["Mechanical Engineering", "https://marsh-engineering.github.io/basic.html?release=6-mechanical-6jd8r"], ["LEGO clock", "https://marsh-engineering.github.io/basic.html?release=7-lego-clock-zbrk8"], ["Electrical Engineering", "https://marsh-engineering.github.io/basic.html?release=8-electrical-u2kev"], ["Tinkercad circuits", "https://marsh-engineering.github.io/basic.html?release=9-circuits-5pkvg"], ["Exam 2", "https://marsh-engineering.github.io/basic.html?release=10-exam-2-6ygce"], ["Aerospace Engineering", "https://marsh-engineering.github.io/basic.html?release=11-aerospace-2dtk3"], ["Bottle rocket", "https://marsh-engineering.github.io/basic.html?release=12-bottle-rocket-f2b7s"], ["Chemical Engineering", "https://marsh-engineering.github.io/basic.html?release=13-chemical-mvkp7"], ["Nuclear Engineering", "https://marsh-engineering.github.io/basic.html?release=14-nuclear-kj8my"], ["Exam 3", "https://marsh-engineering.github.io/basic.html?release=15-exam-3-782hy"], ["3D-printed robot (final project)", "https://marsh-engineering.github.io/basic.html?release=16-final-robot-96jqv"]]}, {"n": "Aerospace Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/aerospace.html?release=1-intro-q77fp"], ["Tinkercad 3D modeling", "https://marsh-engineering.github.io/aerospace.html?release=2-tinkercad-w8x2k"], ["Civil Engineering", "https://marsh-engineering.github.io/aerospace.html?release=3-civil-kxje6"], ["Exam 1", "https://marsh-engineering.github.io/aerospace.html?release=4-exam-1-fhte8"], ["Mechanical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=5-mechanical-f7y8d"], ["Electrical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=6-electrical-cyfry"], ["Exam 2", "https://marsh-engineering.github.io/aerospace.html?release=7-exam-2-xbm9f"], ["Chemical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=8-chemical-n8675"], ["Nuclear Engineering", "https://marsh-engineering.github.io/aerospace.html?release=9-nuclear-f6mrq"], ["Aerospace: forces", "https://marsh-engineering.github.io/aerospace.html?release=10-forces-mxy9f"], ["Payload parachute", "https://marsh-engineering.github.io/aerospace.html?release=11-parachute-kfh7s"], ["Aerospace: flight", "https://marsh-engineering.github.io/aerospace.html?release=12-flight-zbj34"], ["Paper airplane", "https://marsh-engineering.github.io/aerospace.html?release=13-paper-airplane-ky8rn"], ["Aerospace: rockets and orbits", "https://marsh-engineering.github.io/aerospace.html?release=14-rockets-r6b3u"], ["Bottle rocket", "https://marsh-engineering.github.io/aerospace.html?release=15-bottle-rocket-ebajz"], ["Exam 3", "https://marsh-engineering.github.io/aerospace.html?release=16-exam-3-hhcnq"], ["3D-printed water rocket (final project)", "https://marsh-engineering.github.io/aerospace.html?release=17-final-rocket-xkh8q"]]}, {"n": "Advanced Engineering", "note": "Fully open. Post this one link once.", "links": [["Whole course", "https://marsh-engineering.github.io/advanced.html"]]}, {"n": "FTC Robotics", "note": "Fully open. Post this one link once.", "links": [["Whole course", "https://marsh-engineering.github.io/ftc.html"]]}]},D=document;
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var css='#tnBtn{white-space:nowrap}#tn{position:fixed;inset:0;z-index:2147481000;background:rgba(15,23,42,.55);display:flex;justify-content:center;align-items:flex-start;padding:max(16px,env(safe-area-inset-top,0px)) 12px 16px;overflow-y:auto}#tn[hidden]{display:none}'
 +'#tn .tnb{width:min(860px,100%);background:var(--paper,#fff);color:var(--ink,#1A2733);border-radius:20px;padding:20px 22px 26px;box-shadow:0 24px 60px rgba(0,0,0,.35);font:16px/1.5 var(--f-body,system-ui,sans-serif)}'
@@ -19733,6 +19776,48 @@ function hook(){
  return true}
 D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-trev]');if(!b)return;e.preventDefault();e.stopPropagation();
  var id=b.dataset.trev,x=D.getElementById('trev-'+id);OPEN[id]=!OPEN[id];if(x)x.hidden=!OPEN[id];b.setAttribute('aria-expanded',String(OPEN[id]));b.textContent=lab(OPEN[id])},true);
+if(window.EDCORE&&!hook()){var n=0,t=setInterval(function(){if(hook()||++n>200)clearInterval(t)},150)}
+})();
+
+
+/* TEACHER MARK COMPLETE (master file only): a bar at the top of every lesson page with "Mark this day complete" and
+   "Mark the whole section complete", so the teacher can keep track of where each class is. Undo puts a day back.
+   Days marked this way look done everywhere (day tabs, progress page). Student files never get this. */
+(function(){
+if(window.EDLOCK)return;
+var D=document,TXT='Marked complete by the teacher.';
+var st=D.createElement('style');
+st.textContent='.tmbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;padding:10px 14px;border-radius:14px;border:1.5px dashed #F4B92A;background:color-mix(in srgb,#F4B92A 10%,var(--paper,#fff));font:600 .9rem/1.4 system-ui,-apple-system,sans-serif;color:var(--ink,#1A2733)}'
++'.tmbar .tml{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-right:4px}.tmbar .tmok{color:#15803d}'
++'.tmbar button{padding:6px 12px;border-radius:999px;border:1.5px solid #F4B92A;background:var(--paper,#fff);color:var(--ink,#1A2733);font:700 .85rem/1.2 system-ui,-apple-system,sans-serif;cursor:pointer}.tmbar button.tmgo{background:#F4B92A;color:#1A2733}.tmbar button:hover{filter:brightness(.95)}';
+D.head.appendChild(st);
+var key=function(u,d){return 'w'+u.wk+'d'+d};
+var qsOf=function(u,d){return (u.qs||[]).filter(function(q){return q.d===d})};
+function done(u,d){var dq=qsOf(u,d),k=key(u,d);
+ if(dq.length)return dq.every(function(q){return S.q[q.id]&&S.q[q.id].done})&&!!S.fb&&S.fb[k]!==undefined;
+ var c=null;try{c=ckDay(u,d)}catch(e){}if(c)return c.n===c.of;return !!(S.tmk&&S.tmk[k]);}
+function mark(u,d){var k=key(u,d),now=Date.now();S.fb=S.fb||{};S.tmk=S.tmk||{};
+ qsOf(u,d).forEach(function(q){var o=S.q[q.id];if(o&&o.done)return;S.q[q.id]={done:true,how:'given',tm:1,at:now};if(S.fail)delete S.fail[k];});
+ if(qsOf(u,d).length){if(S.fb[k]===undefined)S.fb[k]=TXT;}else S.tmk[k]=1;}
+function unmark(u,d){var k=key(u,d);
+ qsOf(u,d).forEach(function(q){var o=S.q[q.id];if(o&&o.tm)delete S.q[q.id];});
+ if(S.fb&&S.fb[k]===TXT)delete S.fb[k];if(S.tmk)delete S.tmk[k];}
+function secOf(u){var G=window.EDTABS||SECT;return G.find(function(s){return s.ids.indexOf(u.wk)>=0})}
+function secDays(sc){var a=[];sc.ids.forEach(function(w){var x=UNITS.find(function(z){return z.wk===w});if(x)x.days.forEach(function(_,i){a.push([x,i+1])})});return a}
+function bar(){if(S.page)return;var sh=D.getElementById('sheet');if(!sh||sh.querySelector('.tmbar'))return;
+ var u=UNITS.find(function(x){return x.id===S.tab});if(!u)return;var d=S.day||1,sc=secOf(u),lab=String(u.dn(d)),dn=done(u,d);
+ var all=sc?secDays(sc):[],left=all.filter(function(p){return !done(p[0],p[1])}).length;
+ var h='<span class="tml">Teacher</span>'+(dn?'<span class="tmok">✓ '+lab+' is complete</span> <button type="button" data-tm="undo">Undo</button>':'<button type="button" class="tmgo" data-tm="day">✓ Mark '+lab+' complete</button>');
+ if(sc)h+=left?'<button type="button" data-tm="sec">✓ Mark all of '+sc.n+' complete ('+left+' day'+(left>1?'s':'')+' left)</button>':'<span class="tmok">✓ All of '+sc.n+' is complete</span> <button type="button" data-tm="secundo">Undo '+sc.n+'</button>';
+ var b=D.createElement('div');b.className='tmbar';b.setAttribute('role','group');b.setAttribute('aria-label','Teacher progress');b.innerHTML=h;sh.insertBefore(b,sh.firstChild);}
+D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tm]');if(!b)return;e.preventDefault();e.stopPropagation();
+ var u=UNITS.find(function(x){return x.id===S.tab});if(!u)return;var d=S.day||1,sc=secOf(u),a=b.dataset.tm;
+ if(a==='day')mark(u,d);else if(a==='undo')unmark(u,d);
+ else if(a==='sec'&&sc)secDays(sc).forEach(function(p){if(!done(p[0],p[1]))mark(p[0],p[1])});
+ else if(a==='secundo'&&sc)secDays(sc).forEach(function(p){unmark(p[0],p[1])});
+ try{save()}catch(x){}var y=scrollY;try{render()}catch(x){}scrollTo(0,y);},true);
+function hook(){if(typeof render!=='function'||typeof UNITS==='undefined'||typeof S==='undefined'||typeof SECT==='undefined')return false;
+ var o=render;window.render=function(){var r=o.apply(this,arguments);try{bar()}catch(e){}return r};try{render()}catch(e){}return true}
 if(window.EDCORE&&!hook()){var n=0,t=setInterval(function(){if(hook()||++n>200)clearInterval(t)},150)}
 })();
 </script>
