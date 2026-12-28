@@ -121,7 +121,8 @@ var bars=['r','l'].map(function(side){var bar=D.createElement('div');bar.classNa
  bar.innerHTML='<i></i><b><span class="gk">'+(rs.charAt(0)==='\u0001'?'<span class="gsh"></span>'+sv+' class="grs">'+rs.slice(1).split('\u0002')[0]+'</svg>'+sv+' class="hbs">'+rs.split('\u0002')[1]+'</svg>':sv+'>'+rs+'</svg>')+'</span></b>';
  D.body.appendChild(bar);bar._t=null;bar._dist=0;bar._dir=1;bar._spd=0;return bar});
 var drag=false,raf=0,fxRaf=0;
-var max=function(){return Math.max(0,D.documentElement.scrollHeight-innerHeight)};
+/* the page height is measured at most twice a second, not on every frame while scrolling (much smoother on iPads) */
+var MX=0,mxT=-1e9,max=function(){var n=performance.now();if(n-mxT>500){MX=Math.max(0,D.documentElement.scrollHeight-innerHeight);mxT=n}return MX};var mxReset=function(){mxT=-1e9};W.addEventListener('resize',mxReset);D.addEventListener('fullscreenchange',mxReset);D.addEventListener('webkitfullscreenchange',mxReset);
 // propeller blur fades out after the page stops moving
 var fx=function(){fxRaf=0;var more=false;bars.forEach(function(bar){bar._spd*=.86;if(bar._spd>.02)more=true;paintSpeed(bar)});if(more)fxRaf=requestAnimationFrame(fx)};
 var paintSpeed=function(bar){if(S.kind!=='prop')return;var s=Math.min(1,bar._spd),d=bar.querySelector('.pdisc'),p=bar.querySelector('.pr');d.setAttribute('opacity',f2(s*.9));p.setAttribute('opacity',f2(1-s*.55))};
@@ -147,8 +148,9 @@ var sync=function(){raf=0;var m=max(),on=m>160;bars.forEach(function(bar){bar.cl
 var req=function(){if(!raf)raf=requestAnimationFrame(sync)};
 var pollUntil=0,polling=false,poll=function(){sync();if(performance.now()<pollUntil)requestAnimationFrame(poll);else polling=false};
 var watch=function(){pollUntil=performance.now()+700;if(!polling){polling=true;requestAnimationFrame(poll)}};
-W.addEventListener('scroll',function(){req();watch()},{passive:true});D.addEventListener('touchmove',watch,{passive:true});D.addEventListener('touchend',watch,{passive:true});W.addEventListener('wheel',watch,{passive:true});W.addEventListener('resize',req);
-if(W.ResizeObserver)new ResizeObserver(req).observe(D.body);setInterval(req,1500);
+/* the moving background holds still while the page scrolls */
+var bgT=0,bgHold=function(){var R=D.documentElement;if(!R.classList.contains('edbgpause'))R.classList.add('edbgpause');clearTimeout(bgT);bgT=setTimeout(function(){R.classList.remove('edbgpause')},700)};var bgs=D.createElement('style');bgs.textContent='html.edbgpause .edbg,html.edbgpause .edbg *{animation-play-state:paused!important}';D.head.appendChild(bgs);W.addEventListener('scroll',function(){req();watch();bgHold()},{passive:true});D.addEventListener('touchstart',bgHold,{passive:true});D.addEventListener('touchmove',watch,{passive:true});D.addEventListener('touchend',watch,{passive:true});W.addEventListener('wheel',watch,{passive:true});W.addEventListener('resize',req);
+if(W.ResizeObserver)new ResizeObserver(function(){mxReset();req()}).observe(D.body);setInterval(req,1500);
 // smooth follow: the page eases toward where your finger points, then coasts after a flick
 var target=null,cur=0,vel=0,lastT=0,looping=false,samples=[];
 var stop=function(){target=null;vel=0};
@@ -178,23 +180,35 @@ bars.forEach(function(bar){
  knob.addEventListener('pointerup',end);knob.addEventListener('pointercancel',end);knob.addEventListener('lostpointercapture',end);
  knob.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false})});
 sync();});})();</script>
-<script>/* A small full-screen button in the top corner (no prompt, nothing else). It matches the page's colors, shows "Full screen" when you point at it,
-   and the page fades in gently when it switches. Swiping to scroll may still drop an iPad out of full screen: that is the iPad's own gesture. */
+<script>/* Full screen: a button in the header, right after Dark mode (FTC: in FTC's own header). It shows only where the browser allows full screen.
+   In full screen the page keeps scrolling normally, and the page fades in gently when it switches. */
 (function(){var D=document,R=D.documentElement;
 var fsEl=function(){return D.fullscreenElement||D.webkitFullscreenElement};
 var can=function(){return !!(R.requestFullscreen||R.webkitRequestFullscreen)&&!!(D.fullscreenEnabled||D.webkitFullscreenEnabled)};
+var ICON_IN='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+var ICON_OUT='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+var btns=[];
+var paint=function(){var on=!!fsEl();btns.forEach(function(b){b.innerHTML=(on?ICON_OUT:ICON_IN)+(on?'Exit full screen':'Full screen');b.setAttribute('aria-pressed',String(on))})};
+var toggle=function(){try{if(fsEl()){(D.exitFullscreen||D.webkitExitFullscreen).call(D)}else{var r=R.requestFullscreen?R.requestFullscreen():R.webkitRequestFullscreen();if(r&&r.catch)r.catch(function(){})}}catch(e){}};
+var make=function(doc,cls){var b=doc.createElement('button');b.type='button';b.className=cls;b.id='edfsb';b.title='Full screen';b.addEventListener('click',toggle);btns.push(b);paint();return b};
+var fade=function(){R.classList.remove('edfs-anim');void R.offsetWidth;R.classList.add('edfs-anim');setTimeout(function(){R.classList.remove('edfs-anim')},400)};
 D.addEventListener('DOMContentLoaded',function(){if(!can())return;
- var st=D.createElement('style');st.textContent='#edfsb{position:fixed;top:max(8px,env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:900;width:34px;height:34px;padding:0;border-radius:999px;border:1.5px solid var(--line,rgba(100,116,139,.3));background:var(--paper,#fff);color:var(--ink,#334155);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(15,23,42,.10);font:600 13px/1 system-ui,-apple-system,sans-serif;opacity:.85;transition:opacity .2s,box-shadow .2s,transform .2s,gap .25s,border-color .2s}'
- +'#edfsb:hover,#edfsb:focus-visible{opacity:1;box-shadow:0 4px 16px rgba(15,23,42,.16);border-color:var(--u,#E2661E)}#edfsb:active{transform:scale(.96)}'
- +'#edfsb svg{width:15px;height:15px;flex:none;transition:transform .3s}#edfsb:hover svg{transform:scale(1.12)}#edfsb .fsl{position:absolute;top:calc(100% + 6px);right:0;padding:5px 9px;border-radius:8px;background:var(--ink,#1A2733);color:var(--paper,#fff);font-size:12px;white-space:nowrap;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .18s,transform .18s}#edfsb:hover .fsl,#edfsb:focus-visible .fsl{opacity:1;transform:none}'
- +'html[data-theme=dark] #edfsb{box-shadow:0 2px 12px rgba(0,0,0,.4)}html.edcad-open #edfsb{display:none}@media print{#edfsb{display:none}}'
- +'@keyframes edfsfade{from{opacity:.35}to{opacity:1}}html.edfs-anim body{animation:edfsfade .35s ease-out}'
- +'@media (prefers-reduced-motion:reduce){#edfsb,#edfsb svg,#edfsb .fsl{transition:none}html.edfs-anim body{animation:none}}';D.head.appendChild(st);
- var b=D.createElement('button');b.id='edfsb';b.type='button';
- var paint=function(){var on=!!fsEl();b.title=on?'Leave full screen':'Full screen';b.setAttribute('aria-label',b.title);b.innerHTML=(on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>')+'<span class="fsl">'+b.title+'</span>'};
- var fade=function(){R.classList.remove('edfs-anim');void R.offsetWidth;R.classList.add('edfs-anim');setTimeout(function(){R.classList.remove('edfs-anim')},400)};
- b.addEventListener('click',function(){try{if(fsEl()){(D.exitFullscreen||D.webkitExitFullscreen).call(D)}else{var r=R.requestFullscreen?R.requestFullscreen():R.webkitRequestFullscreen();if(r&&r.catch)r.catch(function(){})}}catch(e){}});
- var ch=function(){paint();fade()};D.addEventListener('fullscreenchange',ch);D.addEventListener('webkitfullscreenchange',ch);paint();D.body.appendChild(b)});})();
+ var st=D.createElement('style');st.textContent=
+  /* in full screen the page itself still scrolls (iPad Safari and Firefox) */
+  'html:fullscreen,html:-webkit-full-screen{overflow-y:auto!important;overflow-x:hidden!important;width:100%!important;height:100%!important;-webkit-overflow-scrolling:touch;background:var(--bg,#EEF3F6)}'
+  +'html:fullscreen body,html:-webkit-full-screen body{overflow:visible!important;min-height:100%}'
+  +'html:fullscreen::backdrop{background:var(--bg,#EEF3F6)}'
+  +'@keyframes edfsfade{from{opacity:.35}to{opacity:1}}html.edfs-anim body{animation:edfsfade .35s ease-out}'
+  +'@media (prefers-reduced-motion:reduce){html.edfs-anim body{animation:none}}html.edcad-open #edfsb{display:none}@media print{#edfsb{display:none}}';
+ D.head.appendChild(st);
+ var ch=function(){paint();fade()};D.addEventListener('fullscreenchange',ch);D.addEventListener('webkitfullscreenchange',ch);
+ /* the engineering courses: right after Dark mode in the header */
+ var hb=D.querySelector('header .hbtns');
+ if(hb&&!window.EDEXT){var th=D.getElementById('themeBtn');var b=make(D,'themebtn');if(th&&th.parentNode===hb)hb.insertBefore(b,th.nextSibling);else hb.appendChild(b);return}
+ /* FTC runs in its own frame: put it after FTC's Dark mode */
+ var n=0,t=setInterval(function(){var f=D.querySelector('.edframe'),d2=null;try{d2=f&&f.contentDocument}catch(e){}var th2=d2&&d2.getElementById('themeBtn');
+  if(th2){clearInterval(t);if(!d2.getElementById('edfsb')){var b2=make(d2,'hbtn');th2.parentNode.insertBefore(b2,th2.nextSibling)}}else if(++n>150)clearInterval(t)},200);
+});})();
 </script>
 
 <title>Aerospace Engineering 2026–2027</title>
