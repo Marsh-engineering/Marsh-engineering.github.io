@@ -1,0 +1,32 @@
+{
+  "name": "Robotics",
+  "short_name": "Robotics",
+  "description": "FTC Robotics lessons, the CAD studio and progress.",
+  "id": "./ftc.html",
+  "start_url": "./ftc.html",
+  "scope": "./ftc.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1A0833",
+  "theme_color": "#2A0F4A",
+  "icons": [
+    {
+      "src": "ftc-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ftc-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ftc-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
