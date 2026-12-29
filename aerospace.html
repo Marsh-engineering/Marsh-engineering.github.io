@@ -1,6 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script id="ed-smooth">/* SMOOTH MODE: keeps iPads, phones and older computers running smoothly.
+   Nothing is removed. In smooth mode the always-moving decorations (drifting background glows, twinkles, spinning gears,
+   the shining titles) hold still, and glass blur effects are drawn as plain see-through panels. Lessons, simulators,
+   lesson animations and the course are all the same.
+   It is on by default on touch screens and on computers with 4 or fewer processor cores.
+   Anyone can switch it in the "More" menu (in a class) or with the ✨ button on the teacher home page; the choice is saved on that device.
+   On every device: animations that are scrolled off screen, or hidden behind the teacher home page, are paused. */
+(function(){
+var D=document,R=D.documentElement,K='ed-fx',LS=null,pref=null,SG=null,SS=null;
+try{LS=window.localStorage;SG=Storage.prototype.getItem;SS=Storage.prototype.setItem;pref=SG.call(LS,K)}catch(e){}
+var mm=function(q){try{return matchMedia(q).matches}catch(e){return false}};
+var weak=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=4);
+var auto=!!(mm('(pointer:coarse)')||weak);
+var apply=function(){var lite=pref==='full'?false:pref==='smooth'?true:auto;R.classList.toggle('edlite',lite);return lite};
+apply();
+var css=D.createElement('style');css.id='ed-smooth-css';css.textContent=
+ 'html.edlite *,html.edlite *::before,html.edlite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}'
++'html.edlite .bgph{will-change:auto!important}'
++'html.edlite .eh-bg::before,html.edlite .eh-bg::after{animation:none!important;filter:none!important}'
++'html.edlite .eh-h1,html.edlite header .hrow h1{animation:none!important}'
++'html.edlite .eh-g,html.edlite .eh-ch .ph svg,html.edlite .eh-logo,html.edlite .eh-logo::before,html.edlite .eh-logo::after,html.edlite .mvlogo::before{animation:none!important}'
++'html.edlite .eh-s{animation:none!important;opacity:.4!important;transform:none!important}'
++'html.edlite .edbg,html.edlite .edbg *,html.edlite .edscr *,html.edlite .edr,html.edlite .edglow,html.edlite .edbot,html.edlite .edbot *{animation-play-state:paused!important}'
++'html.edlite #edrbar{background:var(--paper,#fff)!important}'
+/* every device: nothing moves where nobody can see it */
++'.edoff,.edoff *{animation-play-state:paused!important}'
++'html.edhome-open .wrap *,html.edhome-open .edbg *,html.edhome-open .edscr *{animation-play-state:paused!important}'
++'.edfxb{white-space:nowrap}';
+(D.head||R).appendChild(css);
+
+/* switch: label and buttons */
+var label=function(){return R.classList.contains('edlite')?'✨ Effects: Smooth':'✨ Effects: Full'};
+var set=function(full){pref=full?'full':'smooth';try{SS.call(LS,K,pref)}catch(e){}apply();paint()};
+var toggle=function(e){if(e){e.preventDefault();e.stopPropagation()}set(R.classList.contains('edlite'))};
+window.EDFX={lite:function(){return R.classList.contains('edlite')},set:set,toggle:toggle};
+function mk(cls){var b=D.createElement('button');b.type='button';b.className=cls+' edfxb';b.title='Smooth: decorations hold still, best for iPads and older computers. Full: everything moves.';b.onclick=toggle;return b}
+function paint(){
+ var pop=D.querySelector('header .v2pop'),hb=D.querySelector('header .hbtns');
+ var host=pop||hb;if(host&&!host.querySelector('.edfxb'))host.appendChild(mk('themebtn'));
+ var top=D.querySelector('.eh-top .b');if(top&&!top.querySelector('.edfxb'))top.insertBefore(mk(''),top.firstChild);
+ D.querySelectorAll('.edfxb').forEach(function(b){var t=label();if(b.textContent!==t)b.textContent=t;b.setAttribute('aria-pressed',R.classList.contains('edlite'))})}
+
+/* pause lesson animations that are off screen */
+var io=null,sheetMO=null,sheetEl=null;
+function watch(){var sh=D.getElementById('sheet');if(!sh||!window.IntersectionObserver)return;
+ if(!io)io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('edoff',!e.isIntersecting)})},{rootMargin:'250px 0px'});
+ io.disconnect();var els=sh.querySelectorAll(':scope>*,:scope>*>*');for(var i=0;i<els.length;i++)io.observe(els[i])}
+var wq=0;function rewatch(){if(wq)return;wq=setTimeout(function(){wq=0;try{watch()}catch(e){}},200)}
+var q=0;function tick(){if(q)return;q=setTimeout(function(){q=0;try{paint();var sh=D.getElementById('sheet');if(sh&&sh!==sheetEl&&window.MutationObserver){sheetEl=sh;if(sheetMO)sheetMO.disconnect();sheetMO=new MutationObserver(rewatch);sheetMO.observe(sh,{childList:true});rewatch()}}catch(e){}},300)}
+function start(){tick();if(window.MutationObserver)new MutationObserver(tick).observe(D.body,{childList:true,subtree:true})}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.163.0/examples/jsm/"}}</script>
 <script>/* If the course cannot start on a device, say so on the page and show the error, instead of a blank page */
 (function(){var errs=[];function rec(m){if(errs.length<6)errs.push(String(m).slice(0,300))}
@@ -18765,10 +18818,12 @@ if(window.COURSE_V2&&window.V2APPLY)window.V2APPLY();
  const mode=()=>{const w=innerWidth;R.classList.toggle('edtouch',coarse()||w<=760);R.classList.toggle('edphone',w<=600);};
  mode();addEventListener('resize',mode);
  const css=D.createElement('style');css.id='edtouchcss';css.textContent=`
-html.edtouch header .hbtns{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%;padding:2px 2px 4px}
+html.edtouch header .hbtns{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:6px;max-width:100%;padding:2px 2px 4px}
 html.edtouch header .hbtns::-webkit-scrollbar,html.edtouch #secs::-webkit-scrollbar,html.edtouch #daytabs::-webkit-scrollbar{display:none}
-html.edtouch header .hbtns>*{flex:0 0 auto;white-space:nowrap}
-html.edphone header .hbtns .themebtn{padding:6px 11px!important;font-size:.8rem!important;min-height:36px}
+html.edtouch header .hbtns>*{flex:0 0 auto;white-space:nowrap}html.edtouch header .hrow{flex-wrap:wrap}
+html.edphone header .hbtns .themebtn{padding:6px 4px!important;font-size:.74rem!important;min-height:36px;white-space:normal!important;text-align:center;justify-content:center;line-height:1.15}
+html.edphone #v2secs .rl-ic{display:none}html.edphone header .hbtns{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}html.edphone header .hbtns>*{min-width:0}
+html.edtouch #edbar{flex-wrap:wrap;gap:6px;align-items:center}html.edtouch #edbar>span{display:none}html.edtouch #edbar .edsw{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%;width:100%;gap:4px;padding:4px!important}html.edtouch #edbar .edsw::-webkit-scrollbar{display:none}html.edtouch #edbar .edsw>button{flex:0 0 auto;white-space:nowrap}html.edphone #edbar .edsw>button{font-size:.8rem;padding:7px 10px}html.edphone #edbar .ehnav button{font-size:.85rem;padding:7px 12px}
 html.edphone header h1{font-size:1.4rem!important}
 html.edtouch #v2secs{gap:8px;margin-bottom:8px}
 html.edtouch #v2secs button{flex-direction:row;align-items:center;gap:8px;padding:8px 10px;border-radius:14px}
@@ -18791,28 +18846,28 @@ html.edtouch #daytabs .dtab{flex:0 0 auto;min-width:116px;max-width:170px;scroll
 html.edphone #daytabs .dtab{min-width:96px}
 html.edtouch .crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* the reading bar */
-#edbar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);z-index:60;display:flex;gap:4px;padding:5px;border-radius:18px;background:color-mix(in srgb,var(--paper,#fff) 94%,transparent);border:1.5px solid var(--line,#ddd);box-shadow:0 10px 30px -8px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .28s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 16px)}
-#edbar.on{transform:translate(-50%,0)}
-#edbar button{flex:0 0 auto;min-width:48px;height:46px;border:0;border-radius:13px;background:transparent;color:var(--ink,#1F2937);font:700 .78rem var(--f-body,system-ui);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;padding:0 8px}
-#edbar button:active{background:color-mix(in srgb,var(--accent,#7C3AED) 14%,transparent)}
-#edbar button .bi{font-size:1.15rem;line-height:1}#edbar button small{font-size:.62rem;font-weight:700;opacity:.75}
-#edbar button.main{background:var(--accent,#7C3AED);color:#fff}
-#edbar button[disabled]{opacity:.3}
-html:not(.edtouch) #edbar{display:none}
+#edrbar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);z-index:60;display:flex;gap:4px;padding:5px;border-radius:18px;background:color-mix(in srgb,var(--paper,#fff) 94%,transparent);border:1.5px solid var(--line,#ddd);box-shadow:0 10px 30px -8px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .28s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 16px)}
+#edrbar.on{transform:translate(-50%,0)}
+#edrbar button{flex:0 0 auto;min-width:48px;height:46px;border:0;border-radius:13px;background:transparent;color:var(--ink,#1F2937);font:700 .78rem var(--f-body,system-ui);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;padding:0 8px}
+#edrbar button:active{background:color-mix(in srgb,var(--accent,#7C3AED) 14%,transparent)}
+#edrbar button .bi{font-size:1.15rem;line-height:1}#edrbar button small{font-size:.62rem;font-weight:700;opacity:.75}
+#edrbar button.main{background:var(--accent,#7C3AED);color:#fff}
+#edrbar button[disabled]{opacity:.3}
+html:not(.edtouch) #edrbar{display:none}
 html.edphone.edbaron #fmBtn,html.edphone.edbaron #calcBtn{opacity:0;pointer-events:none}
 html.edtouch.edbaron:not(.edphone) #fmBtn,html.edtouch.edbaron:not(.edphone) #calcBtn{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
 html.edtouch #fmBtn,html.edtouch #calcBtn{transition:opacity .2s,bottom .28s}
-@media print{#edbar{display:none}}`;D.head.appendChild(css);
+@media print{#edrbar{display:none}}`;D.head.appendChild(css);
  // ---- keep the open tab and lesson in view inside their scrolling rows ----
  const center=(row,el)=>{if(!row||!el||row.scrollWidth<=row.clientWidth)return;const r=row.getBoundingClientRect(),e=el.getBoundingClientRect();row.scrollTo({left:row.scrollLeft+(e.left-r.left)-(r.width-e.width)/2,behavior:'smooth'});};
  const tidy=()=>{if(!R.classList.contains('edtouch'))return;const sc=D.getElementById('secs');center(sc,sc&&sc.querySelector('.sec[aria-selected="true"]'));const dt=D.getElementById('daytabs');center(dt,dt&&dt.querySelector('.dtab[aria-selected="true"]'));};
  // ---- after picking a lesson, scroll straight to it ----
  let last=null,first=true;const key=()=>[S.page||'',S.tab,S.day].join(':');
- const toLesson=()=>{const c=D.getElementById('crumb')||D.getElementById('sheet');if(!c)return;const y=c.getBoundingClientRect().top+scrollY-8;if(Math.abs(scrollY-y)>4)scrollTo({top:y,behavior:'smooth'});};
+ const toLesson=()=>{const c=['crumb','daytabs','sheet'].map(i=>D.getElementById(i)).find(e=>e&&e.offsetParent!==null);if(!c)return;const y=c.getBoundingClientRect().top+scrollY-8;if(Math.abs(scrollY-y)>4)scrollTo({top:y,behavior:'smooth'});};
  const base=window.render;
  window.render=function(){const r=base.apply(this,arguments);try{const k=key();if(!first&&k!==last&&R.classList.contains('edtouch')&&!S.page)setTimeout(toLesson,60);first=false;last=k;setTimeout(tidy,30);paintBar();}catch(e){}return r;};
  // ---- the reading bar ----
- const bar=D.createElement('nav');bar.id='edbar';bar.setAttribute('aria-label','Lesson navigation');
+ const bar=D.createElement('nav');bar.id='edrbar';bar.setAttribute('aria-label','Lesson navigation');
  bar.innerHTML=`<button type="button" data-b="prev" aria-label="Previous lesson"><span class="bi">◀</span><small>Back</small></button><button type="button" data-b="menu" aria-label="Back to the menu"><span class="bi">☰</span><small>Menu</small></button><button type="button" data-b="fm" aria-label="Formulas"><span class="bi">Σ</span><small>Formulas</small></button><button type="button" data-b="calc" aria-label="Calculator"><span class="bi">🖩</span><small>Calc</small></button><button type="button" data-b="view" class="main"><span class="bi">✍️</span><small>Questions</small></button><button type="button" data-b="next" aria-label="Next lesson"><span class="bi">▶</span><small>Next</small></button>`;
  D.body.appendChild(bar);
  const U=()=>UNITS.find(u=>u.id===S.tab)||UNITS[0];
@@ -18851,6 +18906,85 @@ html.edtouch #fmBtn,html.edtouch #calcBtn{transition:opacity .2s,bottom .28s}
   }
  },{passive:false});
 })();
+// ---- course layout V2, simpler navigation: a Continue button, one lesson strip per section (no unit tabs), a "More" menu ----
+if(window.COURSE_V2&&window.EDTABS&&typeof renderDayTabs==='function'){(function(){
+ const D=document,R=D.documentElement,T=window.EDTABS;R.classList.add('v2on');
+ const css=D.createElement('style');css.id='v2navcss';css.textContent=`
+html.v2on #secs,html.v2on #secs.secs,html.v2on .crumb#crumb,html.edtouch.v2on #secs.secs{display:none!important}
+html.v2on #daytabs.daytabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;gap:10px;align-items:stretch;padding:2px 2px 8px;scrollbar-width:thin;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;grid-template-columns:none!important}
+html.v2on #daytabs .v2grp{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;padding:8px 8px 9px;border-radius:16px;background:color-mix(in srgb,var(--ink,#1F2937) 4%,transparent);border:1.5px solid transparent}
+html.v2on #daytabs .v2grp.cur{border-color:color-mix(in srgb,var(--accent,#7C3AED) 45%,transparent);background:color-mix(in srgb,var(--accent,#7C3AED) 6%,transparent)}
+html.v2on #daytabs .v2gh{display:flex;align-items:baseline;gap:6px;font:800 .8rem var(--f-body,system-ui);white-space:nowrap;padding:0 4px;opacity:.9}
+html.v2on #daytabs .v2gh small{font-weight:600;opacity:.65}html.v2on #daytabs .v2gh .ok{color:#16a34a}
+html.v2on #daytabs .v2gc{display:flex;gap:6px}
+html.v2on #daytabs .v2gc .dtab{flex:0 0 auto!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:1px!important;width:128px!important;min-width:0!important;max-width:none!important;min-height:58px!important;padding:6px 10px 7px!important;text-align:left;scroll-snap-align:center;margin:0}
+html.v2on #daytabs .v2gc .dtab b{font-size:.98rem!important;line-height:1.1;position:static!important}
+html.v2on #daytabs .v2gc .dtab span{white-space:normal!important;font-size:.74rem!important;line-height:1.2!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left!important;padding:0!important}
+html.v2on #daytabs .v2gc .dtab small{position:absolute!important;top:5px;right:7px;font-size:.64rem!important;margin:0!important}
+html.edphone.v2on #daytabs .v2gc .dtab{width:112px!important}
+html.v2on #daytabs .v2gc .dtrow{display:none}
+html.v2on #daytabs .v2lock{flex:0 0 auto;align-self:stretch;display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:16px;border:2px dashed color-mix(in srgb,var(--ink,#1F2937) 18%,transparent);background:transparent;color:inherit;font:700 .85rem var(--f-body,system-ui);opacity:.7;cursor:pointer;white-space:nowrap}
+#v2cont{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px 16px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--accent,#7C3AED),color-mix(in srgb,var(--accent,#7C3AED) 70%,#F59E0B));color:#fff;font:800 1rem var(--f-body,system-ui);text-align:left;cursor:pointer;box-shadow:0 8px 22px -12px color-mix(in srgb,var(--accent,#7C3AED) 80%,#000)}
+#v2cont .pl{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);font-size:.95rem}
+#v2cont span{display:flex;flex-direction:column;min-width:0}#v2cont small{font-weight:600;font-size:.74rem;opacity:.85}
+#v2cont b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v2cont:hover{filter:brightness(1.06)}
+@media (max-width:1100px){#v2secs small{display:none!important}#v2secs button{padding-top:9px!important;padding-bottom:9px!important}}
+.v2morew{position:relative;display:inline-flex}
+.v2pop{position:absolute;right:0;top:calc(100% + 6px);z-index:70;display:none;flex-direction:column;gap:6px;padding:8px;border-radius:14px;background:var(--paper,#fff);border:1.5px solid var(--line,#ddd);box-shadow:0 14px 34px -12px rgba(0,0,0,.4);min-width:180px}
+.v2morew.open .v2pop{display:flex}.v2pop>*{width:100%;justify-content:flex-start;white-space:nowrap}
+html.edphone header .hbtns{grid-template-columns:repeat(3,minmax(0,1fr)) auto!important}
+html.edphone .v2morew>.themebtn{padding:6px 12px!important}`;D.head.appendChild(css);
+
+ /* ---- one strip of lessons for the whole section ---- */
+ const tabOfWk=w=>T.findIndex(t=>t.ids.includes(w));
+ const unitsOf=t=>t.ids.map(w=>UNITS.find(u=>u.wk===w)).filter(Boolean);
+ const dayDone=(m,k)=>{const dq=m.qs.filter(q=>q.d===k+1),n=dq.filter(q=>S.q[q.id]&&S.q[q.id].done).length,c=ckDay(m,k+1);return dq.length?n===dq.length:!!(c&&c.n===c.of);};
+ const daysOf=m=>m.days.map((x,k)=>k).filter(k=>!(m.verFrom&&k+1>m.verFrom));
+ const openTo=()=>{const L=window.RELEASE_LEVEL,M=window.RELEASE_MAX;return (!L||!M||L>=M)?T.length:Math.min(L,T.length);};
+ const ICON={unit:'📘',project:'⭐',exam:'📝',final:'🏁'};
+ function chip(m,k){const x=m.days[k],okd=dayDone(m,k),b=D.createElement('button');b.type='button';b.className='dtab'+(okd?' done':'');b.setAttribute('role','tab');b.setAttribute('aria-selected','false');
+  const ver=m.verFrom&&k+1===m.verFrom;
+  b.innerHTML=ver?'<b>Practice final</b><span>A, B and C</span>':`<b>${m.dn(k+1)}</b><span>${x.sh||x.t}</span>${okd?'<small>✓ Done</small>':''}`;
+  if(!m.named&&!ver){b.title=x.t;b.setAttribute('aria-label',`${m.pw?'':'Lesson '}${m.dn(k+1)}: ${x.t}`);}
+  b.onclick=()=>{keepAt('#daytabs',()=>{S.page=null;S.tab=m.id;S.day=k+1;save();render();});};return b;}
+ const orig=renderDayTabs;
+ renderDayTabs=function(u){orig(u);const el=D.getElementById('daytabs');if(!el)return;
+  const ct=tabOfWk(u.wk);if(ct<0)return;const g=T[ct].g,mine=[...el.children];el.innerHTML='';el.setAttribute('aria-label','Lessons in this section');
+  const top=openTo();let locked=0;
+  T.forEach((t,ti)=>{if(t.g!==g)return;if(ti>=top){locked++;return;}
+   const box=D.createElement('div');box.className='v2grp'+(ti===ct?' cur':'');const ms=unitsOf(t);
+   const all=ms.every(m=>daysOf(m).every(k=>dayDone(m,k)));
+   box.innerHTML=`<div class="v2gh">${ICON[t.k]||'📘'} ${t.n}${t.sub&&t.k==='unit'?` <small>${t.sub.replace(/^Lessons? /,'')}</small>`:''}${all?' <span class="ok">✓</span>':''}</div><div class="v2gc"></div>`;
+   const row=box.lastChild;
+   if(ti===ct)mine.forEach(c=>row.appendChild(c));else ms.forEach(m=>daysOf(m).forEach(k=>row.appendChild(chip(m,k))));
+   el.appendChild(box);});
+  if(locked){const b=D.createElement('button');b.type='button';b.className='v2lock';b.textContent=`🔒 ${locked} more ${locked===1?'part opens':'parts open'} later`;b.onclick=()=>{if(window.EDUNLOCK)window.EDUNLOCK();};el.appendChild(b);}
+  requestAnimationFrame(()=>{const s=el.querySelector('.dtab[aria-selected="true"]');if(!s||el.scrollWidth<=el.clientWidth)return;const r=el.getBoundingClientRect(),e=s.getBoundingClientRect();if(e.left<r.left+8||e.right>r.right-8)el.scrollLeft+=(e.left-r.left)-(r.width-e.width)/2;});
+ };
+
+ /* ---- Continue: the next unfinished lesson that is open ---- */
+ function nextUp(){if(S.teacher)return null;const top=openTo();
+  for(let ti=0;ti<top;ti++){for(const m of unitsOf(T[ti]))for(const k of daysOf(m))if(!dayDone(m,k))return {m,d:k+1};}return null;}
+ function paintCont(){let b=D.getElementById('v2cont');const n=nextUp(),here=n&&!S.page&&n.m.id===S.tab&&n.d===+S.day;
+  if(!n||here){if(b)b.remove();return;}
+  if(!b){b=D.createElement('button');b.type='button';b.id='v2cont';const bar=D.getElementById('v2secs');if(!bar)return;bar.parentNode.insertBefore(b,bar);}
+  const x=n.m.days[n.d-1],tn=(T[tabOfWk(n.m.wk)]||{}).n||'',lab=(n.m.named||n.m.pw?tn+' · ':'Lesson ')+n.m.dn(n.d)+(n.m.named?'':' · '+(x.t||''));
+  b.innerHTML=`<i class="pl">▶</i><span><small>Continue where you left off</small><b>${lab}</b></span>`;
+  b.onclick=()=>{S.page=null;S.tab=n.m.id;S.day=n.d;try{save();}catch(e){}render();setTimeout(()=>{const t=D.getElementById('daytabs');if(t)t.scrollIntoView({block:'start',behavior:'smooth'});},60);};}
+ const oR=window.render;window.render=function(){const r=oR.apply(this,arguments);try{paintCont();}catch(e){console.warn('Continue:',e)}return r;};
+
+ /* ---- header: Progress, Rubric and Simulators stay; How it works, Dark mode and Full screen go in a "More" menu ---- */
+ function more(){const hb=D.querySelector('header .hbtns');if(!hb)return;let w=hb.querySelector('.v2morew');
+  if(!w){w=D.createElement('span');w.className='v2morew';w.innerHTML='<button type="button" class="themebtn" aria-haspopup="true" aria-expanded="false" title="More">⋯ More</button><div class="v2pop" role="menu"></div>';hb.appendChild(w);
+   const mb=w.firstChild;mb.onclick=e=>{e.stopPropagation();const o=w.classList.toggle('open');mb.setAttribute('aria-expanded',o);};
+   D.addEventListener('click',e=>{if(!w.contains(e.target)||e.target.closest('.v2pop button')){w.classList.remove('open');mb.setAttribute('aria-expanded','false');}});
+   D.addEventListener('keydown',e=>{if(e.key==='Escape')w.classList.remove('open');});}
+  const pop=w.lastChild;pop.querySelectorAll('.simlabbtn').forEach(b=>hb.insertBefore(b,w));['helpBtn','themeBtn','edfsb'].forEach(id=>{const b=D.getElementById(id);if(b&&b.parentNode!==pop)pop.appendChild(b);});
+  if(hb.lastElementChild!==w)hb.appendChild(w);}
+ const startMore=()=>setTimeout(()=>{more();const hb=D.querySelector('header .hbtns');if(hb)new MutationObserver(()=>more()).observe(hb,{childList:true});},0);
+ if(D.readyState==='loading')addEventListener('DOMContentLoaded',startMore);else startMore();
+})();}
 // every question the page can show, after all the course changes above
 ALL.length=0;UNITS.forEach(u=>ALL.push(...u.qs));
 render();
