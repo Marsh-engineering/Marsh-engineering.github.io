@@ -175,7 +175,7 @@ var bars=['r','l'].map(function(side){var bar=D.createElement('div');bar.classNa
  var rs=runnerSVG(side),sv='<svg width="44" height="44" viewBox="0 0 44 44"';
  bar.innerHTML='<i></i><b><span class="gk">'+(rs.charAt(0)==='\u0001'?'<span class="gsh"></span>'+sv+' class="grs">'+rs.slice(1).split('\u0002')[0]+'</svg>'+sv+' class="hbs">'+rs.split('\u0002')[1]+'</svg>':sv+'>'+rs+'</svg>')+'</span></b>';
  D.body.appendChild(bar);D.documentElement.classList.add('edtouch');bar._t=null;bar._dist=0;bar._dir=1;bar._spd=0;return bar});
-var placeBars=function(){var h=null;try{h=D.querySelector('header .hbtns');var f=D.querySelector('.edframe');if((!h||!h.offsetParent)&&f&&f.contentDocument){var fh=f.contentDocument.querySelector('header .hbtns');if(fh){var fr=f.getBoundingClientRect(),r2=fh.getBoundingClientRect();h={getBoundingClientRect:function(){return {bottom:fr.top+r2.bottom}},offsetParent:1}}}}catch(e){}var t=52;if(h&&h.offsetParent){t=Math.round(h.getBoundingClientRect().bottom+(W.scrollY||0)+44)}t=Math.max(52,Math.min(t,330));bars.forEach(function(b){b.style.top=t+'px'})};placeBars();setTimeout(placeBars,1500);setTimeout(placeBars,4000);W.addEventListener('resize',function(){setTimeout(placeBars,200)});var drag=false,raf=0,fxRaf=0;
+var placeBars=function(){var h=null;try{h=D.querySelector('header .hbtns');var f=D.querySelector('.edframe');if((!h||!h.offsetParent)&&f&&f.contentDocument){var fh=f.contentDocument.querySelector('header .hbtns');if(fh){var fr=f.getBoundingClientRect(),r2=fh.getBoundingClientRect();h={getBoundingClientRect:function(){return {bottom:fr.top+r2.bottom}},offsetParent:1}}}}catch(e){}var t=Math.max(24,Math.round((W.innerHeight||800)*0.06));bars.forEach(function(b){b.style.top='calc('+t+'px + env(safe-area-inset-top,0px))'})};placeBars();setTimeout(placeBars,1500);setTimeout(placeBars,4000);W.addEventListener('resize',function(){setTimeout(placeBars,200)});var drag=false,raf=0,fxRaf=0;
 /* iPads and iPhones pass raw finger wobble straight through (Android smooths it), so there the page glides after the finger instead of jumping to it every frame */
 var IOS=/iP(ad|hone|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* the page height is measured at most twice a second, not on every frame while scrolling (much smoother on iPads) */
@@ -19090,7 +19090,7 @@ header .hbtns #gradeBtn{display:none!important}
   let cy=null;try{cy=ckDay(u,d);}catch(e){}
   if(cy){R.done=cy.n===cy.of;R.status=R.done?'Complete':cy.n?`${cy.n} of ${cy.of}`:'Not started';
    const ex=/^Exam (\d)/.exec(u.title||'');
-   if(ex&&/Test day|Feedback/.test(x.t||'')){R.fields.push(['Answered',`${cy.n} of ${cy.of}`]);Object.keys(SEL).forEach(f=>{const v=S.pj&&S.pj[`ex${ex[1]}_${f}`];R.lines.push([SEL[f],v||'—']);});R.cap=R.done?'':'Not complete yet: fill in every box.';return R;}
+   if(ex&&/Test day|Feedback/.test(x.t||'')){const nA=Object.keys(SEL).filter(f=>String((S.pj&&S.pj[`ex${ex[1]}_${f}`])||'').trim()).length;R.done=nA===6;R.status=R.done?'Complete':nA?`${nA} of 6`:'Not started';R.fields.push(['Answered',`${nA} of 6`]);Object.keys(SEL).forEach(f=>{const v=S.pj&&S.pj[`ex${ex[1]}_${f}`];R.lines.push([SEL[f],v||'—']);});R.cap=R.done?'':'Not complete yet: fill in every box.';return R;}
    const day=(typeof PJDAY!=='undefined'&&PJDAY[u.wk]&&PJDAY[u.wk][d-1])||null;
    if(day&&day.ck){const c=day.ck.filter(z=>S.chk&&S.chk[z[0]]).length,nb=((S.notes&&S.notes[`p${u.wk}-nb${d}-0`])||'').trim();
     R.head=`Day ${d} · ${clean(x.t||'')}`;R.fields.push(['Steps done',`${c} of ${day.ck.length}`]);
@@ -19098,8 +19098,8 @@ header .hbtns #gradeBtn{display:none!important}
     R.list=day.ck.map(z=>[!!(S.chk&&S.chk[z[0]]),clean(z[1])]);
     if(!(typeof PJLAX!=='undefined'&&PJLAX.includes(u.wk)))R.lines.push(['Response',nb||'—']);
     return R;}
-   try{const L=typeof tckItems==='function'?tckItems(u,d):null;if(L&&L.length){const r=(S.tck||{})[`tc${u.wk}d${d}`]||{c:[]};R.fields.push(['Designs done',`${cy.n} of ${cy.of}`]);R.list=L.map((t,i)=>[!!r.c[i],clean(typeof t==='string'?t:(t.t||t.n||t[0]||'Design '+(i+1)))]);if(r.e)R.cap='Finished '+fmtWhen(r.e)+'.';}}catch(e){}
-   if(S.tmk&&S.tmk[k])R.lines.push(['Note','Marked complete by your teacher.']);
+   try{const L=typeof tckItems==='function'?tckItems(u,d):null;if(L&&L.length){const r=(S.tck||{})[`tc${u.wk}d${d}`]||{c:[]};const nD=L.filter((_,i)=>r.c[i]).length;R.done=nD===L.length;R.status=R.done?'Complete':nD?`${nD} of ${L.length}`:'Not started';R.fields.push(['Designs done',`${nD} of ${L.length}`]);R.list=L.map((t,i)=>[!!r.c[i],clean(typeof t==='string'?t:(t.t||t.n||t[0]||'Design '+(i+1)))]);if(r.e)R.cap='Finished '+fmtWhen(r.e)+'.';}}catch(e){}
+   if(S.tmk&&S.tmk[k]&&!R.list&&!R.lines.length)R.lines.push(['Note','Marked complete by your teacher.']);
    return R;}
   R.status='Nothing to hand in';R.cap='This day has no card to hand in.';return R;}
 
