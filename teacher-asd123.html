@@ -204,6 +204,10 @@ D.addEventListener('DOMContentLoaded',function(){if(!can())return;
   +'@media (prefers-reduced-motion:reduce){html.edfs-anim body{animation:none}}html.edcad-open #edfsb{display:none}@media print{#edfsb{display:none}}';
  D.head.appendChild(st);
  var ch=function(){paint();fade()};D.addEventListener('fullscreenchange',ch);D.addEventListener('webkitfullscreenchange',ch);
+ /* Android: if the course opened with a status bar or address bar showing, the first tap makes it full screen. Exiting with the button is respected until the next visit. */
+ if(/Android/i.test(navigator.userAgent)&&!window.EDEXT){var left=false;D.addEventListener('fullscreenchange',function(){if(!fsEl())left=true});
+  var auto=function(e){if(left||fsEl()||(e.target&&e.target.closest&&e.target.closest('#edfsb')))return;try{var r=R.requestFullscreen?R.requestFullscreen({navigationUI:'hide'}):R.webkitRequestFullscreen();if(r&&r.catch)r.catch(function(){})}catch(x){}};
+  D.addEventListener('pointerup',auto,true);D.addEventListener('keyup',auto,true)}
  /* the engineering courses: right after Dark mode in the header */
  var hb=D.querySelector('header .hbtns');
  if(hb&&!window.EDEXT){var th=D.getElementById('themeBtn');var b=make(D,'themebtn');if(th&&th.parentNode===hb)hb.insertBefore(b,th.nextSibling);else hb.appendChild(b);return}
@@ -2039,7 +2043,7 @@ function open(){build();box.hidden=false;void box.offsetWidth;box.classList.remo
 function hide(cb){if(!box){cb&&cb();return}box.classList.add('hide');R.classList.remove('edhome-open');setTimeout(function(){box.hidden=true;cb&&cb()},600)}
 function openClass(ed){
  if(ed===W.ED){hide();try{history.replaceState(null,'',location.pathname+location.search+'#course-'+ed)}catch(e){}return}
- hide(function(){if(W.EDGO)W.EDGO(ed);else{location.hash='#course-'+ed;location.reload()}})}
+ if(W.EDGO)W.EDGO(ed,true);else{location.hash='#course-'+ed;location.reload()}}
 W.EDHOME=open;
 /* teacher mode for the class that is open (FTC keeps its own switch inside its frame) */
 function tOn(){try{if(W.ED==='ftc'){var f=D.querySelector('.edframe');return !!(f&&f.contentWindow.FTCTEACHER_ON())}return typeof S!=='undefined'&&!!S.teacher}catch(e){return false}}
@@ -2574,6 +2578,7 @@ var HELI_FLOW = [
 //      Lessons are built with Basic's chapter order (so every title, question set and Tinkercad day lands on the right lesson),
 //      then the chapters move and lesson numbers written inside the text follow them. ----
 function AEROORDER() {
+  if (window.COURSE_V2) return; // the V2 layout orders the sections itself
   var ia = SECT.findIndex(function (x) { return x.n === 'Aerospace'; }), inu = SECT.findIndex(function (x) { return x.n === 'Nuclear'; });
   if (ia < 0 || inu < ia) return;
   var old = {};
@@ -5188,6 +5193,7 @@ function LITEPROG() {
   })();
 }
 </script>
+<script>window.COURSE_V2=true; /* COURSE LAYOUT SWITCH. true = four sections: Sections 1 to 3 each end in an exam, then the final project (85 days). false = the previous layout. */</script>
 <script type="text/plain" id="edjs">
 /* iPad and older Safari: canvas roundRect fallback */
 (function(){var P=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;if(P&&!P.roundRect)P.roundRect=function(x,y,w,h,r){r=Array.isArray(r)?r[0]:r;r=+r||0;if(w<0){x+=w;w=-w;}if(h<0){y+=h;h=-h;}r=Math.max(0,Math.min(r,w/2,h/2));this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this;};})();
@@ -9927,6 +9933,257 @@ const LAYCUT={2:[[1],[2],[3,4],['um']],3:[[1],[2,3,4],['um']],5:[[1],[2,3,4],['u
 //@@ED-A
 const LAYCUT={};globalThis.LAYOLD={};globalThis.LAYNEW={};
 //@@ED-END
+
+// ---- Software Engineering: a one-week section of block coding (Basic: last section before the final project; Aerospace: right after Nuclear) ----
+(function softUnit(){if(window.ED!=='basic'&&window.ED!=='aero')return;if(UNITS.some(u=>u.wk===71))return;
+ const WK=71,sec={n:'Software',ids:[WK],color:'--u-e'};
+ const at=window.ED==='aero'?SECT.findIndex(x=>x.n==='Nuclear')+1:SECT.findIndex(x=>x.n==='Final project');
+ SECT.splice(at<0?SECT.length:at,0,sec);
+ const D=k=>NUM(WK,k),ci=()=>SECT.indexOf(sec)+1;
+ const eb=k=>`<span class="eyebrow">Chapter ${ci()} · Software · Lessons ${D(1)}–${D(5)}</span>`;
+ const obj=a=>`<div class="example obj"><span class="eyebrow">Lesson objectives</span><p class="cap">By the end of this lesson, you can:</p><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ const lab=(m,h)=>`<h3>Lab · ${h}</h3>${SX.card('bot',m)}`;
+ const ex=(t,b)=>`<div class="example"><span class="eyebrow">${t}</span>${b}</div>`;
+ const voc=a=>`<div class="vocab">${a.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>`;
+ const cd=`style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0"`,card=(h,t)=>`<div style="background:rgba(148,163,184,.08);border:1px solid rgba(148,163,184,.25);border-radius:12px;padding:10px 12px"><b style="display:block;margin-bottom:4px">${h}</b><span style="font-size:.92em">${t}</span></div>`;
+ // block pictures, Scratch / FTC Blocks colors
+ const blk=(c,t,ind=0)=>`<div style="background:${c};color:#fff;font:800 .85rem system-ui;border-radius:7px;padding:5px 9px;margin:3px 0 3px ${ind*18}px;display:inline-block;min-width:150px;box-shadow:inset 0 -3px rgba(0,0,0,.2)">${t}</div><br>`;
+ const B={m:'#4C97FF',c:'#FFAB19',i:'#59C059',v:'#FF8C1A',a:'#9966FF'};
+ const code=(blocks,java,cap)=>`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:start;margin:10px 0"><div><span class="eyebrow">Blocks</span><div style="margin-top:4px">${blocks}</div></div><div><span class="eyebrow">The same program in Java (FTC)</span><pre style="margin:4px 0 0;padding:10px 12px;border-radius:10px;background:#0F172A;color:#E2E8F0;font:600 .8rem/1.45 ui-monospace,monospace;overflow:auto">${java}</pre></div></div>${cap?`<p class="cap">${cap}</p>`:''}`;
+ const days0=[
+ {t:'What software engineers do: algorithms and sequences',sh:'Algorithms',qt:`${D(1)} · Questions`,html:()=>`${eb(1)}<h2>Lesson ${D(1)} · What software engineers do: algorithms and sequences</h2>${obj(['Describe what a software engineer does and where software is used','Explain what an algorithm is, with an everyday example','Write a sequence of block instructions for a robot','Explain why a computer needs exact, step-by-step instructions'])}
+  <p class="bigidea">Every robot, phone, car, plane and power plant in this course runs on <b>software</b>. A modern car has about 100 million lines of code; the reactor and the power plant you ran in the Nuclear section are controlled by software too. <b>Software engineers</b> design, write, test and fix that code. This week you learn the four big ideas behind every program, using <b>blocks</b> instead of typing, the same way FTC robots can be programmed.</p>
+  <h3>1 · Computers follow instructions exactly</h3>
+  <p>A computer does exactly what it is told, in order, very fast, and nothing else. It cannot guess what you meant. If you tell a robot “go to the door” it has no idea what that means; you have to say <b>move 3 steps, turn right, move 2 steps</b>.</p>
+  ${ex('Try it in class: program your partner',`<p>One student is the “robot” and may only follow these commands: <b>step forward</b>, <b>turn left</b>, <b>turn right</b>, <b>pick up</b>. The other writes a program on paper to walk the robot to a pencil and pick it up. Then run it exactly as written. Most first programs have a bug!</p>`)}
+  <h3>2 · Algorithms</h3>
+  <p>An <b>algorithm</b> is a step-by-step plan to solve a problem: a recipe, the directions to a friend’s house, or the steps to tie a shoe. A <b>program</b> is an algorithm written in a language a computer understands. Good algorithms are <b>exact</b> (no guessing), <b>ordered</b>, and they <b>finish</b>.</p>
+  <h3>3 · Sequence: one instruction after another</h3>
+  <p>The simplest programs are a <b>sequence</b>: the computer runs the first block, then the second, then the third, top to bottom. Change the order and you change what happens.</p>
+  ${code(blk(B.m,'move 3 steps')+blk(B.m,'turn right 90°')+blk(B.m,'move 2 steps'),'drive(3);\nturnRight(90);\ndrive(2);','Blocks and typed code are two ways of writing the same instructions. Blocks cannot have typing mistakes, which makes them a great way to start. Most FTC teams move on to Java later.')}
+  <div ${cd}>${card('🧑‍💻 Software engineer','Plans, writes, tests and fixes programs, usually in a team. Works on apps, games, websites, robots, cars, rockets and medical devices.')}${card('🤖 Robotics programmer','Writes the code that reads a robot’s sensors and drives its motors. That is what the FTC programmers on a team do.')}${card('🔎 Tester','Tries to break the program on purpose so bugs are found before customers find them.')}</div>
+  ${lab(0,'Block Coding Robot Lab: first steps (level 1)')}${lab(1,'Block Coding Robot Lab: around the corner (level 2)')}
+  <h3>Vocabulary</h3>${voc([['Software','The programs that tell a computer what to do.'],['Program','Instructions written for a computer.'],['Algorithm','A step-by-step plan to solve a problem.'],['Sequence','Instructions run one after another, in order.'],['Block code','Code built by snapping blocks together instead of typing.']])}`},
+ {t:'Loops: repeat, repeat, repeat',sh:'Loops',qt:`${D(2)} · Questions`,html:()=>`${eb(2)}<h2>Lesson ${D(2)} · Loops: repeat, repeat, repeat</h2>${obj(['Explain what a loop is and why programmers use them','Use a repeat block to shorten a program','Tell a counting loop (repeat 4) from a condition loop (repeat until)','Work out how many times blocks inside a loop run'])}
+  <p class="bigidea">Programmers are lazy in a good way: if something happens again and again, they write it once and put it in a <b>loop</b>. Loops make programs shorter, easier to read and easier to fix: change one block inside and every repeat changes.</p>
+  ${code(blk(B.c,'repeat 4 times')+blk(B.m,'move 3 steps',1)+blk(B.m,'turn right 90°',1),'for (int i = 0; i < 4; i++) {\n    drive(3);\n    turnRight(90);\n}','Without the loop this square takes 8 blocks. With it, 3.')}
+  <div ${cd}>${card('🔢 Counting loop','<b>repeat 4 times</b>: runs a set number of times. Use it when you know how many.')}${card('⏳ Condition loop','<b>repeat until at the flag</b>: keeps going until something is true. Use it when you do not know how many times.')}${card('♾️ Forever','Robots often run a main loop forever: read the sensors, decide, move, again, many times a second. An FTC program’s main loop does exactly this.')}</div>
+  ${ex('Worked example',`<p>A program says <b>repeat 5 times: move 2 steps, turn left</b>. How many steps does the robot move in all, and how many times does it turn?</p><div class="steps"><span>The loop body runs 5 times.</span><span>Steps: 2 × 5 = 10 steps.</span><span>Turns: 1 × 5 = 5 turns.</span></div>`)}
+  ${ex('Careful: the infinite loop',`<p>A <b>repeat until</b> loop that can never become true runs forever. “Repeat until at the flag: turn right” spins in place forever. Always check that the blocks inside the loop can make the condition come true.</p>`)}
+  ${lab(2,'Stairs with a loop (level 3)')}${lab(3,'Gem collector (level 4)')}${lab(4,'Draw a square (level 5)')}
+  <h3>Vocabulary</h3>${voc([['Loop','Blocks that repeat.'],['Iteration','One trip through a loop.'],['Counting loop','Repeats a set number of times.'],['Condition loop','Repeats until something becomes true.'],['Infinite loop','A loop that never stops.']])}`},
+ {t:'Sensors and decisions: if / else',sh:'If / else',qt:`${D(3)} · Questions`,html:()=>`${eb(3)}<h2>Lesson ${D(3)} · Sensors and decisions: if / else</h2>${obj(['Name sensors robots use and what each one measures','Explain what a condition is (a yes/no question)','Use if / else so a robot reacts to its sensors','Explain how a line-following robot works'])}
+  <p class="bigidea">A list of moves only works if the world never changes. Real robots use <b>sensors</b> to look at the world, and <b>if / else</b> blocks to decide what to do. That is what makes a robot seem smart.</p>
+  <div ${cd}>${card('📏 Distance sensor','How far away the nearest object is. “Is there a wall ahead?”')}${card('🎨 Color sensor','The color or brightness under the robot. Used to follow tape lines.')}${card('👆 Touch sensor','A button that is pressed or not: “Did I bump into something?”')}${card('🧭 Gyro (IMU)','Which way the robot is facing, so turns are exact. FTC control hubs have one built in.')}${card('📷 Camera','Finds game pieces and markers using computer vision.')}${card('⚙️ Encoders','Count how far each wheel has turned, so the robot knows how far it drove.')}</div>
+  <p>A <b>condition</b> is a question with a yes or no answer (true or false), like “wall ahead?”. An <b>if</b> block runs its blocks only when the answer is yes. An <b>if / else</b> block runs one set of blocks or the other.</p>
+  ${code(blk(B.c,'repeat until at the flag')+blk(B.i,'if line ahead',1)+blk(B.m,'move 1 step',2)+blk(B.i,'else',1)+blk(B.m,'turn right 90°',2),'while (!atFlag()) {\n    if (lineAhead()) {\n        drive(1);\n    } else {\n        turnRight(90);\n    }\n}','Check, decide, act, repeat: the pattern behind almost every robot program.')}
+  ${lab(5,'Sensors: find the wall (level 6)')}${lab(6,'Follow the line (level 7)')}
+  <h3>Vocabulary</h3>${voc([['Sensor','A device that measures something about the world.'],['Condition','A yes/no (true/false) question.'],['If / else','Runs one set of blocks if a condition is true, another if it is false.'],['Input','Information going into a program, like a sensor reading.'],['Output','What a program does, like turning a motor.']])}`},
+ {t:'Variables and debugging',sh:'Variables + bugs',qt:`${D(4)} · Questions`,html:()=>`${eb(4)}<h2>Lesson ${D(4)} · Variables and debugging</h2>${obj(['Explain what a variable is and use one in a program','Trace a program by hand and predict what it does','Use a debugging process to find and fix bugs','Explain why testing matters in engineering'])}
+  <p class="bigidea">A <b>variable</b> is a named box that holds a value, like a score, a speed or a count. The program can read it and change it while it runs. And every programmer writes <b>bugs</b>; good programmers are just good at finding them.</p>
+  ${code(blk(B.v,'set n to 1')+blk(B.c,'repeat 6 times')+blk(B.m,'move n steps',1)+blk(B.m,'turn right 90°',1)+blk(B.v,'change n by 1',1),'int n = 1;\nfor (int i = 0; i < 6; i++) {\n    drive(n);\n    turnRight(90);\n    n = n + 1;\n}','Each lap the variable n grows by 1, so each side is longer: a spiral.')}
+  ${ex('Worked example: trace it by hand',`<p>Start with n = 2. Repeat 3 times: move n steps, change n by 2. How far does the robot move in all?</p><div class="steps"><span>Lap 1: move 2, then n = 4</span><span>Lap 2: move 4, then n = 6</span><span>Lap 3: move 6, then n = 8</span><span>Total: 2 + 4 + 6 = 12 steps</span></div>`)}
+  <h3>Debugging, step by step</h3>
+  <div ${cd}>${card('1 · Reproduce it','Run it again and watch exactly what goes wrong.')}${card('2 · Step through it','Run one block at a time (the ⏭ Step button). Find the first block where the robot does something you did not expect.')}${card('3 · Fix one thing','Change one block, not five. Then you know what fixed it.')}${card('4 · Test again','Run it again, and try other cases too (a different maze, a different line).')}</div>
+  <p>The word “bug” is older than computers, but it became famous in 1947 when engineers working on the Harvard Mark II computer found a real moth stuck in it and taped it into their logbook. Engineers in every field test their work: civil engineers load-test bridges, and software engineers test code.</p>
+  ${lab(7,'Variables: the spiral (level 8)')}${lab(8,'Debug it (level 9)')}
+  <h3>Vocabulary</h3>${voc([['Variable','A named box that holds a value that can change.'],['Bug','A mistake in a program.'],['Debugging','Finding and fixing bugs.'],['Trace','Follow a program by hand, step by step, to predict what it does.'],['Testing','Running a program on purpose to find problems.']])}`},
+ {t:'Coding challenge and where to go next',sh:'Challenge',qt:`${D(5)} · Section check`,html:()=>`${eb(5)}<h2>Lesson ${D(5)} · Coding challenge and where to go next</h2>${obj(['Combine sequences, loops, if / else and variables to solve a bigger problem','Explain the wall-follower algorithm for solving a maze','Plan a program before building it','Name the classes to take next if you enjoyed coding'])}
+  <p class="bigidea">Today you put it all together. Real software engineers start with a <b>plan</b> (an algorithm on paper), build it a little at a time, and test as they go.</p>
+  ${ex('Plan before you code',`<p>Before you touch the blocks, write the algorithm in plain words. For a maze: <i>“Keep your right hand on the wall. If there is no wall on the right, turn right and step. Otherwise, if the way ahead is open, step forward. Otherwise, turn left. Repeat until you reach the exit.”</i> Then turn each sentence into blocks.</p>`)}
+  ${lab(9,'Maze delivery (level 10)')}${lab(10,'Free play: draw with loops')}
+  <h3>Is software engineering for you?</h3>
+  <div ${cd}>${card('💻 Computer science classes','If you liked the coding itself (solving puzzles with loops, conditions and variables), take computer science with the CS teachers. You will move from blocks to typed languages like Python and Java.')}${card('🤖 Robotics (FTC)','If you liked making something move in the real world, join robotics. FTC teams program their robots in Blocks or Java, using the same ideas you used this week: sensors, loops and if / else.')}${card('🔌 Physical computing','If you liked the sensors and circuits most, physical computing combines code with electronics: Arduinos, sensors, lights and motors.')}</div>
+  <h3>Vocabulary</h3>${voc([['Software','The programs that tell a computer what to do.'],['Algorithm','A step-by-step plan to solve a problem.'],['Loop','Blocks that repeat.'],['Condition','A yes/no question.'],['Variable','A named box that holds a value.'],['Debugging','Finding and fixing bugs.']])}`}];
+ const G=[R=>{const n=R(3,8),m=R(2,5);return [`Repeat ${n} times: move ${m} steps, turn right. How many steps does the robot move in all?`,n*m,'steps','Steps per lap × laps.',`${m} × ${n} = ${n*m} steps.`];},
+  R=>{const a=R(2,6),b=R(2,5);return [`A loop runs ${a} times, and a loop inside it runs ${b} times each time. How many times does the inside block run in all?`,a*b,'times','Nested loops multiply.',`${a} × ${b} = ${a*b}.`];},
+  R=>{const a=R(0,5),k=R(2,6),d=R(1,3);return [`Set n to ${a}. Repeat ${k} times: change n by ${d}. What is n at the end?`,a+k*d,'','Add the change once per lap.',`${a} + ${k} × ${d} = ${a+k*d}.`];},
+  R=>{const a=R(1,3),k=R(3,5);let t=0;for(let i=0;i<k;i++)t+=a+i;return [`Set n to ${a}. Repeat ${k} times: move n steps, change n by 1. How many steps in all?`,t,'steps','Trace it lap by lap.',`${Array.from({length:k},(_,i)=>a+i).join(' + ')} = ${t}.`];},
+  R=>{const f=R(2,10)*10,s=R(2,6);return [`A robot checks its sensors ${f} times every second. How many checks does it make in ${s} seconds?`,f*s,'checks','Multiply.',`${f} × ${s} = ${f*s}.`];}];
+ const Q=(d,a)=>a.map((q,j)=>Object.assign(q,{d,n:j+1,id:`w${WK}d${d}q${j+1}`}));
+ const qs=[].concat(
+  Q(1,[mc('What is an algorithm?',['A step-by-step plan to solve a problem','A kind of robot sensor','A computer’s screen','A type of battery'],0,'Think of a recipe.','An algorithm is an exact, ordered plan that finishes.'),
+   mc('What does “sequence” mean in a program?',['Instructions run one after another, in order','Instructions run all at the same time','Instructions repeat forever','The computer picks the order'],0,'Top to bottom.','A sequence runs each instruction in order.'),
+   mc('A robot faces east. It runs: turn right, turn right. Which way does it face now?',['West','East','North','South'],0,'Each right turn is 90°.','Two right turns make 180°, so it faces west.'),
+   nm('A program is: move 3, turn left, move 4, turn left, move 2. How many steps does the robot move in all?',9,'steps','Turns do not move the robot.','3 + 4 + 2 = 9 steps.'),
+   mc('Why must instructions for a computer be exact?',['A computer does exactly what it is told and cannot guess what you meant','Computers get bored','Exact instructions use more electricity','So the program is longer'],0,'Program your partner.','Computers follow instructions literally.'),
+   mc('Which of these is software, not hardware?',['The app that controls a robot','The robot’s motor','A wheel','A battery'],0,'You cannot touch it.','Software is the program; hardware is the physical parts.'),
+   mc('FTC robots can be programmed with Blocks or with…',['Java','Glue','Spreadsheets','A calculator'],0,'A typed language.','FTC supports Blocks and Java (and Android Studio).'),
+   mc('Swapping the order of two blocks in a sequence…',['Can change what the program does','Never changes anything','Always breaks the computer','Makes the program faster'],0,'Turn then move vs move then turn.','Order matters in a sequence.')]),
+  Q(2,[mc('Why do programmers use loops?',['To repeat blocks without writing them again and again','To make the robot faster','To add sensors','To stop the program'],0,'Write it once.','Loops make programs shorter and easier to change.'),
+   nm('A program says: repeat 4 times: move 3 steps, turn right. How many steps does the robot move in all?',12,'steps','Steps per lap × laps.','3 × 4 = 12.'),
+   nm('Repeat 6 times: move 2 steps, pick up. How many times does the robot pick up?',6,'times','The body runs once per repeat.','Once per iteration: 6.'),
+   nm('Without a loop, drawing a square takes move, turn, move, turn, move, turn, move, turn. How many blocks is that?',8,'blocks','Count them.','8 blocks; with a repeat 4 loop it takes 3.'),
+   mc('Which loop is best when you do NOT know how many times to repeat?',['repeat until (a condition loop)','repeat 4 times','No loop','A sequence'],0,'Keep going until…','A condition loop stops when something becomes true.'),
+   mc('“Repeat until at the flag: turn right.” What happens?',['An infinite loop: it spins forever','It reaches the flag','It moves forward','It stops at once'],0,'Can turning ever reach the flag?','The loop body can never make the condition true.'),
+   nm('A loop runs 5 times, and the loop inside it runs 3 times each time. How many times does the inner body run in all?',15,'times','Multiply.','5 × 3 = 15.'),
+   mc('One trip through a loop is called…',['An iteration','A variable','A bug','A sensor'],0,'Iterate = repeat.','Each pass is an iteration.')]),
+  Q(3,[mc('What is a condition?',['A yes/no (true/false) question','A kind of loop','A motor','A variable that never changes'],0,'Wall ahead?','Conditions are true or false.'),
+   mc('Which sensor would a robot use to follow a black tape line?',['A color (light) sensor','A touch sensor','A gyro','A microphone'],0,'It looks at the floor.','A color sensor sees the dark tape.'),
+   mc('Which sensor tells a robot which way it is facing?',['A gyro (IMU)','A touch sensor','A color sensor','A wheel'],0,'It measures turning.','A gyro / IMU measures heading.'),
+   mc('“If wall ahead: turn left, else: move 1.” There is no wall ahead. What does the robot do?',['Moves 1','Turns left','Both','Nothing'],0,'The condition is false.','False runs the else blocks.'),
+   mc('Why use if / else instead of a fixed list of moves?',['So the robot can react when the world is different each time','It makes the program longer','Sensors do not work otherwise','Fixed lists are not allowed'],0,'The wall moved.','Decisions let one program handle many situations.'),
+   mc('A sensor reading going into a program is an…',['Input','Output','Bug','Loop'],0,'In.','Sensor readings are inputs; motor commands are outputs.'),
+   mc('Which is an output?',['Turning on a motor','Reading the distance sensor','Pressing the touch sensor','The camera image'],0,'What the program does.','Motor commands are outputs.'),
+   mc('Most robot programs follow which pattern, over and over?',['Sense, decide, act','Act, act, act','Decide once, then stop','Sense, then stop'],0,'Read, choose, move.','A main loop senses, decides and acts many times a second.')]),
+  Q(4,[mc('What is a variable?',['A named box that holds a value that can change','A sensor','A loop that never stops','A wall'],0,'n = 1.','Variables store values the program can read and change.'),
+   nm('Set n to 3. Change n by 2. Change n by 2. What is n now?',7,'','Add each change.','3 + 2 + 2 = 7.'),
+   nm('Set n to 1. Repeat 4 times: change n by 1. What is n at the end?',5,'','4 changes of +1.','1 + 4 = 5.'),
+   nm('Set n to 1. Repeat 3 times: move n steps, change n by 1. How many steps in all?',6,'steps','Trace each lap.','1 + 2 + 3 = 6.'),
+   mc('What is the FIRST step in debugging?',['Reproduce the bug and watch what goes wrong','Delete the whole program','Change five blocks at once','Ask the robot'],0,'See it happen.','Reproduce it, then step through to find the first wrong block.'),
+   mc('Why change only one thing at a time when debugging?',['So you know which change fixed it','Because changes are expensive','The computer only allows one','It makes the program run faster'],0,'Cause and effect.','One change at a time shows what made the difference.'),
+   mc('What does the Step button help you do?',['Run one block at a time to see where it goes wrong','Run the program faster','Delete a block','Add a sensor'],0,'Slow motion.','Stepping lets you trace the program.'),
+   mc('Following a program by hand to predict what it does is called…',['Tracing','Compiling','Charging','Saturating'],0,'Trace the path.','Tracing is predicting each step by hand.')]),
+  Q(5,[mc('The wall-follower algorithm keeps which hand on the wall?',['One hand the whole time (here, the right)','Both hands','No hands','It switches every step'],0,'Right-hand rule.','Keeping one hand on the wall solves mazes without loops in them.'),
+   mc('What should you do before you start snapping blocks for a big problem?',['Plan the algorithm in plain words','Start randomly','Delete old programs','Add as many blocks as possible'],0,'Plan first.','Planning on paper saves time.'),
+   nm('Repeat 3 times: move 4, turn right. How many steps does the robot move?',12,'steps','4 per lap.','4 × 3 = 12.'),
+   nm('A robot checks its sensors 50 times every second. How many times does it check in 4 seconds?',200,'times','Multiply.','50 × 4 = 200.'),
+   mc('Which block makes a robot decide between two actions?',['if / else','repeat 4','move','set n'],0,'Decide.','if / else chooses.'),
+   mc('Which block repeats until something becomes true?',['repeat until','if / else','turn left','set n'],0,'Until.','repeat until is a condition loop.'),
+   mc('Which idea lets a program remember a number that changes?',['A variable','A sequence','A sensor','A bug'],0,'n.','Variables store changing values.'),
+   mc('A robot drives into the same wall every time. What is this?',['A bug','A variable','A loop','An algorithm that works'],0,'A mistake.','A repeatable mistake in the program is a bug.'),
+   mc('Which class is the best next step if you loved writing the programs themselves?',['Computer science','Woodshop','Art history','Physical education'],0,'Coding.','Computer science goes from blocks to typed languages.'),
+   mc('Which class is the best next step if you loved making the robot move in the real world?',['Robotics (FTC)','Creative writing','Choir','Economics'],0,'Robots.','Robotics combines code, mechanical design and electronics.'),
+   mc('In the FTC Java version, what does a “for” loop do?',['Repeats blocks a set number of times','Makes a decision','Reads a sensor','Stops the robot'],0,'Look at the square example.','“for” is a counting loop.'),
+   mc('Which is an example of software in a power plant?',['The program that moves the control rods automatically','The concrete dome','The cooling tower','The steam pipe'],0,'Programs control equipment.','Automatic rod control is a program reading sensors and moving motors.'),
+   mc('What does a tester try to do?',['Break the program on purpose to find bugs before users do','Write the first version','Design the robot frame','Buy the parts'],0,'Find problems early.','Testers hunt for bugs.'),
+   nm('Repeat 4 times: (repeat 2 times: move 1), turn right. How many steps does the robot move in all?',8,'steps','Inner loop: 2 steps per lap.','2 × 4 = 8.'),
+   mc('Why do many FTC teams start with Blocks before Java?',['Blocks cannot have typing mistakes, so it is easier to learn the ideas first','Blocks are faster than any robot','Java cannot control motors','Blocks need no computer'],0,'Fewer typos.','Blocks remove syntax errors while you learn the ideas.')]));
+ const days=days0.map(d0=>{const d={t:d0.t,sh:d0.sh,qt:d0.qt};const f=d0.html;Object.defineProperty(d,'html',{get:f,configurable:true,enumerable:true});return d;});
+ const u={id:'w'+WK,wk:WK,fig:null,name:'Software engineering: block coding',title:'Software engineering: block coding',color:sec.color,dn:D,days,qs,
+  vocab:[['Software','The programs that tell a computer what to do.'],['Algorithm','A step-by-step plan to solve a problem.'],['Sequence','Instructions run one after another, in order.'],['Loop','Blocks that repeat.'],['Iteration','One trip through a loop.'],['Infinite loop','A loop that never stops.'],['Condition','A yes/no (true/false) question.'],['If / else','Runs one set of blocks or another, depending on a condition.'],['Sensor','A device that measures something about the world.'],['Variable','A named box that holds a value that can change.'],['Bug','A mistake in a program.'],['Debugging','Finding and fixing bugs.']],
+  rules:[['Total steps in a loop = steps per iteration × number of iterations','repeat 4: move 3 → 12 steps.'],['Nested loops multiply','repeat 5 { repeat 3 { … } } runs the inside 15 times.'],['Trace a variable lap by lap','Write its value after every change.']],
+  G,after:()=>'',
+  // warm-up review at the start of each lesson (fixed problems: this unit has no number generators)
+  rvFixed:{2:[{p:'Repeat 4 times: move 3 steps, turn right. How many steps does the robot move in all?',a:12,u:'steps',h:'Steps per lap × laps.',s:'3 × 4 = 12 steps.'}],
+   3:[{p:'Repeat 5 times: move 2 steps. How many steps in all?',a:10,u:'steps',h:'2 per lap.',s:'2 × 5 = 10.'},{p:'Repeat 3 times: (repeat 4 times: move 1). How many steps in all?',a:12,u:'steps',h:'Nested loops multiply.',s:'3 × 4 = 12.'},{p:'Repeat 6 times: pick up. How many pick-ups?',a:6,u:'',h:'Once per lap.',s:'6.'}],
+   4:[{p:'A sensor is checked 20 times a second. How many checks in 3 seconds?',a:60,u:'checks',h:'Multiply.',s:'20 × 3 = 60.'},{p:'Repeat until at the flag: move 1. The flag is 7 steps away. How many times does the loop run?',a:7,u:'times',h:'One step per lap.',s:'7.'},{p:'If wall ahead: turn, else: move 2. No wall. How many steps does it move?',a:2,u:'steps',h:'The condition is false.',s:'The else runs: 2 steps.'}],
+   5:[{p:'Set n to 2. Repeat 3 times: move n steps, change n by 1. How many steps in all?',a:9,u:'steps',h:'Trace it: 2, then 3, then 4.',s:'2 + 3 + 4 = 9.'}]}};
+ UNITS.push(u);
+})();
+// ================= COURSE V2: four sections (three exams, then the final project) =================
+// Switched on by window.COURSE_V2 (set at the top of the page). With it off, the course is exactly the previous layout.
+(function(){
+ // ---- the four sections and the order of the tabs inside them ----
+ const B={ // [kind, tab name, unit ids]
+  intro:['unit','Intro to Engineering',[21]],tk3:['project','Tinkercad 3D modeling',[28]],civ:['unit','Civil Engineering',[2,3,4]],balsa:['project','Balsa bridge',[23]],
+  mech:['unit','Mechanical Engineering',[5,6,7,22]],lego:['project','LEGO clock',[24]],elec:['unit','Electrical Engineering',[8]],tkc:['project','Tinkercad circuits',[25]],
+  aero:['unit','Aerospace Engineering',[51,52,9,53,54,10,56]],rocket:['project','Bottle rocket',[26]],chem:['unit','Chemical Engineering',[11]],nuc:['unit','Nuclear Engineering',[12]],soft:['unit','Software Engineering',[71]],
+  ex1:['exam','Exam 1',[41]],ex2:['exam','Exam 2',[42]],ex3:['exam','Exam 3',[43]],
+  afrc:['unit','Aerospace: forces',[51,52]],chute:['project','Payload parachute',[61]],aflt:['unit','Aerospace: flight',[9,54,53]],plane:['project','Paper airplane',[62]],arkt:['unit','Aerospace: rockets and orbits',[10,56]]};
+ const GROUPS={
+  basic:[{t:'Intro, Civil and Mechanical',ic:['intro','civil','mech'],b:['intro','tk3','civ','balsa','mech','lego','ex1']},
+   {t:'Electrical and Aerospace',ic:['elec','aero'],b:['elec','tkc','aero','rocket','ex2']},
+   {t:'Chemical, Nuclear and Software',ic:['chem','nuc','soft'],b:['chem','nuc','soft','ex3']},
+   {t:'Final project',ic:['robot'],b:[['final','3D-printed robot',[27]]],fin:1}],
+  aero:[{t:'Engineering crash course: Intro, Civil, Mechanical and Electrical',ic:['civil','mech','elec'],b:['intro','tk3','civ','mech','elec','ex1']},
+   {t:'Chemical, Nuclear and Software',ic:['chem','nuc','soft'],b:['chem','nuc','soft','ex2']},
+   {t:'Aerospace: forces, flight, rockets and orbits',ic:['plane','aero','orbit'],b:['afrc','chute','aflt','plane','arkt','rocket','ex3']},
+   {t:'Final project',ic:['wrocket'],b:[['final','3D-printed water rocket',[27]]],fin:1}]};
+ // two lessons merged into one day each (Part 1 and Part 2), so the course is 85 days: [unit, first of the two days]
+ const MERGE={basic:[[21,1],[28,3],[24,4],[25,2],[71,4]],aero:[[21,1],[28,3],[2,1],[7,1],[71,4]]};
+ window.V2PLAN=ed=>{const G=GROUPS[ed];if(!G)return null;const out=[];window.V2G=G.map((g,gi)=>({...g,names:[]}));
+  G.forEach((g,gi)=>g.b.forEach(k=>{const e=Array.isArray(k)?k:B[k];out.push(e);window.V2G[gi].names.push(e[1]);}));return out;};
+ // ---- little pictures for the section buttons ----
+ const IC={intro:'<circle cx="12" cy="10" r="6" fill="#FDE047" stroke="#A16207" stroke-width="1.4"/><rect x="9.5" y="15.5" width="5" height="4" rx="1" fill="#94A3B8"/><path d="M12 6v3M10 10h4" stroke="#A16207" stroke-width="1.3"/>',
+  civil:'<path d="M2 17h20" stroke="#64748B" stroke-width="2"/><path d="M3 17V12M21 17V12M3 12Q12 3 21 12" stroke="#2563EB" stroke-width="2" fill="none"/><path d="M7.5 9.2V17M12 7.5V17M16.5 9.2V17" stroke="#2563EB" stroke-width="1.3"/>',
+  mech:'<circle cx="12" cy="12" r="5" fill="#94A3B8" stroke="#475569" stroke-width="1.4"/><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9L18 18M6 18l2.1-2.1M15.9 8.1L18 6" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>',
+  elec:'<path d="M13 2L5 13h6l-1 9 8-12h-6z" fill="#FACC15" stroke="#A16207" stroke-width="1.2" stroke-linejoin="round"/>',
+  aero:'<path d="M12 2c3 3 4 7 3 12h-6C8 9 9 5 12 2z" fill="#E2E8F0" stroke="#475569" stroke-width="1.2"/><circle cx="12" cy="8" r="1.6" fill="#38BDF8"/><path d="M9 11l-3 4h3M15 11l3 4h-3" fill="#EF4444"/><path d="M10.5 15.5l1.5 5 1.5-5" fill="#F97316"/>',
+  plane:'<path d="M2 13l20-6-6 13-3-5z" fill="#BAE6FD" stroke="#0369A1" stroke-width="1.2" stroke-linejoin="round"/><path d="M13 15L22 7" stroke="#0369A1" stroke-width="1"/>',
+  orbit:'<circle cx="12" cy="12" r="4" fill="#38BDF8"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#7C3AED" stroke-width="1.4" transform="rotate(-20 12 12)"/><circle cx="20.5" cy="9" r="1.6" fill="#7C3AED"/>',
+  chem:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" fill="#fff" stroke="#475569" stroke-width="1.3"/><path d="M6.8 15h10.4l1.6 3a1.2 1.2 0 0 1-1 1.8H6.2a1.2 1.2 0 0 1-1-1.8z" fill="#22C55E"/><circle cx="11" cy="12" r="1" fill="#22C55E"/>',
+  nuc:'<circle cx="12" cy="12" r="2.2" fill="#EF4444"/><ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="#7C3AED" stroke-width="1.3"/><ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="#7C3AED" stroke-width="1.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="#7C3AED" stroke-width="1.3" transform="rotate(120 12 12)"/>',
+  soft:'<rect x="2" y="4" width="20" height="15" rx="2.5" fill="#1E293B"/><path d="M8.5 9l-3 3 3 3M15.5 9l3 3-3 3M13 8l-2 8" stroke="#4ADE80" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  robot:'<rect x="5" y="8" width="14" height="10" rx="3" fill="#38BDF8" stroke="#0369A1" stroke-width="1.2"/><circle cx="9.5" cy="13" r="1.6" fill="#fff"/><circle cx="14.5" cy="13" r="1.6" fill="#fff"/><path d="M12 8V5" stroke="#0369A1" stroke-width="1.4"/><circle cx="12" cy="4" r="1.4" fill="#F59E0B"/><circle cx="7" cy="20" r="1.8" fill="#334155"/><circle cx="17" cy="20" r="1.8" fill="#334155"/>',
+  wrocket:'<path d="M12 2c2.6 2.4 3.4 6 2.6 10.5H9.4C8.6 8 9.4 4.4 12 2z" fill="#38BDF8" stroke="#0369A1" stroke-width="1.2"/><path d="M9.4 12.5l-2.6 4h2.6M14.6 12.5l2.6 4h-2.6" fill="#F97316"/><path d="M10 14.5q2 6 4 0" fill="#BAE6FD"/><circle cx="8" cy="20" r="1" fill="#7DD3FC"/><circle cx="16" cy="20.5" r="1.2" fill="#7DD3FC"/>'};
+ const ico=(k,sz)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true">${IC[k]||''}</svg>`;
+ window.V2APPLY=function(){if(!window.COURSE_V2||!window.V2G||!window.EDTABS)return;const ED=window.ED,T=window.EDTABS,G=window.V2G,U=w=>UNITS.find(u=>u.wk===w);
+  // which section each tab is in
+  T.forEach(t=>{t.g=G.findIndex(g=>g.names.includes(t.n));if(t.g<0)t.g=0;});
+  // ---- 1 · remember every lesson number as it is now, before anything moves ----
+  const learn=u=>u&&!u.pw&&!u.named;
+  const oldNum={};UNITS.forEach(u=>{if(!learn(u))return;u.days.forEach((_,k)=>{oldNum[u.wk+':'+(k+1)]=String(u.dn(k+1));});});
+  // ---- 2 · merge two days into one (Part 1 and Part 2): nothing is deleted ----
+  const htmlOf=d=>{const ds=Object.getOwnPropertyDescriptor(d,'html');return ds&&ds.get?ds.get.bind(d):()=>ds?ds.value:'';};
+  const setHtml=(d,f)=>Object.defineProperty(d,'html',{get:f,configurable:true,enumerable:true});
+  const fold=[];// [wk, day that disappeared]
+  (MERGE[ED]||[]).forEach(([wk,a])=>{const u=U(wk);if(!u||!u.days[a])return;const A=u.days[a-1],Bd=u.days[a],fa=htmlOf(A),fb=htmlOf(Bd),pw=!!u.pw;
+   const tB=Bd.t;setHtml(A,()=>{const hb=fb().replace(/^\s*<span class="eyebrow">[\s\S]*?<\/span>/,'').replace(/<h2>(?:Day \d+|Lesson [\d.]+) · ([^<]*)<\/h2>/,(m,x)=>`<h2 class="v2p2">Part 2 · ${x}</h2>`);
+    return fa().replace(/<h2>((?:Day \d+|Lesson [\d.]+) · )([^<]*)<\/h2>/,(m,p,x)=>`<h2>${p}Part 1 · ${x}</h2>`)+`<hr class="v2hr">`+hb;});
+   A.t=`${A.t} · ${tB}`;if(A.sh||Bd.sh)A.sh=`${A.sh||A.t}+${Bd.sh||tB}`.replace(/\+/,' + ');
+   ['asg','tcx'].forEach(k=>{if(Bd[k]&&!A[k])A[k]=Bd[k];else if(Bd[k]&&A[k]&&k==='asg')A[k]=A[k]+'<hr class="v2hr">'+Bd[k];});
+   // questions: day a+1 joins day a (at most 30 in all), later days move up one
+   const qa=u.qs.filter(q=>q.d===a),qb=u.qs.filter(q=>q.d===a+1),keepB=Math.max(0,30-qa.length),pick=qb.length<=keepB?qb:Array.from({length:keepB},(_,j)=>qb[Math.floor(j*qb.length/keepB)]);
+   u.qs=u.qs.filter(q=>q.d!==a+1||pick.includes(q));
+   u.qs.forEach(q=>{if(q.d===a+1)q.d=a;else if(q.d>a+1)q.d--;});
+   const cnt={};u.qs.forEach(q=>{cnt[q.d]=(cnt[q.d]||0)+1;q.n=cnt[q.d];q.id=`w${wk}d${q.d}q${q.n}`;});
+   if(typeof PJDAY!=='undefined'&&PJDAY[wk]&&PJDAY[wk][a]){const P=PJDAY[wk];P[a-1]={ck:(P[a-1]?P[a-1].ck:[]).concat(P[a].ck||[]),nt:(P[a-1]?P[a-1].nt:[]).concat(P[a].nt||[])};P.splice(a,1);}
+   u.days.splice(a,1);
+   const sh=x=>x>a?x-1:x;['lastLearn','afterDay'].forEach(k=>{if(typeof u[k]==='number')u[k]=sh(u[k]);});
+   ['score','keepDays'].forEach(k=>{if(Array.isArray(u[k]))u[k]=u[k].map(sh);});if(u.exk)['prac','test'].forEach(k=>{if(Array.isArray(u.exk[k]))u.exk[k]=u.exk[k].map(sh);});
+   // project days are numbered Day 1, Day 2…: the ones after the merge move up one
+   if(pw)u.days.forEach((d,k)=>{if(k<a)return;const f=htmlOf(d);setHtml(d,()=>f().replace(/<h2>Day \d+ ·/,`<h2>Day ${k+1} ·`));});
+   fold.push([wk,a+1]);
+   // a project that lost a day: its title, its pages and its banner say 4 days now
+   if(pw){const four=h=>typeof h==='string'?h.replace(/\b(in|for|over|takes) 5 days\b/g,'$1 4 days').replace(/\b5-day\b/g,'4-day').replace(/\bDay 5\b/g,'Day 4'):h;
+    u.days.forEach(d=>{const f=htmlOf(d);setHtml(d,()=>four(f()));});if(typeof PROJ!=='undefined')Object.values(PROJ).forEach(P=>{if(P&&P.wk===wk&&typeof P.name==='string')P.name=four(P.name);});}});
+  // ---- 3 · number the lessons straight through each section: 1.1, 1.2 … ----
+  const newNum={},NN={};
+  G.forEach((g,gi)=>{let c=0;T.filter(t=>t.g===gi&&t.k==='unit').forEach(t=>t.ids.forEach(w=>{const u=U(w);if(!learn(u))return;newNum[w]=u.days.map(()=>`${gi+1}.${++c}`);}));});
+  UNITS.forEach(u=>{if(!learn(u)||!newNum[u.wk])return;const f=fold.filter(x=>x[0]===u.wk).map(x=>x[1]);
+   // old day number → day after merging
+   const n0=Object.keys(oldNum).filter(k=>k.startsWith(u.wk+':')).length;for(let d=1;d<=n0;d++){let nd=d;f.slice().forEach(gone=>{if(nd>=gone)nd--;});const o=oldNum[u.wk+':'+d],n=newNum[u.wk][Math.max(0,nd-1)];if(o&&n&&o!==n)NN[o]=n;}
+   const N=newNum[u.wk],orig=u.dn;u.dn=k=>N[k-1]!=null?N[k-1]:orig(k);});
+  // ---- 4 · rewrite the lesson numbers written inside the text, and say Section instead of Chapter ----
+  const secOf=name=>{const t=T.find(t=>t.ids.some(w=>(SECT.find(s=>s.n===name)||{ids:[]}).ids.includes(w)));return t?t.g+1:null;};
+  const SECN={};SECT.forEach((s,i)=>{SECN[i+1]=[s.n,secOf(s.n)];});
+  const RN=h=>{if(typeof h!=='string'||!h)return h;
+   h=h.replace(/\b(Lessons?|lessons?) (\d+\.\d+)(\s*(?:–|-|to|and)\s*)?(\d+\.\d+)?/g,(m,p,a,mid,b)=>p+' '+(NN[a]||a)+(mid?mid:'')+(b?(NN[b]||b):''));
+   h=h.replace(/^(\d+\.\d+)( · )/,(m,a,s)=>(NN[a]||a)+s);
+   h=h.replace(/Chapter (\d+) · ([^<·:]+?)( ·|<|:)/g,(m,n,nm,e)=>{const S=SECN[n];return S&&S[1]?`Section ${S[1]} · ${nm}${e}`:m;});
+   h=h.replace(/Chapter (\d+) \(([^)]+)\)/g,(m,n,nm)=>nm);
+   h=h.replace(/\b(in|of|from|to) Chapter (\d+)\b/g,(m,w,n)=>{const S=SECN[n];return S&&S[1]?`${w} Section ${S[1]}`:m;});
+   h=h.replace(/\bChapter (\d+)\b(?! ·)/g,(m,n)=>{const S=SECN[n];return S&&S[1]?`Section ${S[1]}`:m;});
+   h=h.replace(/25 (designs|circuits) in 5 days/g,'25 $1 in 4 days');
+   return h;};
+  window.V2RN=RN;
+  UNITS.forEach(u=>{u.days.forEach(d=>{['t','qt','asg'].forEach(k=>{if(typeof d[k]==='string')d[k]=RN(d[k]);});const f=htmlOf(d);setHtml(d,()=>RN(f()));});
+   if(typeof u.after==='function'){const a=u.after;u.after=(...x)=>RN(a(...x));}
+   (u.qs||[]).forEach(q=>{['p','h','s'].forEach(k=>{if(typeof q[k]==='string')q[k]=RN(q[k]);});});});
+  // breadcrumb: "Section 1 · Civil"
+  window.V2SEC=ci=>{const S=SECN[ci+1];return S&&S[1]?`Section ${S[1]} · ${S[0]}`:`Chapter ${ci+1} · ${SECT[ci].n}`;};
+  // ---- 5 · the section buttons with their pictures, above the tabs of the open section ----
+  const css=document.createElement('style');css.textContent=`
+#v2secs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 10px}
+#v2secs button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:10px 12px 11px;border-radius:16px;border:2px solid color-mix(in srgb,var(--ink,#1F2937) 14%,transparent);background:var(--paper,#fff);color:inherit;cursor:pointer;font:inherit;transition:transform .15s,box-shadow .15s}
+#v2secs button:hover{transform:translateY(-2px);box-shadow:0 8px 20px -10px rgba(0,0,0,.35)}
+#v2secs button[aria-selected="true"]{border-color:var(--accent,#7C3AED);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#7C3AED) 22%,transparent);background:color-mix(in srgb,var(--accent,#7C3AED) 8%,var(--paper,#fff))}
+#v2secs .v2pic{display:flex;gap:4px;padding:6px 8px;border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,#38BDF8 18%,transparent),color-mix(in srgb,#A78BFA 18%,transparent))}
+#v2secs .v2pic svg{display:block}
+#v2secs b{font-size:1rem;line-height:1.1}#v2secs small{font-size:.74rem;opacity:.75;line-height:1.25}
+#v2secs .v2ex{position:absolute;top:9px;right:10px;font:800 .68rem system-ui;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--accent,#7C3AED) 16%,transparent);color:var(--accent,#7C3AED)}
+#v2secs .fin .v2ex{background:color-mix(in srgb,#F4B92A 30%,transparent);color:#92400E}
+#v2secs .fin .v2pic{background:linear-gradient(135deg,color-mix(in srgb,#F4B92A 35%,transparent),color-mix(in srgb,#F97316 18%,transparent))}
+@media (max-width:760px){#v2secs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+hr.v2hr{border:0;border-top:3px dashed color-mix(in srgb,var(--accent,#7C3AED) 35%,transparent);margin:28px 0 18px}h2.v2p2{margin-top:0}`;document.head.appendChild(css);
+  const exOf=gi=>{const t=T.filter(t=>t.g===gi&&t.k==='exam')[0];return t?t.n:(G[gi].fin?'Final project':'');};
+  const lastIn={};
+  const base=window.renderTabs;
+  window.renderTabs=function(){const r=base.apply(this,arguments);const sc=document.getElementById('secs');if(!sc)return r;
+   const cu=UNITS.find(u=>u.id===S.tab)||UNITS[0],ct=T.findIndex(t=>t.ids.includes(cu.wk)),cg=ct>=0?T[ct].g:0;lastIn[cg]=cu.id;
+   // only the tabs of the open section are shown (the hidden ones keep their place, so the release lock still finds them)
+   sc.querySelectorAll(':scope > button[data-tab]').forEach(b=>{const t=T[+b.dataset.tab];b.hidden=!t||t.g!==cg;});
+   let bar=document.getElementById('v2secs');if(!bar){bar=document.createElement('div');bar.id='v2secs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Course sections');sc.parentNode.insertBefore(bar,sc);}
+   const L=window.RELEASE_LEVEL||99,ALL=!window.RELEASE_MAX||L>=window.RELEASE_MAX;
+   bar.innerHTML=G.map((g,gi)=>{const first=T.findIndex(t=>t.g===gi),lock=!ALL&&first>=L;
+    return `<button type="button" role="tab" data-v2g="${gi}" aria-selected="${gi===cg}" class="${g.fin?'fin':''}${lock?' rl-lock':''}"><span class="v2ex">${exOf(gi)}</span><span class="v2pic">${g.ic.map(k=>ico(k,26)).join('')}</span><b>${g.fin?'Final project':'Section '+(gi+1)}</b><small>${g.fin?((T.find(t=>t.g===gi)||{}).n||g.t):g.t}</small>${lock?'<span class="rl-ic" aria-hidden="true">🔒</span>':''}</button>`;}).join('');
+   bar.querySelectorAll('[data-v2g]').forEach(b=>b.onclick=()=>{if(b.classList.contains('rl-lock'))return;const gi=+b.dataset.v2g;
+    const back=lastIn[gi]&&T.some(t=>t.g===gi&&t.ids.includes((UNITS.find(u=>u.id===lastIn[gi])||{}).wk));const first=T.find(t=>t.g===gi);
+    S.page=null;S.tab=back?lastIn[gi]:'w'+first.ids[0];S.day=1;try{save();}catch(e){}render();});
+   return r;};
+ };
+})();
 Object.keys(LAYCUT).forEach(k=>{LAYOLD[k]=LAY[k];LAY[k]=LAYCUT[k];});
 // ---- trim and merge each unit to its new layout ----
  UNITS.forEach(u=>{const g=LAY[u.wk];if(!g||u.wk===21||(u.wk>=31&&u.wk<50))return;
@@ -9961,9 +10218,15 @@ Object.keys(LAYCUT).forEach(k=>{LAYOLD[k]=LAY[k];LAY[k]=LAYCUT[k];});
   const o=out.slice(0,N),sh=mgShuffle(o.length,seed*3+1);return sh.map(i=>o[i]);};
  // ---- paper tests: which chapters each one covers, and where it sits ----
 //@@ED-B
- const TESTS=[{n:1,cis:[0,1],wk:41,w:[1,3]},{n:2,cis:[2,3],wk:42,w:[3,2]},{n:3,cis:[4,5,6],wk:43,w:[2,1,1]}],EXN=40,testFor=ci=>TESTS.find(t=>t.cis.includes(ci));
+ const TESTS=[{n:1,cis:[0,1],wk:41,w:[1,3]},{n:2,cis:[2,3],wk:42,w:[3,2]},{n:3,cis:[4,5,6],wk:43,w:[2,1,1]}],EXN=40,testFor=ci=>TESTS.find(t=>t.cis.includes(ci));(()=>{const ix=n=>SECT.findIndex(s=>s.n===n),set=(i,ns,w)=>{const c=ns.map(ix);if(!TESTS[i]||c.some(x=>x<0))return;TESTS[i].cis=c;TESTS[i].w=w;},sw=ix('Software')>=0;const SW=sw?['Software']:[],W1=sw?[1]:[];
+ if(window.COURSE_V2&&window.ED==='basic'){set(0,['Intro','Civil','Mechanical'],[1,2,2]);set(1,['Electrical','Aerospace'],[2,3]);set(2,['Chemical','Nuclear'].concat(SW),[1,1].concat(W1));}
+ else if(window.COURSE_V2&&window.ED==='aero'){set(0,['Intro','Civil','Mechanical','Electrical'],[1,2,2,2]);set(1,['Chemical','Nuclear'].concat(SW),[1,1].concat(W1));set(2,['Aerospace'],[1]);}
+ else if(sw&&(window.ED==='basic'||window.ED==='aero')&&TESTS[2]&&!TESTS[2].cis.includes(ix('Software'))){TESTS[2].cis=TESTS[2].cis.concat(ix('Software'));TESTS[2].w=TESTS[2].w.concat(1);}})();
 //@@ED-A
- const TESTS=[{n:1,cis:[0,1,2,3,4,5],wk:41,w:[1,2,2,2,2,1]},{n:2,cis:[6,7],wk:42,w:[1,1]},{n:3,cis:[8,9,10],wk:43,w:[1,2,1]}],EXN=40,testFor=ci=>TESTS.find(t=>t.cis.includes(ci));
+ const TESTS=[{n:1,cis:[0,1,2,3,4,5],wk:41,w:[1,2,2,2,2,1]},{n:2,cis:[6,7],wk:42,w:[1,1]},{n:3,cis:[8,9,10],wk:43,w:[1,2,1]}],EXN=40,testFor=ci=>TESTS.find(t=>t.cis.includes(ci));(()=>{const ix=n=>SECT.findIndex(s=>s.n===n),set=(i,ns,w)=>{const c=ns.map(ix);if(!TESTS[i]||c.some(x=>x<0))return;TESTS[i].cis=c;TESTS[i].w=w;},sw=ix('Software')>=0;const SW=sw?['Software']:[],W1=sw?[1]:[];
+ if(window.COURSE_V2&&window.ED==='basic'){set(0,['Intro','Civil','Mechanical'],[1,2,2]);set(1,['Electrical','Aerospace'],[2,3]);set(2,['Chemical','Nuclear'].concat(SW),[1,1].concat(W1));}
+ else if(window.COURSE_V2&&window.ED==='aero'){set(0,['Intro','Civil','Mechanical','Electrical'],[1,2,2,2]);set(1,['Chemical','Nuclear'].concat(SW),[1,1].concat(W1));set(2,['Aerospace'],[1]);}
+ else if(sw&&(window.ED==='basic'||window.ED==='aero')&&TESTS[2]&&!TESTS[2].cis.includes(ix('Software'))){TESTS[2].cis=TESTS[2].cis.concat(ix('Software'));TESTS[2].w=TESTS[2].w.concat(1);}})();
 //@@ED-END
  const chList=cis=>{const a=cis.map(ci=>`Chapter ${ci+1} (${SECT[ci].n})`);return a.length>2?a.slice(0,-1).join(', ')+', and '+a[a.length-1]:a.join(' and ');};
  const ideaOf=u=>((u.days[0].html.match(/<p class="bigidea">([\s\S]*?)<\/p>/)||[])[1]||'');
@@ -18070,7 +18333,7 @@ function renderDayTabs(u){
   const el=document.getElementById('daytabs'); if(!el) return; const d=S.day||1; el.innerHTML='';
   const ci=SECT.findIndex(x=>x.ids.includes(u.wk)), cr=document.getElementById('crumb');
   const sg=sgOf(u.wk);
-  if(cr) cr.innerHTML=`${isEx(u.wk)?`<span>${u.title}</span>`:`<span>Chapter ${ci+1} · ${SECT[ci].n}</span><i>›</i><span>${sg?sg.t:u.title}</span>`}<i>›</i><b>${u.named||u.pw?'':'Lesson '}${u.dn(d)} · ${u.days[d-1].t}</b>`;
+  if(cr) cr.innerHTML=`${isEx(u.wk)?`<span>${u.title}</span>`:`<span>${window.V2SEC?window.V2SEC(ci):`Chapter ${ci+1} · ${SECT[ci].n}`}</span><i>›</i><span>${sg?sg.t:u.title}</span>`}<i>›</i><b>${u.named||u.pw?'':'Lesson '}${u.dn(d)} · ${u.days[d-1].t}</b>`;
   (sg?sgMem(u.wk):[u]).forEach(m=>m.days.forEach((x,k)=>{if(m.verFrom&&k+1>m.verFrom)return;if(m.verFrom&&k+1===m.verFrom){el.appendChild(verTab(m,d));return;}const dq=m.qs.filter(q=>q.d===k+1), n=dq.filter(q=>S.q[q.id]&&S.q[q.id].done).length, cdy=ckDay(m,k+1), okd=dq.length?n===dq.length:!!(cdy&&cdy.n===cdy.of);
     const b=document.createElement('button'); b.className='dtab'+(okd?' done':''); b.role='tab'; b.setAttribute('aria-selected',m===u&&d===k+1);
     if(!m.named){b.title=x.t;b.setAttribute('aria-label',`${m.pw?'':'Lesson '}${m.dn(k+1)}: ${x.t}`);}b.innerHTML=`<b>${m.dn(k+1)}</b><span>${sg&&x.um?x.t.replace(/^Section mastery: /,'Mastery: '):(x.sh||x.t)}</span>${okd?'<small>✓ Done</small>':''}`;
@@ -20574,7 +20837,7 @@ basicCondense();basicKeyFormulas();
 // ---- ONE TAB PER RELEASE (Basic and Aerospace): units are named for their branch of engineering, projects for what students build,
 //      exams by number. Each tab is one Canvas link (see the release lock). Lesson numbers stay the same. ----
 window.EDTABSBUILD=function(){if(window.ED!=='basic'&&window.ED!=='aero'&&window.ED!=='adv')return;
- const PLAN=window.ED==='adv'?[
+ const PLAN=(window.COURSE_V2&&window.V2PLAN&&window.V2PLAN(window.ED))||(window.ED==='adv'?[
   ['unit','Intro to Engineering',[21]],['unit','Civil Engineering',[111]],['unit','Mechanical Engineering',[121]],['exam','Exam 1',[191]],
   ['unit','Electrical Engineering',[131]],['unit','Aerospace Engineering',[141]],['unit','Chemical Engineering',[151]],['unit','Nuclear Engineering',[161]],['exam','Exam 2',[192]],
   ['project','Project 1',[61]],['project','Project 2',[62]],['final','Final project',[63]]]:window.ED==='aero'?[
@@ -20588,7 +20851,7 @@ window.EDTABSBUILD=function(){if(window.ED!=='basic'&&window.ED!=='aero'&&window
   ['unit','Intro to Engineering',[21]],['project','Tinkercad 3D modeling',[28]],['unit','Civil Engineering',[2,3,4]],['project','Balsa bridge',[23]],['exam','Exam 1',[41]],
   ['unit','Mechanical Engineering',[5,6,7,22]],['project','LEGO clock',[24]],['unit','Electrical Engineering',[8]],['project','Tinkercad circuits',[25]],['exam','Exam 2',[42]],
   ['unit','Aerospace Engineering',[51,52,9,53,54,10,56]],['project','Bottle rocket',[26]],
-  ['unit','Chemical Engineering',[11]],['unit','Nuclear Engineering',[12]],['exam','Exam 3',[43]],['unit','Software Engineering',[71]],['final','3D-printed robot',[27]]];
+  ['unit','Chemical Engineering',[11]],['unit','Nuclear Engineering',[12]],['unit','Software Engineering',[71]],['exam','Exam 3',[43]],['final','3D-printed robot',[27]]]);
  // questions on build days, sized to the build: a 15-to-20-minute model keeps 15; the three-bridge build (much longer) gets a quarter, 5
  UNITS.forEach(u=>{if(u.named||u.pw)return;u.days.forEach((d,k)=>{if(!d.asg)return;const day=k+1,dq=u.qs.filter(q=>q.d===day);if(!dq.length)return;
   const n=/Build 3 truss bridges/.test(d.asg)?5:15;if(dq.length<=n)return;
@@ -20618,127 +20881,6 @@ window.EDTABSBUILD=function(){if(window.ED!=='basic'&&window.ED!=='aero'&&window
    b.onclick=()=>{keepAt('#secs',()=>{S.page=null;S.tab='w'+t.ids[0];S.day=1;save();render();});};sc.appendChild(b);});
   const tb=document.getElementById('tabs');if(tb){tb.innerHTML='';tb.hidden=true;}};
 };
-// ---- Software Engineering: a one-week section of block coding (Basic: last section before the final project; Aerospace: right after Nuclear) ----
-(function softUnit(){if(window.ED!=='basic'&&window.ED!=='aero')return;if(UNITS.some(u=>u.wk===71))return;
- const WK=71,sec={n:'Software',ids:[WK],color:'--u-e'};
- const at=window.ED==='aero'?SECT.findIndex(x=>x.n==='Nuclear')+1:SECT.findIndex(x=>x.n==='Final project');
- SECT.splice(at<0?SECT.length:at,0,sec);
- const D=k=>NUM(WK,k),ci=()=>SECT.indexOf(sec)+1;
- const eb=k=>`<span class="eyebrow">Chapter ${ci()} · Software · Lessons ${D(1)}–${D(5)}</span>`;
- const obj=a=>`<div class="example obj"><span class="eyebrow">Lesson objectives</span><p class="cap">By the end of this lesson, you can:</p><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
- const lab=(m,h)=>`<h3>Lab · ${h}</h3>${SX.card('bot',m)}`;
- const ex=(t,b)=>`<div class="example"><span class="eyebrow">${t}</span>${b}</div>`;
- const voc=a=>`<div class="vocab">${a.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>`;
- const cd=`style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0"`,card=(h,t)=>`<div style="background:rgba(148,163,184,.08);border:1px solid rgba(148,163,184,.25);border-radius:12px;padding:10px 12px"><b style="display:block;margin-bottom:4px">${h}</b><span style="font-size:.92em">${t}</span></div>`;
- // block pictures, Scratch / FTC Blocks colors
- const blk=(c,t,ind=0)=>`<div style="background:${c};color:#fff;font:800 .85rem system-ui;border-radius:7px;padding:5px 9px;margin:3px 0 3px ${ind*18}px;display:inline-block;min-width:150px;box-shadow:inset 0 -3px rgba(0,0,0,.2)">${t}</div><br>`;
- const B={m:'#4C97FF',c:'#FFAB19',i:'#59C059',v:'#FF8C1A',a:'#9966FF'};
- const code=(blocks,java,cap)=>`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:start;margin:10px 0"><div><span class="eyebrow">Blocks</span><div style="margin-top:4px">${blocks}</div></div><div><span class="eyebrow">The same program in Java (FTC)</span><pre style="margin:4px 0 0;padding:10px 12px;border-radius:10px;background:#0F172A;color:#E2E8F0;font:600 .8rem/1.45 ui-monospace,monospace;overflow:auto">${java}</pre></div></div>${cap?`<p class="cap">${cap}</p>`:''}`;
- const days=[
- {t:'What software engineers do: algorithms and sequences',sh:'Algorithms',qt:`${D(1)} · Questions`,html:`${eb(1)}<h2>Lesson ${D(1)} · What software engineers do: algorithms and sequences</h2>${obj(['Describe what a software engineer does and where software is used','Explain what an algorithm is, with an everyday example','Write a sequence of block instructions for a robot','Explain why a computer needs exact, step-by-step instructions'])}
-  <p class="bigidea">Every robot, phone, car, plane and power plant in this course runs on <b>software</b>. A modern car has about 100 million lines of code; the reactor and the power plant you ran in the Nuclear section are controlled by software too. <b>Software engineers</b> design, write, test and fix that code. This week you learn the four big ideas behind every program, using <b>blocks</b> instead of typing, the same way FTC robots can be programmed.</p>
-  <h3>1 · Computers follow instructions exactly</h3>
-  <p>A computer does exactly what it is told, in order, very fast, and nothing else. It cannot guess what you meant. If you tell a robot “go to the door” it has no idea what that means; you have to say <b>move 3 steps, turn right, move 2 steps</b>.</p>
-  ${ex('Try it in class: program your partner',`<p>One student is the “robot” and may only follow these commands: <b>step forward</b>, <b>turn left</b>, <b>turn right</b>, <b>pick up</b>. The other writes a program on paper to walk the robot to a pencil and pick it up. Then run it exactly as written. Most first programs have a bug!</p>`)}
-  <h3>2 · Algorithms</h3>
-  <p>An <b>algorithm</b> is a step-by-step plan to solve a problem: a recipe, the directions to a friend’s house, or the steps to tie a shoe. A <b>program</b> is an algorithm written in a language a computer understands. Good algorithms are <b>exact</b> (no guessing), <b>ordered</b>, and they <b>finish</b>.</p>
-  <h3>3 · Sequence: one instruction after another</h3>
-  <p>The simplest programs are a <b>sequence</b>: the computer runs the first block, then the second, then the third, top to bottom. Change the order and you change what happens.</p>
-  ${code(blk(B.m,'move 3 steps')+blk(B.m,'turn right 90°')+blk(B.m,'move 2 steps'),'drive(3);\nturnRight(90);\ndrive(2);','Blocks and typed code are two ways of writing the same instructions. Blocks cannot have typing mistakes, which makes them a great way to start. Most FTC teams move on to Java later.')}
-  <div ${cd}>${card('🧑‍💻 Software engineer','Plans, writes, tests and fixes programs, usually in a team. Works on apps, games, websites, robots, cars, rockets and medical devices.')}${card('🤖 Robotics programmer','Writes the code that reads a robot’s sensors and drives its motors. That is what the FTC programmers on a team do.')}${card('🔎 Tester','Tries to break the program on purpose so bugs are found before customers find them.')}</div>
-  ${lab(0,'Block Coding Robot Lab: first steps (level 1)')}${lab(1,'Block Coding Robot Lab: around the corner (level 2)')}
-  <h3>Vocabulary</h3>${voc([['Software','The programs that tell a computer what to do.'],['Program','Instructions written for a computer.'],['Algorithm','A step-by-step plan to solve a problem.'],['Sequence','Instructions run one after another, in order.'],['Block code','Code built by snapping blocks together instead of typing.']])}`},
- {t:'Loops: repeat, repeat, repeat',sh:'Loops',qt:`${D(2)} · Questions`,html:`${eb(2)}<h2>Lesson ${D(2)} · Loops: repeat, repeat, repeat</h2>${obj(['Explain what a loop is and why programmers use them','Use a repeat block to shorten a program','Tell a counting loop (repeat 4) from a condition loop (repeat until)','Work out how many times blocks inside a loop run'])}
-  <p class="bigidea">Programmers are lazy in a good way: if something happens again and again, they write it once and put it in a <b>loop</b>. Loops make programs shorter, easier to read and easier to fix: change one block inside and every repeat changes.</p>
-  ${code(blk(B.c,'repeat 4 times')+blk(B.m,'move 3 steps',1)+blk(B.m,'turn right 90°',1),'for (int i = 0; i < 4; i++) {\n    drive(3);\n    turnRight(90);\n}','Without the loop this square takes 8 blocks. With it, 3.')}
-  <div ${cd}>${card('🔢 Counting loop','<b>repeat 4 times</b>: runs a set number of times. Use it when you know how many.')}${card('⏳ Condition loop','<b>repeat until at the flag</b>: keeps going until something is true. Use it when you do not know how many times.')}${card('♾️ Forever','Robots often run a main loop forever: read the sensors, decide, move, again, many times a second. An FTC program’s main loop does exactly this.')}</div>
-  ${ex('Worked example',`<p>A program says <b>repeat 5 times: move 2 steps, turn left</b>. How many steps does the robot move in all, and how many times does it turn?</p><div class="steps"><span>The loop body runs 5 times.</span><span>Steps: 2 × 5 = 10 steps.</span><span>Turns: 1 × 5 = 5 turns.</span></div>`)}
-  ${ex('Careful: the infinite loop',`<p>A <b>repeat until</b> loop that can never become true runs forever. “Repeat until at the flag: turn right” spins in place forever. Always check that the blocks inside the loop can make the condition come true.</p>`)}
-  ${lab(2,'Stairs with a loop (level 3)')}${lab(3,'Gem collector (level 4)')}${lab(4,'Draw a square (level 5)')}
-  <h3>Vocabulary</h3>${voc([['Loop','Blocks that repeat.'],['Iteration','One trip through a loop.'],['Counting loop','Repeats a set number of times.'],['Condition loop','Repeats until something becomes true.'],['Infinite loop','A loop that never stops.']])}`},
- {t:'Sensors and decisions: if / else',sh:'If / else',qt:`${D(3)} · Questions`,html:`${eb(3)}<h2>Lesson ${D(3)} · Sensors and decisions: if / else</h2>${obj(['Name sensors robots use and what each one measures','Explain what a condition is (a yes/no question)','Use if / else so a robot reacts to its sensors','Explain how a line-following robot works'])}
-  <p class="bigidea">A list of moves only works if the world never changes. Real robots use <b>sensors</b> to look at the world, and <b>if / else</b> blocks to decide what to do. That is what makes a robot seem smart.</p>
-  <div ${cd}>${card('📏 Distance sensor','How far away the nearest object is. “Is there a wall ahead?”')}${card('🎨 Color sensor','The color or brightness under the robot. Used to follow tape lines.')}${card('👆 Touch sensor','A button that is pressed or not: “Did I bump into something?”')}${card('🧭 Gyro (IMU)','Which way the robot is facing, so turns are exact. FTC control hubs have one built in.')}${card('📷 Camera','Finds game pieces and markers using computer vision.')}${card('⚙️ Encoders','Count how far each wheel has turned, so the robot knows how far it drove.')}</div>
-  <p>A <b>condition</b> is a question with a yes or no answer (true or false), like “wall ahead?”. An <b>if</b> block runs its blocks only when the answer is yes. An <b>if / else</b> block runs one set of blocks or the other.</p>
-  ${code(blk(B.c,'repeat until at the flag')+blk(B.i,'if line ahead',1)+blk(B.m,'move 1 step',2)+blk(B.i,'else',1)+blk(B.m,'turn right 90°',2),'while (!atFlag()) {\n    if (lineAhead()) {\n        drive(1);\n    } else {\n        turnRight(90);\n    }\n}','Check, decide, act, repeat: the pattern behind almost every robot program.')}
-  ${lab(5,'Sensors: find the wall (level 6)')}${lab(6,'Follow the line (level 7)')}
-  <h3>Vocabulary</h3>${voc([['Sensor','A device that measures something about the world.'],['Condition','A yes/no (true/false) question.'],['If / else','Runs one set of blocks if a condition is true, another if it is false.'],['Input','Information going into a program, like a sensor reading.'],['Output','What a program does, like turning a motor.']])}`},
- {t:'Variables and debugging',sh:'Variables + bugs',qt:`${D(4)} · Questions`,html:`${eb(4)}<h2>Lesson ${D(4)} · Variables and debugging</h2>${obj(['Explain what a variable is and use one in a program','Trace a program by hand and predict what it does','Use a debugging process to find and fix bugs','Explain why testing matters in engineering'])}
-  <p class="bigidea">A <b>variable</b> is a named box that holds a value, like a score, a speed or a count. The program can read it and change it while it runs. And every programmer writes <b>bugs</b>; good programmers are just good at finding them.</p>
-  ${code(blk(B.v,'set n to 1')+blk(B.c,'repeat 6 times')+blk(B.m,'move n steps',1)+blk(B.m,'turn right 90°',1)+blk(B.v,'change n by 1',1),'int n = 1;\nfor (int i = 0; i < 6; i++) {\n    drive(n);\n    turnRight(90);\n    n = n + 1;\n}','Each lap the variable n grows by 1, so each side is longer: a spiral.')}
-  ${ex('Worked example: trace it by hand',`<p>Start with n = 2. Repeat 3 times: move n steps, change n by 2. How far does the robot move in all?</p><div class="steps"><span>Lap 1: move 2, then n = 4</span><span>Lap 2: move 4, then n = 6</span><span>Lap 3: move 6, then n = 8</span><span>Total: 2 + 4 + 6 = 12 steps</span></div>`)}
-  <h3>Debugging, step by step</h3>
-  <div ${cd}>${card('1 · Reproduce it','Run it again and watch exactly what goes wrong.')}${card('2 · Step through it','Run one block at a time (the ⏭ Step button). Find the first block where the robot does something you did not expect.')}${card('3 · Fix one thing','Change one block, not five. Then you know what fixed it.')}${card('4 · Test again','Run it again, and try other cases too (a different maze, a different line).')}</div>
-  <p>The word “bug” is older than computers, but it became famous in 1947 when engineers working on the Harvard Mark II computer found a real moth stuck in it and taped it into their logbook. Engineers in every field test their work: civil engineers load-test bridges, and software engineers test code.</p>
-  ${lab(7,'Variables: the spiral (level 8)')}${lab(8,'Debug it (level 9)')}
-  <h3>Vocabulary</h3>${voc([['Variable','A named box that holds a value that can change.'],['Bug','A mistake in a program.'],['Debugging','Finding and fixing bugs.'],['Trace','Follow a program by hand, step by step, to predict what it does.'],['Testing','Running a program on purpose to find problems.']])}`},
- {t:'Coding challenge and where to go next',sh:'Challenge',qt:`${D(5)} · Section check`,html:`${eb(5)}<h2>Lesson ${D(5)} · Coding challenge and where to go next</h2>${obj(['Combine sequences, loops, if / else and variables to solve a bigger problem','Explain the wall-follower algorithm for solving a maze','Plan a program before building it','Name the classes to take next if you enjoyed coding'])}
-  <p class="bigidea">Today you put it all together. Real software engineers start with a <b>plan</b> (an algorithm on paper), build it a little at a time, and test as they go.</p>
-  ${ex('Plan before you code',`<p>Before you touch the blocks, write the algorithm in plain words. For a maze: <i>“Keep your right hand on the wall. If there is no wall on the right, turn right and step. Otherwise, if the way ahead is open, step forward. Otherwise, turn left. Repeat until you reach the exit.”</i> Then turn each sentence into blocks.</p>`)}
-  ${lab(9,'Maze delivery (level 10)')}${lab(10,'Free play: draw with loops')}
-  <h3>Is software engineering for you?</h3>
-  <div ${cd}>${card('💻 Computer science classes','If you liked the coding itself (solving puzzles with loops, conditions and variables), take computer science with the CS teachers. You will move from blocks to typed languages like Python and Java.')}${card('🤖 Robotics (FTC)','If you liked making something move in the real world, join robotics. FTC teams program their robots in Blocks or Java, using the same ideas you used this week: sensors, loops and if / else.')}${card('🔌 Physical computing','If you liked the sensors and circuits most, physical computing combines code with electronics: Arduinos, sensors, lights and motors.')}</div>
-  <h3>Vocabulary</h3>${voc([['Software','The programs that tell a computer what to do.'],['Algorithm','A step-by-step plan to solve a problem.'],['Loop','Blocks that repeat.'],['Condition','A yes/no question.'],['Variable','A named box that holds a value.'],['Debugging','Finding and fixing bugs.']])}`}];
- const Q=(d,a)=>a.map((q,j)=>Object.assign(q,{d,n:j+1,id:`w${WK}d${d}q${j+1}`}));
- const qs=[].concat(
-  Q(1,[mc('What is an algorithm?',['A step-by-step plan to solve a problem','A kind of robot sensor','A computer’s screen','A type of battery'],0,'Think of a recipe.','An algorithm is an exact, ordered plan that finishes.'),
-   mc('What does “sequence” mean in a program?',['Instructions run one after another, in order','Instructions run all at the same time','Instructions repeat forever','The computer picks the order'],0,'Top to bottom.','A sequence runs each instruction in order.'),
-   mc('A robot faces east. It runs: turn right, turn right. Which way does it face now?',['West','East','North','South'],0,'Each right turn is 90°.','Two right turns make 180°, so it faces west.'),
-   nm('A program is: move 3, turn left, move 4, turn left, move 2. How many steps does the robot move in all?',9,'steps','Turns do not move the robot.','3 + 4 + 2 = 9 steps.'),
-   mc('Why must instructions for a computer be exact?',['A computer does exactly what it is told and cannot guess what you meant','Computers get bored','Exact instructions use more electricity','So the program is longer'],0,'Program your partner.','Computers follow instructions literally.'),
-   mc('Which of these is software, not hardware?',['The app that controls a robot','The robot’s motor','A wheel','A battery'],0,'You cannot touch it.','Software is the program; hardware is the physical parts.'),
-   mc('FTC robots can be programmed with Blocks or with…',['Java','Glue','Spreadsheets','A calculator'],0,'A typed language.','FTC supports Blocks and Java (and Android Studio).'),
-   mc('Swapping the order of two blocks in a sequence…',['Can change what the program does','Never changes anything','Always breaks the computer','Makes the program faster'],0,'Turn then move vs move then turn.','Order matters in a sequence.')]),
-  Q(2,[mc('Why do programmers use loops?',['To repeat blocks without writing them again and again','To make the robot faster','To add sensors','To stop the program'],0,'Write it once.','Loops make programs shorter and easier to change.'),
-   nm('A program says: repeat 4 times: move 3 steps, turn right. How many steps does the robot move in all?',12,'steps','Steps per lap × laps.','3 × 4 = 12.'),
-   nm('Repeat 6 times: move 2 steps, pick up. How many times does the robot pick up?',6,'times','The body runs once per repeat.','Once per iteration: 6.'),
-   nm('Without a loop, drawing a square takes move, turn, move, turn, move, turn, move, turn. How many blocks is that?',8,'blocks','Count them.','8 blocks; with a repeat 4 loop it takes 3.'),
-   mc('Which loop is best when you do NOT know how many times to repeat?',['repeat until (a condition loop)','repeat 4 times','No loop','A sequence'],0,'Keep going until…','A condition loop stops when something becomes true.'),
-   mc('“Repeat until at the flag: turn right.” What happens?',['An infinite loop: it spins forever','It reaches the flag','It moves forward','It stops at once'],0,'Can turning ever reach the flag?','The loop body can never make the condition true.'),
-   nm('A loop runs 5 times, and the loop inside it runs 3 times each time. How many times does the inner body run in all?',15,'times','Multiply.','5 × 3 = 15.'),
-   mc('One trip through a loop is called…',['An iteration','A variable','A bug','A sensor'],0,'Iterate = repeat.','Each pass is an iteration.')]),
-  Q(3,[mc('What is a condition?',['A yes/no (true/false) question','A kind of loop','A motor','A variable that never changes'],0,'Wall ahead?','Conditions are true or false.'),
-   mc('Which sensor would a robot use to follow a black tape line?',['A color (light) sensor','A touch sensor','A gyro','A microphone'],0,'It looks at the floor.','A color sensor sees the dark tape.'),
-   mc('Which sensor tells a robot which way it is facing?',['A gyro (IMU)','A touch sensor','A color sensor','A wheel'],0,'It measures turning.','A gyro / IMU measures heading.'),
-   mc('“If wall ahead: turn left, else: move 1.” There is no wall ahead. What does the robot do?',['Moves 1','Turns left','Both','Nothing'],0,'The condition is false.','False runs the else blocks.'),
-   mc('Why use if / else instead of a fixed list of moves?',['So the robot can react when the world is different each time','It makes the program longer','Sensors do not work otherwise','Fixed lists are not allowed'],0,'The wall moved.','Decisions let one program handle many situations.'),
-   mc('A sensor reading going into a program is an…',['Input','Output','Bug','Loop'],0,'In.','Sensor readings are inputs; motor commands are outputs.'),
-   mc('Which is an output?',['Turning on a motor','Reading the distance sensor','Pressing the touch sensor','The camera image'],0,'What the program does.','Motor commands are outputs.'),
-   mc('Most robot programs follow which pattern, over and over?',['Sense, decide, act','Act, act, act','Decide once, then stop','Sense, then stop'],0,'Read, choose, move.','A main loop senses, decides and acts many times a second.')]),
-  Q(4,[mc('What is a variable?',['A named box that holds a value that can change','A sensor','A loop that never stops','A wall'],0,'n = 1.','Variables store values the program can read and change.'),
-   nm('Set n to 3. Change n by 2. Change n by 2. What is n now?',7,'','Add each change.','3 + 2 + 2 = 7.'),
-   nm('Set n to 1. Repeat 4 times: change n by 1. What is n at the end?',5,'','4 changes of +1.','1 + 4 = 5.'),
-   nm('Set n to 1. Repeat 3 times: move n steps, change n by 1. How many steps in all?',6,'steps','Trace each lap.','1 + 2 + 3 = 6.'),
-   mc('What is the FIRST step in debugging?',['Reproduce the bug and watch what goes wrong','Delete the whole program','Change five blocks at once','Ask the robot'],0,'See it happen.','Reproduce it, then step through to find the first wrong block.'),
-   mc('Why change only one thing at a time when debugging?',['So you know which change fixed it','Because changes are expensive','The computer only allows one','It makes the program run faster'],0,'Cause and effect.','One change at a time shows what made the difference.'),
-   mc('What does the Step button help you do?',['Run one block at a time to see where it goes wrong','Run the program faster','Delete a block','Add a sensor'],0,'Slow motion.','Stepping lets you trace the program.'),
-   mc('Following a program by hand to predict what it does is called…',['Tracing','Compiling','Charging','Saturating'],0,'Trace the path.','Tracing is predicting each step by hand.')]),
-  Q(5,[mc('The wall-follower algorithm keeps which hand on the wall?',['One hand the whole time (here, the right)','Both hands','No hands','It switches every step'],0,'Right-hand rule.','Keeping one hand on the wall solves mazes without loops in them.'),
-   mc('What should you do before you start snapping blocks for a big problem?',['Plan the algorithm in plain words','Start randomly','Delete old programs','Add as many blocks as possible'],0,'Plan first.','Planning on paper saves time.'),
-   nm('Repeat 3 times: move 4, turn right. How many steps does the robot move?',12,'steps','4 per lap.','4 × 3 = 12.'),
-   nm('A robot checks its sensors 50 times every second. How many times does it check in 4 seconds?',200,'times','Multiply.','50 × 4 = 200.'),
-   mc('Which block makes a robot decide between two actions?',['if / else','repeat 4','move','set n'],0,'Decide.','if / else chooses.'),
-   mc('Which block repeats until something becomes true?',['repeat until','if / else','turn left','set n'],0,'Until.','repeat until is a condition loop.'),
-   mc('Which idea lets a program remember a number that changes?',['A variable','A sequence','A sensor','A bug'],0,'n.','Variables store changing values.'),
-   mc('A robot drives into the same wall every time. What is this?',['A bug','A variable','A loop','An algorithm that works'],0,'A mistake.','A repeatable mistake in the program is a bug.'),
-   mc('Which class is the best next step if you loved writing the programs themselves?',['Computer science','Woodshop','Art history','Physical education'],0,'Coding.','Computer science goes from blocks to typed languages.'),
-   mc('Which class is the best next step if you loved making the robot move in the real world?',['Robotics (FTC)','Creative writing','Choir','Economics'],0,'Robots.','Robotics combines code, mechanical design and electronics.'),
-   mc('In the FTC Java version, what does a “for” loop do?',['Repeats blocks a set number of times','Makes a decision','Reads a sensor','Stops the robot'],0,'Look at the square example.','“for” is a counting loop.'),
-   mc('Which is an example of software in a power plant?',['The program that moves the control rods automatically','The concrete dome','The cooling tower','The steam pipe'],0,'Programs control equipment.','Automatic rod control is a program reading sensors and moving motors.'),
-   mc('What does a tester try to do?',['Break the program on purpose to find bugs before users do','Write the first version','Design the robot frame','Buy the parts'],0,'Find problems early.','Testers hunt for bugs.'),
-   nm('Repeat 4 times: (repeat 2 times: move 1), turn right. How many steps does the robot move in all?',8,'steps','Inner loop: 2 steps per lap.','2 × 4 = 8.'),
-   mc('Why do many FTC teams start with Blocks before Java?',['Blocks cannot have typing mistakes, so it is easier to learn the ideas first','Blocks are faster than any robot','Java cannot control motors','Blocks need no computer'],0,'Fewer typos.','Blocks remove syntax errors while you learn the ideas.')]));
- const u={id:'w'+WK,wk:WK,fig:null,name:'Software engineering: block coding',title:'Software engineering: block coding',color:sec.color,dn:D,days,qs,
-  vocab:[['Software','The programs that tell a computer what to do.'],['Algorithm','A step-by-step plan to solve a problem.'],['Sequence','Instructions run one after another, in order.'],['Loop','Blocks that repeat.'],['Iteration','One trip through a loop.'],['Infinite loop','A loop that never stops.'],['Condition','A yes/no (true/false) question.'],['If / else','Runs one set of blocks or another, depending on a condition.'],['Sensor','A device that measures something about the world.'],['Variable','A named box that holds a value that can change.'],['Bug','A mistake in a program.'],['Debugging','Finding and fixing bugs.']],
-  rules:[['Total steps in a loop = steps per iteration × number of iterations','repeat 4: move 3 → 12 steps.'],['Nested loops multiply','repeat 5 { repeat 3 { … } } runs the inside 15 times.'],['Trace a variable lap by lap','Write its value after every change.']],
-  G:null,noGen:1,after:()=>'',
-  // warm-up review at the start of each lesson (fixed problems: this unit has no number generators)
-  rvFixed:{2:[{p:'Repeat 4 times: move 3 steps, turn right. How many steps does the robot move in all?',a:12,u:'steps',h:'Steps per lap × laps.',s:'3 × 4 = 12 steps.'}],
-   3:[{p:'Repeat 5 times: move 2 steps. How many steps in all?',a:10,u:'steps',h:'2 per lap.',s:'2 × 5 = 10.'},{p:'Repeat 3 times: (repeat 4 times: move 1). How many steps in all?',a:12,u:'steps',h:'Nested loops multiply.',s:'3 × 4 = 12.'},{p:'Repeat 6 times: pick up. How many pick-ups?',a:6,u:'',h:'Once per lap.',s:'6.'}],
-   4:[{p:'A sensor is checked 20 times a second. How many checks in 3 seconds?',a:60,u:'checks',h:'Multiply.',s:'20 × 3 = 60.'},{p:'Repeat until at the flag: move 1. The flag is 7 steps away. How many times does the loop run?',a:7,u:'times',h:'One step per lap.',s:'7.'},{p:'If wall ahead: turn, else: move 2. No wall. How many steps does it move?',a:2,u:'steps',h:'The condition is false.',s:'The else runs: 2 steps.'}],
-   5:[{p:'Set n to 2. Repeat 3 times: move n steps, change n by 1. How many steps in all?',a:9,u:'steps',h:'Trace it: 2, then 3, then 4.',s:'2 + 3 + 4 = 9.'}]}};
- UNITS.push(u);
-})();
 if(window.ED==='basic'||window.ED==='aero')window.EDTABSBUILD();
 // ---- Chemical section, rebuilt: two lessons of chemistry basics, then two of chemical engineering (runs after every other change) ----
 (function chemRebuild(){const u=UNITS.find(x=>x.wk===11);if(!u||u.days.length!==4||!u.days[3].um)return;
@@ -20914,6 +21056,100 @@ if(window.ED==='basic'||window.ED==='aero')window.EDTABSBUILD();
   mc('Which step is usually the biggest share of the cost of a chemical plant?',['Separating and purifying the product','Painting the tanks','Buying the land','Making the logo'],0,'Making is easy, purifying is hard.','Separations often make up half or more of a plant’s cost and energy.')];
  u.qs=u.qs.filter(q=>q.d>=4).concat(Q(1,q1),Q(2,q2),Q(3,q3));
 })();
+// ---- course layout V2: four sections (runs last, after every lesson is built) ----
+if(window.COURSE_V2&&window.V2APPLY)window.V2APPLY();
+// ---- Touch layout (phones and tablets): compact one-row menus, jump straight to the lesson, and a bottom bar while reading ----
+(function touchUI(){if(window.EDEXT)return;const D=document,R=D.documentElement;
+ const coarse=()=>{try{return matchMedia('(pointer:coarse)').matches;}catch(e){return false;}};
+ const mode=()=>{const w=innerWidth;R.classList.toggle('edtouch',coarse()||w<=760);R.classList.toggle('edphone',w<=600);};
+ mode();addEventListener('resize',mode);
+ const css=D.createElement('style');css.id='edtouchcss';css.textContent=`
+html.edtouch header .hbtns{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%;padding:2px 2px 4px}
+html.edtouch header .hbtns::-webkit-scrollbar,html.edtouch #secs::-webkit-scrollbar,html.edtouch #daytabs::-webkit-scrollbar{display:none}
+html.edtouch header .hbtns>*{flex:0 0 auto;white-space:nowrap}
+html.edphone header .hbtns .themebtn{padding:6px 11px!important;font-size:.8rem!important;min-height:36px}
+html.edphone header h1{font-size:1.4rem!important}
+html.edtouch #v2secs{gap:8px;margin-bottom:8px}
+html.edtouch #v2secs button{flex-direction:row;align-items:center;gap:8px;padding:8px 10px;border-radius:14px}
+html.edtouch #v2secs button:hover{transform:none}
+html.edtouch #v2secs .v2pic{padding:4px 5px;flex:0 0 auto}html.edtouch #v2secs .v2pic svg{width:20px;height:20px}
+html.edtouch #v2secs b{font-size:.92rem;display:block}html.edtouch #v2secs small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.7rem}
+html.edtouch #v2secs .v2ex{top:-8px;right:8px;font-size:.62rem;padding:1px 6px;background:var(--paper,#fff);border:1px solid color-mix(in srgb,var(--accent,#7C3AED) 30%,transparent)}
+html.edtouch #v2secs .rl-ic{position:absolute;bottom:4px;right:6px}
+html.edphone #v2secs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+html.edphone #v2secs button{flex-direction:column;align-items:center;gap:3px;padding:7px 4px 6px;text-align:center}
+html.edphone #v2secs .v2pic{gap:2px;padding:3px 4px}html.edphone #v2secs .v2pic svg{width:16px;height:16px}
+html.edphone #v2secs b{font-size:.72rem;white-space:nowrap}html.edphone #v2secs small,html.edphone #v2secs .v2ex{display:none}
+html.edtouch #secs.secs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px!important;padding:12px 6px 6px!important}
+html.edtouch #secs .sec{flex:0 0 auto!important;width:auto!important;min-width:118px;max-width:190px;scroll-snap-align:center;min-height:48px}
+html.edtouch #secs .sec[hidden]{display:none!important}
+html.edphone #secs .sec{min-width:104px;max-width:150px;font-size:.74rem!important;padding:5px 8px!important}
+html.edphone #secs .sec i{display:inline-block!important}
+html.edtouch #daytabs.daytabs{display:flex!important;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px;padding-bottom:2px}
+html.edtouch #daytabs .dtab{flex:0 0 auto;min-width:116px;max-width:170px;scroll-snap-align:center}
+html.edphone #daytabs .dtab{min-width:96px}
+html.edtouch .crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the reading bar */
+#edbar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);z-index:60;display:flex;gap:4px;padding:5px;border-radius:18px;background:color-mix(in srgb,var(--paper,#fff) 94%,transparent);border:1.5px solid var(--line,#ddd);box-shadow:0 10px 30px -8px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .28s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 16px)}
+#edbar.on{transform:translate(-50%,0)}
+#edbar button{flex:0 0 auto;min-width:48px;height:46px;border:0;border-radius:13px;background:transparent;color:var(--ink,#1F2937);font:700 .78rem var(--f-body,system-ui);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;padding:0 8px}
+#edbar button:active{background:color-mix(in srgb,var(--accent,#7C3AED) 14%,transparent)}
+#edbar button .bi{font-size:1.15rem;line-height:1}#edbar button small{font-size:.62rem;font-weight:700;opacity:.75}
+#edbar button.main{background:var(--accent,#7C3AED);color:#fff}
+#edbar button[disabled]{opacity:.3}
+html:not(.edtouch) #edbar{display:none}
+html.edphone.edbaron #fmBtn,html.edphone.edbaron #calcBtn{opacity:0;pointer-events:none}
+html.edtouch.edbaron:not(.edphone) #fmBtn,html.edtouch.edbaron:not(.edphone) #calcBtn{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
+html.edtouch #fmBtn,html.edtouch #calcBtn{transition:opacity .2s,bottom .28s}
+@media print{#edbar{display:none}}`;D.head.appendChild(css);
+ // ---- keep the open tab and lesson in view inside their scrolling rows ----
+ const center=(row,el)=>{if(!row||!el||row.scrollWidth<=row.clientWidth)return;const r=row.getBoundingClientRect(),e=el.getBoundingClientRect();row.scrollTo({left:row.scrollLeft+(e.left-r.left)-(r.width-e.width)/2,behavior:'smooth'});};
+ const tidy=()=>{if(!R.classList.contains('edtouch'))return;const sc=D.getElementById('secs');center(sc,sc&&sc.querySelector('.sec[aria-selected="true"]'));const dt=D.getElementById('daytabs');center(dt,dt&&dt.querySelector('.dtab[aria-selected="true"]'));};
+ // ---- after picking a lesson, scroll straight to it ----
+ let last=null,first=true;const key=()=>[S.page||'',S.tab,S.day].join(':');
+ const toLesson=()=>{const c=D.getElementById('crumb')||D.getElementById('sheet');if(!c)return;const y=c.getBoundingClientRect().top+scrollY-8;if(Math.abs(scrollY-y)>4)scrollTo({top:y,behavior:'smooth'});};
+ const base=window.render;
+ window.render=function(){const r=base.apply(this,arguments);try{const k=key();if(!first&&k!==last&&R.classList.contains('edtouch')&&!S.page)setTimeout(toLesson,60);first=false;last=k;setTimeout(tidy,30);paintBar();}catch(e){}return r;};
+ // ---- the reading bar ----
+ const bar=D.createElement('nav');bar.id='edbar';bar.setAttribute('aria-label','Lesson navigation');
+ bar.innerHTML=`<button type="button" data-b="prev" aria-label="Previous lesson"><span class="bi">◀</span><small>Back</small></button><button type="button" data-b="menu" aria-label="Back to the menu"><span class="bi">☰</span><small>Menu</small></button><button type="button" data-b="fm" aria-label="Formulas"><span class="bi">Σ</span><small>Formulas</small></button><button type="button" data-b="calc" aria-label="Calculator"><span class="bi">🖩</span><small>Calc</small></button><button type="button" data-b="view" class="main"><span class="bi">✍️</span><small>Questions</small></button><button type="button" data-b="next" aria-label="Next lesson"><span class="bi">▶</span><small>Next</small></button>`;
+ D.body.appendChild(bar);
+ const U=()=>UNITS.find(u=>u.id===S.tab)||UNITS[0];
+ const step=dir=>{const u=U(),i=UNITS.indexOf(u);let d=S.day+dir,t=u;
+  if(d<1){t=UNITS[i-1];if(!t)return;d=t.days.length;}else if(d>u.days.length){t=UNITS[i+1];if(!t)return;d=1;}
+  S.page=null;S.tab=t.id;S.day=d;try{save();}catch(e){}render();};
+ const views=()=>[...D.querySelectorAll('#sheet .viewnav .vbtn')];
+ const onQ=()=>{const v=views();if(v.length<2)return null;const sel=v.findIndex(b=>b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true'||b.classList.contains('on')||b.classList.contains('active'));return sel===1;};
+ function paintBar(){const u=U(),i=UNITS.indexOf(u);bar.querySelector('[data-b="prev"]').disabled=i<=0&&S.day<=1;bar.querySelector('[data-b="next"]').disabled=i>=UNITS.length-1&&S.day>=u.days.length;
+  const vb=bar.querySelector('[data-b="view"]'),q=onQ();vb.hidden=q===null;if(q!==null)vb.innerHTML=q?'<span class="bi">📖</span><small>Lesson</small>':'<span class="bi">✍️</span><small>Questions</small>';
+  bar.querySelector('[data-b="fm"]').hidden=!D.getElementById('fmBtn');bar.querySelector('[data-b="calc"]').hidden=!D.getElementById('calcBtn');}
+ bar.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b||b.disabled)return;const k=b.dataset.b;
+  if(k==='prev')step(-1);else if(k==='next')step(1);else if(k==='menu')scrollTo({top:0,behavior:'smooth'});
+  else if(k==='fm'){const f=D.getElementById('fmBtn');if(f)f.click();}else if(k==='calc'){const f=D.getElementById('calcBtn');if(f)f.click();}
+  else if(k==='view'){const v=views(),q=onQ();if(v.length<2)return;(q?v[0]:v[1]).click();setTimeout(()=>{paintBar();toLesson();},60);}});
+ // shown once the menus have scrolled away, so it never covers them
+ const show=()=>{const nav=D.querySelector('#sheet .viewnav')||D.getElementById('daytabs')||D.getElementById('crumb');const past=nav?nav.getBoundingClientRect().bottom<0:scrollY>400;
+  const on=R.classList.contains('edtouch')&&past&&!S.page&&!R.classList.contains('aero-open')&&!R.classList.contains('edhome-open');bar.classList.toggle('on',on);R.classList.toggle('edbaron',on);};
+ addEventListener('scroll',show,{passive:true});addEventListener('resize',show);D.addEventListener('click',()=>setTimeout(()=>{paintBar();show();},80));
+ paintBar();setTimeout(tidy,300);
+})();
+
+/* mouse wheel on sideways rows: turn up/down wheel into left/right scrolling */
+(function(){if(window.__edWheel)return;window.__edWheel=1;
+ addEventListener('wheel',function(e){
+  if(e.defaultPrevented||e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+  var d=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?400:1);
+  for(var el=e.target;el&&el.nodeType===1&&el!==document.body;el=el.parentElement){
+   var t=el.tagName;if(t==='CANVAS'||t==='TEXTAREA'||t==='SELECT'||t==='svg'&&el.closest('.sx,[data-sx]'))return;
+   var cs=getComputedStyle(el);
+   if(/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+1)return;
+   if(/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+1&&el.clientHeight<170){
+    var max=el.scrollWidth-el.clientWidth;
+    if(d>0?el.scrollLeft<max-1:el.scrollLeft>1){el.scrollLeft=Math.max(0,Math.min(max,el.scrollLeft+d));e.preventDefault();}
+    return;}
+  }
+ },{passive:false});
+})();
 // every question the page can show, after all the course changes above
 ALL.length=0;UNITS.forEach(u=>ALL.push(...u.qs));
 render();
@@ -20986,15 +21222,15 @@ try{document.body.insertBefore(bg(ED),document.body.firstChild)}catch(e){}
 
 /* ---------- switching classes: fade the loader in slowly, then reload with the new class ---------- */
 var busy=false;
-function go(to){if(busy||to===ED)return;busy=true;
+function go(to,now){if(busy||to===ED)return;busy=true;
  try{localStorage.setItem('course-edition',to)}catch(x){}
  var th=R.getAttribute('data-theme');if(th==='dark'||th==='light')window.EDRAWSET('ed:'+to+':be-theme',th);
  bar.querySelectorAll('button[data-ed]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.ed===to))});
- var t0=Date.now(),ov=window.EDOVERLAY(to,false,0);document.body.appendChild(ov);void ov.offsetWidth;
- requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('on')})});
+ var t0=Date.now(),ov=window.EDOVERLAY(to,!!now,0);document.body.appendChild(ov);void ov.offsetWidth;
+ if(!now)requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('on')})});
  /* the class goes in the #hash, not a ?query: tablets that open the file from storage refuse a changed file address */
  try{sessionStorage.setItem('edsw',String(t0))}catch(e){}
- setTimeout(function(){try{var h='#course-'+to;if(location.search){location.replace(location.href.split('?')[0].split('#')[0]+h);return}location.hash=h;location.reload()}catch(e){location.reload()}},2000)}
+ setTimeout(function(){try{var h='#course-'+to;if(location.search){location.replace(location.href.split('?')[0].split('#')[0]+h);return}location.hash=h;location.reload()}catch(e){location.reload()}},now?450:2000)}
 window.EDGO=go;
 var empty=function(c){if(c==='basic'||c==='ele'||c==='aero'||c==='adv'||c==='hon')return false;var el=document.getElementById('cls-'+c);try{return !el||!JSON.parse(el.textContent)}catch(x){return true}};
 if(window.EDLOCK){bar.remove()}else{bar.innerHTML='<span>Course:</span><div class="edsw" role="group" aria-label="Choose course">'+window.EDORDER.map(function(c){return '<button type="button" data-ed="'+c+'" aria-pressed="'+(ED===c)+'">'+window.EDNAMES[c]+(empty(c)?'<small>not built yet</small>':'')+'</button>'}).join('')+'</div>';
@@ -21161,7 +21397,7 @@ html,body{overflow-x:clip}
 </style>
 <script id="teacher-notes">/* TEACHER NOTES: a button beside Progress/Info that opens this semester's Canvas links and a teacher mode switch. Only in the master file. */
 (function(){
-var N=window.EDNOTES={"master": "https://marsh-engineering.github.io/teacher-asd123.html", "classes": [{"n": "Basic Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/basic.html?release=1-intro-4kcm9"], ["Tinkercad 3D modeling", "https://marsh-engineering.github.io/basic.html?release=2-tinkercad-dk7fg"], ["Civil Engineering", "https://marsh-engineering.github.io/basic.html?release=3-civil-ds7c6"], ["Balsa bridge", "https://marsh-engineering.github.io/basic.html?release=4-balsa-bridge-e4ghf"], ["Exam 1", "https://marsh-engineering.github.io/basic.html?release=5-exam-1-8bxpj"], ["Mechanical Engineering", "https://marsh-engineering.github.io/basic.html?release=6-mechanical-6jd8r"], ["LEGO clock", "https://marsh-engineering.github.io/basic.html?release=7-lego-clock-zbrk8"], ["Electrical Engineering", "https://marsh-engineering.github.io/basic.html?release=8-electrical-u2kev"], ["Tinkercad circuits", "https://marsh-engineering.github.io/basic.html?release=9-circuits-5pkvg"], ["Exam 2", "https://marsh-engineering.github.io/basic.html?release=10-exam-2-6ygce"], ["Aerospace Engineering", "https://marsh-engineering.github.io/basic.html?release=11-aerospace-2dtk3"], ["Bottle rocket", "https://marsh-engineering.github.io/basic.html?release=12-bottle-rocket-f2b7s"], ["Chemical Engineering", "https://marsh-engineering.github.io/basic.html?release=13-chemical-mvkp7"], ["Nuclear Engineering", "https://marsh-engineering.github.io/basic.html?release=14-nuclear-kj8my"], ["Exam 3", "https://marsh-engineering.github.io/basic.html?release=15-exam-3-782hy"], ["Software Engineering", "https://marsh-engineering.github.io/basic.html?release=software-q4w8n"], ["3D-printed robot (final project)", "https://marsh-engineering.github.io/basic.html?release=16-final-robot-96jqv"]]}, {"n": "Aerospace Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/aerospace.html?release=1-intro-q77fp"], ["Tinkercad 3D modeling", "https://marsh-engineering.github.io/aerospace.html?release=2-tinkercad-w8x2k"], ["Civil Engineering", "https://marsh-engineering.github.io/aerospace.html?release=3-civil-kxje6"], ["Exam 1", "https://marsh-engineering.github.io/aerospace.html?release=4-exam-1-fhte8"], ["Mechanical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=5-mechanical-f7y8d"], ["Electrical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=6-electrical-cyfry"], ["Exam 2", "https://marsh-engineering.github.io/aerospace.html?release=7-exam-2-xbm9f"], ["Chemical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=8-chemical-n8675"], ["Nuclear Engineering", "https://marsh-engineering.github.io/aerospace.html?release=9-nuclear-f6mrq"], ["Software Engineering", "https://marsh-engineering.github.io/aerospace.html?release=software-t7k2m"], ["Aerospace: forces", "https://marsh-engineering.github.io/aerospace.html?release=10-forces-mxy9f"], ["Payload parachute", "https://marsh-engineering.github.io/aerospace.html?release=11-parachute-kfh7s"], ["Aerospace: flight", "https://marsh-engineering.github.io/aerospace.html?release=12-flight-zbj34"], ["Paper airplane", "https://marsh-engineering.github.io/aerospace.html?release=13-paper-airplane-ky8rn"], ["Aerospace: rockets and orbits", "https://marsh-engineering.github.io/aerospace.html?release=14-rockets-r6b3u"], ["Bottle rocket", "https://marsh-engineering.github.io/aerospace.html?release=15-bottle-rocket-ebajz"], ["Exam 3", "https://marsh-engineering.github.io/aerospace.html?release=16-exam-3-hhcnq"], ["3D-printed water rocket (final project)", "https://marsh-engineering.github.io/aerospace.html?release=17-final-rocket-xkh8q"]]}, {"n": "Advanced Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/advanced.html?release=1-intro-pbpcb"], ["Civil Engineering", "https://marsh-engineering.github.io/advanced.html?release=2-civil-khrb9"], ["Mechanical Engineering", "https://marsh-engineering.github.io/advanced.html?release=3-mechanical-yhgs4"], ["Exam 1", "https://marsh-engineering.github.io/advanced.html?release=4-exam-1-43q7d"], ["Electrical Engineering", "https://marsh-engineering.github.io/advanced.html?release=5-electrical-qj3ju"], ["Aerospace Engineering", "https://marsh-engineering.github.io/advanced.html?release=6-aerospace-4x8bc"], ["Chemical Engineering", "https://marsh-engineering.github.io/advanced.html?release=7-chemical-hdg6s"], ["Nuclear Engineering", "https://marsh-engineering.github.io/advanced.html?release=8-nuclear-842gt"], ["Exam 2", "https://marsh-engineering.github.io/advanced.html?release=9-exam-2-7trbu"], ["Project 1", "https://marsh-engineering.github.io/advanced.html?release=10-project-1-amudr"], ["Project 2", "https://marsh-engineering.github.io/advanced.html?release=11-project-2-7bup8"], ["Final project", "https://marsh-engineering.github.io/advanced.html?release=12-final-project-un7b6"]]}, {"n": "FTC Robotics", "note": "Fully open. Post this one link once.", "links": [["Whole course", "https://marsh-engineering.github.io/ftc.html"]]}]},D=document;
+var N=window.EDNOTES={"master": "https://marsh-engineering.github.io/teacher-asd123.html", "classes": [{"n": "Basic Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/basic.html?release=1-intro-4kcm9"], ["Tinkercad 3D modeling", "https://marsh-engineering.github.io/basic.html?release=2-tinkercad-dk7fg"], ["Civil Engineering", "https://marsh-engineering.github.io/basic.html?release=3-civil-ds7c6"], ["Balsa bridge", "https://marsh-engineering.github.io/basic.html?release=4-balsa-bridge-e4ghf"], ["Exam 1", "https://marsh-engineering.github.io/basic.html?release=5-exam-1-8bxpj"], ["Mechanical Engineering", "https://marsh-engineering.github.io/basic.html?release=6-mechanical-6jd8r"], ["LEGO clock", "https://marsh-engineering.github.io/basic.html?release=7-lego-clock-zbrk8"], ["Electrical Engineering", "https://marsh-engineering.github.io/basic.html?release=8-electrical-u2kev"], ["Tinkercad circuits", "https://marsh-engineering.github.io/basic.html?release=9-circuits-5pkvg"], ["Exam 2", "https://marsh-engineering.github.io/basic.html?release=10-exam-2-6ygce"], ["Aerospace Engineering", "https://marsh-engineering.github.io/basic.html?release=11-aerospace-2dtk3"], ["Bottle rocket", "https://marsh-engineering.github.io/basic.html?release=12-bottle-rocket-f2b7s"], ["Chemical Engineering", "https://marsh-engineering.github.io/basic.html?release=13-chemical-mvkp7"], ["Nuclear Engineering", "https://marsh-engineering.github.io/basic.html?release=14-nuclear-kj8my"], ["Software Engineering", "https://marsh-engineering.github.io/basic.html?release=software-q4w8n"], ["Exam 3", "https://marsh-engineering.github.io/basic.html?release=15-exam-3-782hy"], ["3D-printed robot (final project)", "https://marsh-engineering.github.io/basic.html?release=16-final-robot-96jqv"]]}, {"n": "Aerospace Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/aerospace.html?release=1-intro-q77fp"], ["Tinkercad 3D modeling", "https://marsh-engineering.github.io/aerospace.html?release=2-tinkercad-w8x2k"], ["Civil Engineering", "https://marsh-engineering.github.io/aerospace.html?release=3-civil-kxje6"], ["Exam 1", "https://marsh-engineering.github.io/aerospace.html?release=4-exam-1-fhte8"], ["Mechanical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=5-mechanical-f7y8d"], ["Electrical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=6-electrical-cyfry"], ["Exam 2", "https://marsh-engineering.github.io/aerospace.html?release=7-exam-2-xbm9f"], ["Chemical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=8-chemical-n8675"], ["Nuclear Engineering", "https://marsh-engineering.github.io/aerospace.html?release=9-nuclear-f6mrq"], ["Software Engineering", "https://marsh-engineering.github.io/aerospace.html?release=software-t7k2m"], ["Aerospace: forces", "https://marsh-engineering.github.io/aerospace.html?release=10-forces-mxy9f"], ["Payload parachute", "https://marsh-engineering.github.io/aerospace.html?release=11-parachute-kfh7s"], ["Aerospace: flight", "https://marsh-engineering.github.io/aerospace.html?release=12-flight-zbj34"], ["Paper airplane", "https://marsh-engineering.github.io/aerospace.html?release=13-paper-airplane-ky8rn"], ["Aerospace: rockets and orbits", "https://marsh-engineering.github.io/aerospace.html?release=14-rockets-r6b3u"], ["Bottle rocket", "https://marsh-engineering.github.io/aerospace.html?release=15-bottle-rocket-ebajz"], ["Exam 3", "https://marsh-engineering.github.io/aerospace.html?release=16-exam-3-hhcnq"], ["3D-printed water rocket (final project)", "https://marsh-engineering.github.io/aerospace.html?release=17-final-rocket-xkh8q"]]}, {"n": "Advanced Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/advanced.html?release=1-intro-pbpcb"], ["Civil Engineering", "https://marsh-engineering.github.io/advanced.html?release=2-civil-khrb9"], ["Mechanical Engineering", "https://marsh-engineering.github.io/advanced.html?release=3-mechanical-yhgs4"], ["Exam 1", "https://marsh-engineering.github.io/advanced.html?release=4-exam-1-43q7d"], ["Electrical Engineering", "https://marsh-engineering.github.io/advanced.html?release=5-electrical-qj3ju"], ["Aerospace Engineering", "https://marsh-engineering.github.io/advanced.html?release=6-aerospace-4x8bc"], ["Chemical Engineering", "https://marsh-engineering.github.io/advanced.html?release=7-chemical-hdg6s"], ["Nuclear Engineering", "https://marsh-engineering.github.io/advanced.html?release=8-nuclear-842gt"], ["Exam 2", "https://marsh-engineering.github.io/advanced.html?release=9-exam-2-7trbu"], ["Project 1", "https://marsh-engineering.github.io/advanced.html?release=10-project-1-amudr"], ["Project 2", "https://marsh-engineering.github.io/advanced.html?release=11-project-2-7bup8"], ["Final project", "https://marsh-engineering.github.io/advanced.html?release=12-final-project-un7b6"]]}, {"n": "FTC Robotics", "note": "Fully open. Post this one link once.", "links": [["Whole course", "https://marsh-engineering.github.io/ftc.html"]]}]},D=document;
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var css='#tnBtn{white-space:nowrap}#tn{position:fixed;inset:0;z-index:2147481000;background:rgba(15,23,42,.55);display:flex;justify-content:center;align-items:flex-start;padding:max(16px,env(safe-area-inset-top,0px)) 12px 16px;overflow-y:auto}#tn[hidden]{display:none}'
 +'#tn .tnb{width:min(860px,100%);background:var(--paper,#fff);color:var(--ink,#1A2733);border-radius:20px;padding:20px 22px 26px;box-shadow:0 24px 60px rgba(0,0,0,.35);font:16px/1.5 var(--f-body,system-ui,sans-serif)}'
@@ -21292,6 +21528,8 @@ if(window.EDCORE&&!hook()){var n=0,t=setInterval(function(){if(hook()||++n>200)c
   ib.onclick=function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;ib.hidden=true})};var t=D.getElementById('tnBtn');if(t&&t.parentNode===hb)hb.insertBefore(ib,t.nextSibling);else hb.appendChild(ib)}
 })();
 </script>
+<script id="v2-links">/* course layout V2: Canvas release links, one every other Monday. Each part uses the release code of the last tab it opens. */
+(function(){var CK={"Basic Engineering": [["Weeks 1–2: Intro + Tinkercad 3D + Civil — opens days 1–13 (13 days)", "Civil Engineering"], ["Weeks 3–4: Balsa bridge + Mechanical — opens days 14–23 (10 days)", "Mechanical Engineering"], ["Weeks 5–6: LEGO clock + Exam 1 — opens days 24–31 (8 days)", "Exam 1"], ["Weeks 7–8: Electrical + Tinkercad circuits — opens days 32–40 (9 days)", "Tinkercad circuits"], ["Weeks 9–10: Aerospace — opens days 41–50 (10 days)", "Aerospace Engineering"], ["Weeks 11–12: Bottle rocket + Exam 2 + Chemical — opens days 51–63 (13 days)", "Chemical Engineering"], ["Weeks 13–14: Nuclear + Software — opens days 64–71 (8 days)", "Software Engineering"], ["Weeks 15–17: Exam 3 + Final project (3D-printed robot) — opens days 72–85 (14 days)", "3D-printed robot (final project)"]], "Aerospace Engineering": [["Weeks 1–2: Intro + Tinkercad 3D + Civil — opens days 1–12 (12 days)", "Civil Engineering"], ["Weeks 3–4: Mechanical + Electrical — opens days 13–21 (9 days)", "Electrical Engineering"], ["Weeks 5–6: Exam 1 + Chemical + Nuclear — opens days 22–33 (12 days)", "Nuclear Engineering"], ["Weeks 7–8: Software + Exam 2 — opens days 34–41 (8 days)", "Exam 2"], ["Weeks 9–10: Forces + Payload parachute — opens days 42–50 (9 days)", "Payload parachute"], ["Weeks 11–12: Flight + Paper airplane — opens days 51–61 (11 days)", "Paper airplane"], ["Weeks 13–14: Rockets + Bottle rocket — opens days 62–71 (10 days)", "Bottle rocket"], ["Weeks 15–17: Exam 3 + Final project (3D-printed water rocket) — opens days 72–85 (14 days)", "3D-printed water rocket (final project)"]], "Advanced Engineering": [["Weeks 1–2: Intro + Civil — opens days 1–10 (10 days)", "Civil Engineering"], ["Weeks 3–4: Mechanical + Exam 1 — opens days 11–20 (10 days)", "Exam 1"], ["Weeks 5–6: Electrical + Aerospace — opens days 21–30 (10 days)", "Aerospace Engineering"], ["Weeks 7–8: Chemical + Nuclear — opens days 31–40 (10 days)", "Nuclear Engineering"], ["Weeks 9–10: Exam 2 + Project 1 — opens days 41–55 (15 days)", "Project 1"], ["Weeks 11–12: Project 2 — opens days 56–65 (10 days)", "Project 2"], ["Weeks 13–17: Final project — opens days 66–85 (20 days)", "Final project"]]},NOTE="One link every other Monday (weeks 1, 3, 5 \u2026). Each link opens about 2 weeks; some open a few days more, because a tab can only open as a whole. Each link opens everything before it too, so replace the old link on Canvas with the new one.";function go(){var N=window.EDNOTES;if(!window.COURSE_V2||!N||!N.classes||N.__ck)return;N.__ck=1;N.classes.forEach(function(c){var k=CK[c.n];if(!k||!c.links)return;var by={};c.links.forEach(function(l){by[l[0]]=l[1]});var out=[];k.forEach(function(p){if(by[p[1]])out.push([p[0],by[p[1]]])});if(out.length===k.length){c.links=out;c.note=NOTE}})}go();document.addEventListener("DOMContentLoaded",go);})();</script>
 <style id="school-colors">/* SCHOOL COLORS: small purple and gold touches on top of each course's own colors */
 :root{--mva-p:#6D28D9;--mva-pl:#8B5CF6;--mva-pd:#3B0764;--mva-g:#F4B92A;--mva-gd:#B8860B}
 ::selection{background:color-mix(in srgb,var(--mva-p) 28%,transparent)}
