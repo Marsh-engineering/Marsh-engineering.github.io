@@ -104,7 +104,7 @@ var st=D.createElement('style');st.textContent='.edscr{position:fixed;top:52px;b
  +'.edscr.r::before,.edscr.r i{left:'+railX.r+'px}.edscr.l::before,.edscr.l i{left:'+railX.l+'px}'
  +'.edscr::before{bottom:6px;'+trackCss+'}'
  +'.edscr i{bottom:6px;clip-path:inset(0 0 100% 0);will-change:clip-path;'+trackCss.replace(/background-image:[^;]+;?/,'')+';'+fillCss+'}'
- +'.edscr b{position:absolute;left:0;top:0;width:44px;height:44px;margin-top:-22px;will-change:transform;pointer-events:auto;touch-action:none;cursor:grab}.edscr b::after{content:"";position:absolute;inset:-14px -6px}'
+ +'.edscr b{position:absolute;left:0;top:0;width:44px;height:44px;margin-top:-22px;will-change:transform;pointer-events:auto;touch-action:none;cursor:grab;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.edscr b::after{content:"";position:absolute;inset:-14px -6px}'
  +'.edscr .gk{display:block;width:44px;height:44px;transition:transform .28s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))}'
  +'.edscr.drag .gk{transform:scale(1.16)}.edscr svg{display:block;overflow:visible}'
  +'.edscr .gk:has(.grs){filter:none;position:relative}.edscr .grs,.edscr .hbs{position:absolute;left:0;top:0}.edscr .grs{will-change:transform;transform-origin:50% 50%;backface-visibility:hidden}'
@@ -120,8 +120,10 @@ var bars=['r','l'].map(function(side){var bar=D.createElement('div');bar.classNa
  bar.innerHTML='<i></i><b><span class="gk">'+(rs.charAt(0)==='\u0001'?'<span class="gsh"></span>'+sv+' class="grs">'+rs.slice(1).split('\u0002')[0]+'</svg>'+sv+' class="hbs">'+rs.split('\u0002')[1]+'</svg>':sv+'>'+rs+'</svg>')+'</span></b>';
  D.body.appendChild(bar);D.documentElement.classList.add('edtouch');bar._t=null;bar._dist=0;bar._dir=1;bar._spd=0;return bar});
 var placeBars=function(){var h=null;try{h=D.querySelector('header .hbtns');var f=D.querySelector('.edframe');if((!h||!h.offsetParent)&&f&&f.contentDocument){var fh=f.contentDocument.querySelector('header .hbtns');if(fh){var fr=f.getBoundingClientRect(),r2=fh.getBoundingClientRect();h={getBoundingClientRect:function(){return {bottom:fr.top+r2.bottom}},offsetParent:1}}}}catch(e){}var t=52;if(h&&h.offsetParent){t=Math.round(h.getBoundingClientRect().bottom+(W.scrollY||0)+44)}t=Math.max(52,Math.min(t,330));bars.forEach(function(b){b.style.top=t+'px'})};placeBars();setTimeout(placeBars,1500);setTimeout(placeBars,4000);W.addEventListener('resize',function(){setTimeout(placeBars,200)});var drag=false,raf=0,fxRaf=0;
+/* iPads and iPhones pass raw finger wobble straight through (Android smooths it), so there the page glides after the finger instead of jumping to it every frame */
+var IOS=/iP(ad|hone|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* the page height is measured at most twice a second, not on every frame while scrolling (much smoother on iPads) */
-var MX=0,mxT=-1e9,max=function(){var n=performance.now();if(n-mxT>500){MX=Math.max(0,D.documentElement.scrollHeight-innerHeight);mxT=n}return MX};var mxReset=function(){mxT=-1e9};W.addEventListener('resize',mxReset);D.addEventListener('fullscreenchange',mxReset);D.addEventListener('webkitfullscreenchange',mxReset);
+var MX=0,mxT=-1e9,max=function(){if(drag&&MX)return MX;var n=performance.now();if(n-mxT>500){MX=Math.max(0,D.documentElement.scrollHeight-innerHeight);mxT=n}return MX};var mxReset=function(){mxT=-1e9};W.addEventListener('resize',mxReset);D.addEventListener('fullscreenchange',mxReset);D.addEventListener('webkitfullscreenchange',mxReset);
 // propeller blur fades out after the page stops moving
 var fx=function(){fxRaf=0;var more=false;bars.forEach(function(bar){bar._spd*=.86;if(bar._spd>.02)more=true;paintSpeed(bar)});if(more)fxRaf=requestAnimationFrame(fx)};
 var paintSpeed=function(bar){if(S.kind!=='prop')return;var s=Math.min(1,bar._spd),d=bar.querySelector('.pdisc'),p=bar.querySelector('.pr');d.setAttribute('opacity',f2(s*.9));p.setAttribute('opacity',f2(1-s*.55))};
@@ -148,17 +150,17 @@ var req=function(){if(!raf)raf=requestAnimationFrame(sync)};
 var pollUntil=0,polling=false,poll=function(){sync();if(performance.now()<pollUntil)requestAnimationFrame(poll);else polling=false};
 var watch=function(){pollUntil=performance.now()+700;if(!polling){polling=true;requestAnimationFrame(poll)}};
 /* the moving background holds still while the page scrolls */
-var bgT=0,bgHold=function(){var R=D.documentElement;if(!R.classList.contains('edbgpause'))R.classList.add('edbgpause');clearTimeout(bgT);bgT=setTimeout(function(){R.classList.remove('edbgpause')},700)};var bgs=D.createElement('style');bgs.textContent='html.edbgpause .edbg,html.edbgpause .edbg *{animation-play-state:paused!important}';D.head.appendChild(bgs);W.addEventListener('scroll',function(){req();watch();bgHold()},{passive:true});D.addEventListener('touchstart',bgHold,{passive:true});D.addEventListener('touchmove',watch,{passive:true});D.addEventListener('touchend',watch,{passive:true});W.addEventListener('wheel',watch,{passive:true});W.addEventListener('resize',req);
+var bgT=0,bgOn=false,bgSet=function(on){D.querySelectorAll('.edbg').forEach(function(e){e.classList.toggle('edbgpause',on)})},bgHold=function(){if(!bgOn){bgOn=true;bgSet(true)}clearTimeout(bgT);bgT=setTimeout(function(){bgOn=false;bgSet(false)},700)};var bgs=D.createElement('style');bgs.textContent='.edbg.edbgpause,.edbg.edbgpause *{animation-play-state:paused!important}';D.head.appendChild(bgs);W.addEventListener('scroll',function(){req();watch();bgHold()},{passive:true});D.addEventListener('touchstart',bgHold,{passive:true});D.addEventListener('touchmove',watch,{passive:true});D.addEventListener('touchend',watch,{passive:true});W.addEventListener('wheel',watch,{passive:true});W.addEventListener('resize',req);
 if(W.ResizeObserver)new ResizeObserver(function(){mxReset();req()}).observe(D.body);setInterval(req,1500);
 // smooth follow: the page eases toward where your finger points, then coasts after a flick
 var target=null,cur=0,vel=0,lastT=0,looping=false,samples=[],aimRaf=0,aimF=0;
 var stop=function(){target=null;vel=0};
-var to=function(y){try{W.scrollTo({top:y,left:0,behavior:'instant'})}catch(e){W.scrollTo(0,y)}};
+var DPR=W.devicePixelRatio||1,to=function(y){y=Math.round(y*DPR)/DPR;try{W.scrollTo({top:y,left:0,behavior:'instant'})}catch(e){W.scrollTo(0,y)}};
 var loop=function(t){var dt=Math.min(.05,lastT?(t-lastT)/1000:.016);lastT=t;
  if(target===null){looping=false;return}
  var m=max();
  if(!drag){target+=vel*dt;vel*=Math.exp(-dt*4.2);if(target<0||target>m){target=Math.min(m,Math.max(0,target));vel=0}}
- cur+=(target-cur)*(1-Math.exp(-dt*(drag?22:9)));
+ cur+=(target-cur)*(1-Math.exp(-dt*(drag?(IOS?15:22):9)));
  if(Math.abs(target-cur)<.4)cur=target;
  to(cur);var mm=max();if(mm)pos(Math.min(1,Math.max(0,cur/mm)));
  if(!drag&&Math.abs(vel)<15&&Math.abs(target-cur)<.5){target=null;looping=false;req();return}
@@ -167,18 +169,18 @@ var kick=function(){if(!looping){looping=true;lastT=0;requestAnimationFrame(loop
 W.addEventListener('wheel',function(){if(!drag)stop()},{passive:true});
 D.addEventListener('touchstart',function(e){if(!drag&&!(e.target.closest&&e.target.closest('.edscr')))stop()},{passive:true});
 bars.forEach(function(bar){
- var knob=bar.querySelector('b'),off=0;
- var aim=function(y){var r=bar.getBoundingClientRect(),f=Math.min(1,Math.max(0,(y-off-r.top-6)/(r.height-12)));target=f*max();
+ var knob=bar.querySelector('b'),off=0,oe={x:null,v:0,t:0},oef=function(y,t){if(oe.x===null){oe.x=y;oe.v=0;oe.t=t;return y}var dt=Math.max(.004,(t-oe.t)/1000);oe.t=t;var a=function(fc){var r=2*Math.PI*fc*dt;return r/(r+1)};oe.v+=a(1)*((y-oe.x)/dt-oe.v);oe.x+=a(1+.012*Math.abs(oe.v))*(y-oe.x);return oe.x};
+ var aim=function(y){if(IOS&&drag)y=oef(y,performance.now());var r=bar.getBoundingClientRect(),f=Math.min(1,Math.max(0,(y-off-r.top-6)/(r.height-12)));target=f*max();
   var now=performance.now();samples.push([now,target]);while(samples.length>2&&now-samples[0][0]>90)samples.shift();
-   if(drag){aimF=f;if(!aimRaf)aimRaf=requestAnimationFrame(function(){aimRaf=0;if(!drag)return;cur=target;to(cur);pos(aimF)})}else kick()};
+   if(drag&&!IOS){aimF=f;if(!aimRaf)aimRaf=requestAnimationFrame(function(){aimRaf=0;if(!drag)return;cur=target;to(cur);pos(aimF)})}else kick()};
  // only the gear itself can be grabbed (the strip along the edge lets ordinary swipes through), and it moves with your finger from where you grabbed it, with no jump
- knob.addEventListener('pointerdown',function(e){drag=true;vel=0;samples=[];if(target===null)cur=scrollY;var kr=knob.getBoundingClientRect();off=e.clientY-(kr.top+kr.height/2);bar.classList.add('drag');try{knob.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();aim(e.clientY)});
+ knob.addEventListener('pointerdown',function(e){mxReset();max();oe.x=null;drag=true;vel=0;samples=[];if(target===null)cur=scrollY;var kr=knob.getBoundingClientRect();off=e.clientY-(kr.top+kr.height/2);bar.classList.add('drag');try{knob.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();aim(e.clientY)});
  knob.addEventListener('pointermove',function(e){if(!drag)return;e.preventDefault();aim(e.clientY)});
  var end=function(){if(!drag)return;drag=false;bar.classList.remove('drag');
   if(samples.length>1){var a=samples[0],b=samples[samples.length-1],dt=(b[0]-a[0])/1000;if(dt>.016&&performance.now()-b[0]<80){var v=(b[1]-a[1])/dt;vel=Math.abs(v)>350?Math.max(-9000,Math.min(9000,v))*.5:0}}
   kick()};
  knob.addEventListener('pointerup',end);knob.addEventListener('pointercancel',end);knob.addEventListener('lostpointercapture',end);
- knob.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false})});
+ knob.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});knob.addEventListener('touchstart',function(e){if(IOS&&e.cancelable)e.preventDefault()},{passive:false})});
 sync();});})();</script>
 <script>/* Full screen: a button in the header, right after Dark mode (FTC: in FTC's own header). It shows only where the browser allows full screen.
    In full screen the page keeps scrolling normally, and the page fades in gently when it switches. */
@@ -212,10 +214,60 @@ D.addEventListener('DOMContentLoaded',function(){if(!can())return;
 </script>
 
 <title>Engineering 2026–2027</title>
-<link rel="manifest" href="teacher.webmanifest?v=9">
+<style id="mva-theme">/* MONTVERDE PURPLE AND GOLD. Light mode: a very pale gold page. Dark mode: a very, very dark purple page.
+   Background motion: purple in light mode, glowing gold in dark mode (Aerospace planets: gold and purple in both).
+   These selectors are one step more specific than each course's own, so they win wherever this sheet sits. */
+html:root,html:root[data-theme="light"]{--bg:#FBF4DE;--paper:#FFFDF6;--soft:#FFF7E3;--line:#EADDB6;--grid:rgba(109,40,217,.055);--ink:#25173A;--muted:#6B5C7E;--hint-soft:#F1E9FF;
+ --mv1:#6D28D9;--mv2:#8B5CF6;--mv3:#B8860B;--mvop:1;--mvgear:.16;--mvsh:none;--mvb:#6D28D9;--mvbsh:none;--mvt:linear-gradient(90deg,#6D28D9,#B8860B);--mvtsh:none;color-scheme:light}
+html:root[data-theme="dark"]{--bg:#0B0613;--paper:#170E25;--soft:#1F1431;--line:#352650;--grid:rgba(244,185,42,.045);--ink:#F0E9F9;--muted:#AA9AC2;--hint-soft:#211638;
+ --mv1:#F4B92A;--mv2:#FFD45C;--mv3:#B794F6;--mvop:1.5;--mvgear:.24;--mvsh:0 0 6px rgba(244,185,42,.55);--mvb:#FFE08A;--mvbsh:0 0 10px rgba(244,185,42,.95),0 0 3px #F4B92A;--mvt:linear-gradient(90deg,#C4B5FD,#F4B92A);--mvtsh:drop-shadow(0 0 8px rgba(244,185,42,.35));color-scheme:dark}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--bg:#0B0613;--paper:#170E25;--soft:#1F1431;--line:#352650;--grid:rgba(244,185,42,.045);--ink:#F0E9F9;--muted:#AA9AC2;--hint-soft:#211638;
+ --mv1:#F4B92A;--mv2:#FFD45C;--mv3:#B794F6;--mvop:1.5;--mvgear:.24;--mvsh:0 0 6px rgba(244,185,42,.55);--mvb:#FFE08A;--mvbsh:0 0 10px rgba(244,185,42,.95),0 0 3px #F4B92A;--mvt:linear-gradient(90deg,#C4B5FD,#F4B92A);--mvtsh:drop-shadow(0 0 8px rgba(244,185,42,.35));color-scheme:dark}}
+html{background:var(--bg)}
+
+/* gears, hexes and bolts (Basic, Advanced, Honors, Elements): every outline takes the school color; every third one the accent */
+html .edbg svg [stroke]:not([stroke="none"]){stroke:var(--mv1)!important}
+html .edbg>i:nth-child(3n) svg [stroke]:not([stroke="none"]){stroke:var(--mv2)!important}
+html .edbg>i:not(.bgph)>.edr{opacity:var(--mvgear)!important}
+/* stars: school color, with gold and purple mixed in */
+html .edbg .bgtw svg path,html .edbg .bgtw2 svg path,html .edbg .edr svg path[fill]:not([fill="none"]){fill:var(--mv1)!important}
+html .edbg>i:nth-child(odd).bgtw svg path,html .edbg>i:nth-child(3n) .bgtw2 svg path{fill:var(--mv3)!important}
+
+/* FTC Robotics: falling code purple by day, glowing gold at night */
+html .edbg .bgrain{color:color-mix(in srgb,var(--mv1) 78%,transparent)!important;opacity:calc(var(--o,.15)*var(--mvop))!important}
+html .edbg .bgrain,html .edbg .bgcode{text-shadow:var(--mvsh)}
+html .edbg .bgcode{color:var(--mv1)!important}
+html .edbg .bgrain b{color:var(--mvb)!important;text-shadow:var(--mvbsh)!important}
+
+/* Aerospace: gold and purple planets and moons, school-colored orbits */
+html .edbg .edorb>.ring{border-color:color-mix(in srgb,var(--mv1) 38%,transparent)!important}
+html .edbg .edorb+div{background:radial-gradient(circle at 34% 30%,#FFF1B8,#F4B92A 45%,#9A6A00)!important;box-shadow:0 0 10px rgba(244,185,42,.45)}
+html .edbg>i:nth-child(even) .edorb+div,html .edbg .bgph:nth-child(even) .edorb+div{background:radial-gradient(circle at 34% 30%,#E9D5FF,#8B5CF6 45%,#3B0764)!important;box-shadow:0 0 10px rgba(139,92,246,.45)}
+html .edbg .edorb .sat>b{background:#F4B92A!important}
+html .edbg>i:nth-child(odd) .edorb .sat>b{background:#8B5CF6!important}
+
+/* LOADING SCREENS: school-colored glow, a purple-to-gold bar, a purple-and-gold title and logo */
+#edsw{--edc:var(--mv1)!important;background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--mv1) 10%,var(--bg)),var(--bg) 70%)!important}
+.edglow{background:radial-gradient(closest-side,rgba(244,185,42,.34),rgba(109,40,217,.16) 60%,transparent)!important}
+.edprog{background:color-mix(in srgb,var(--mv1) 14%,transparent)!important}
+.edprog i{background:linear-gradient(90deg,#6D28D9,#F4B92A)!important;box-shadow:0 0 10px rgba(244,185,42,.5)}
+.edsw-t{background:var(--mvt);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:var(--mvtsh)}
+/* gear logos: the big gear gold, the small ones purple */
+#edsw .edlogo>.edr svg path{fill:#7C3AED!important;stroke:#7C3AED!important}
+#edsw .edlogo>.edr:last-child svg path{fill:#F4B92A!important;stroke:#D99A0B!important}
+#edsw .edrack svg path{fill:color-mix(in srgb,var(--mv1) 55%,transparent)!important;stroke:none!important}
+#edsw .edtw svg path{fill:#F4B92A!important}
+/* Aerospace logo: a purple planet with a gold moon and a lilac moon */
+#edsw [id^="edpl"] stop:nth-child(1){stop-color:#E9D5FF}#edsw [id^="edpl"] stop:nth-child(2){stop-color:#7C3AED}#edsw [id^="edpl"] stop:nth-child(3){stop-color:#3B0764}
+#edsw .edorb{--sc:#F4B92A!important}#edsw .edorb.ccw{--sc:#A78BFA!important}#edsw .edorb>.ring{border-color:color-mix(in srgb,var(--mv1) 45%,transparent)!important}
+/* FTC logo robot: purple body, gold head and arms */
+#edsw .edbot rect[fill="#D9480F"]{fill:#6D28D9}#edsw .edbot rect[fill="#0A86C2"]{fill:#E3A700}
+#edsw .edant{background:#F4B92A!important}
+</style>
+<link rel="manifest" href="teacher.webmanifest?v=11">
 <meta name="theme-color" content="#2A0F4A">
-<link rel="icon" type="image/png" sizes="192x192" href="mva2-icon-192.png?v=9">
-<link rel="apple-touch-icon" sizes="180x180" href="mva2-apple-touch-icon.png?v=9">
+<link rel="icon" type="image/png" sizes="192x192" href="mva2-icon-192.png?v=11">
+<link rel="apple-touch-icon" sizes="180x180" href="mva2-apple-touch-icon.png?v=11">
 
 <meta name="claude:search" content="A classroom course website with engineering classes: Basic Engineering, Aerospace Engineering, FTC Robotics and Advanced Engineering. Students work through lessons with animated diagrams, formula pictures, practice questions, games and projects, and track their progress. The FTC class includes a 3D robot CAD studio and field simulator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1790,6 +1842,156 @@ document.title=NAMES[ED]+' 2026–2027';
 /* course progress and games stay separate: every key except the two course progress keys is stored per course */
 try{var own=function(k){return ((ED==='basic'||ED==='aero')&&(k==='be-progress-2026-27'||k==='ae-progress-2026-27'))||k==='course-edition'||k==='edsw'},kk=function(k){k=String(k);return own(k)?k:'ed:'+ED+':'+k};
 P.getItem=function(k){return g.call(this,kk(k))};P.setItem=function(k,v){return s.call(this,kk(k),v)};P.removeItem=function(k){return r.call(this,kk(k))}}catch(e){}
+})();
+</script>
+<script id="teacher-home">/* TEACHER HOME (master file only). Opening the teacher site shows this start page instead of dropping straight into Basic Engineering:
+   a card for every class (open it, or copy its Canvas release links), plus the teacher notes. Inside a class, "Home" in the course bar
+   brings it back, and "Teacher mode" turns answers and unlocks on or off for that class. The class behind keeps loading while Home is open. */
+(function(){
+if(window.EDLOCK)return;
+var D=document,W=window,R=D.documentElement;
+var show=/^#home/.test(location.hash)||(!/course-/.test(location.hash)&&!W.EDSWITCHED);
+var CL=[
+ {ed:'basic',n:'Basic Engineering',file:'basic.html',icon:'basic-icon-192.png?v=4',sub:'Hands-on intro to every branch of engineering',live:1},
+ {ed:'aero',n:'Aerospace Engineering',file:'aerospace.html',icon:'aerospace-icon-192.png?v=4',sub:'Forces, flight, rockets and orbits',live:1},
+ {ed:'adv',n:'Advanced Engineering',file:'advanced.html',icon:'advanced-icon-192.png?v=4',sub:'Deeper math, then three projects of their own',live:1},
+ {ed:'ftc',n:'FTC Robotics',file:'ftc.html',icon:'ftc-icon-192.png?v=4',sub:'Build, code and compete, plus CAD Studio',live:1},
+ {ed:'hon',n:'Honors Engineering',sub:'Advanced study and capstone prep',live:0},
+ {ed:'ele',n:'Elements of Engineering',sub:'A lighter first look at engineering',live:0}];
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var GEAR=function(z,ro,ri){var d='',s=2*Math.PI/z,p=function(r,a){return (r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2)};
+ for(var k=0;k<z;k++){var a=k*s;d+=(k?'L':'M')+p(ri,a-s*.28)+'L'+p(ro,a-s*.14)+'L'+p(ro,a+s*.14)+'L'+p(ri,a+s*.28)}return d+'Z'};
+var gearSvg=function(z,size){var ro=size/2-1,ri=ro*.82;return '<svg viewBox="'+(-size/2)+' '+(-size/2)+' '+size+' '+size+'" width="'+size+'" height="'+size+'" aria-hidden="true"><path d="'+GEAR(z,ro,ri)+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle r="'+(ri*.34).toFixed(1)+'" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'};
+
+var CSS='#edhome{position:fixed;inset:0;z-index:2147483200;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:var(--bg,#FBF4DE);color:var(--ink,#25173A);font:16px/1.5 var(--f-body,"Lexend",system-ui,sans-serif);opacity:1;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}'
++'#edhome.hide{opacity:0;transform:scale(1.02);pointer-events:none}#edhome[hidden]{display:none}'
++'html.edhome-open,html.edhome-open body{overflow:hidden!important}html.edhome-open .edscr{display:none!important}'
+/* background: two soft glows, drifting gears, twinkling sparks */
++'.eh-bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}'
++'.eh-bg::before,.eh-bg::after{content:"";position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(10px);opacity:.55;animation:ehDrift 22s ease-in-out infinite alternate}'
++'.eh-bg::before{left:-25vmax;top:-30vmax;background:radial-gradient(closest-side,rgba(109,40,217,.28),transparent)}'
++'.eh-bg::after{right:-28vmax;bottom:-34vmax;background:radial-gradient(closest-side,rgba(244,185,42,.30),transparent);animation-delay:-9s}'
++'@keyframes ehDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,4vmax,0) scale(1.12)}}'
++'.eh-g{position:absolute;color:var(--mv1,#6D28D9);opacity:.14;animation:ehSpin var(--d,60s) linear infinite}.eh-g.r{animation-direction:reverse}.eh-g svg{display:block}'
++'.eh-g.gold{color:var(--mv3,#B8860B)}@keyframes ehSpin{to{transform:rotate(360deg)}}'
++'.eh-s{position:absolute;width:6px;height:6px;border-radius:50%;background:#F4B92A;box-shadow:0 0 10px 2px rgba(244,185,42,.6);opacity:0;animation:ehTw var(--d,4s) ease-in-out infinite;animation-delay:var(--dl,0s)}.eh-s.p{background:#A78BFA;box-shadow:0 0 10px 2px rgba(139,92,246,.6)}'
++'@keyframes ehTw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}'
+/* layout */
++'.eh-in{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:max(18px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) max(40px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}'
++'.eh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.eh-brand{display:flex;align-items:center;gap:10px;font:800 1rem var(--f-display,system-ui);letter-spacing:.02em}.eh-brand img{width:34px;height:34px;border-radius:9px}'
++'.eh-top .b{display:flex;gap:8px;flex-wrap:wrap}'
++'#edhome button,#edhome a.btn{font:700 .92rem/1.1 var(--f-body,system-ui);min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid var(--line,#EADDB6);background:color-mix(in srgb,var(--paper,#fff) 70%,transparent);color:var(--ink,#25173A);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:transform .2s ease,background-color .2s ease,border-color .2s ease}'
++'#edhome button:hover,#edhome a.btn:hover{transform:translateY(-1px);border-color:var(--mv1,#6D28D9)}#edhome button:active{transform:translateY(1px)}'
++'#edhome .pri{background:linear-gradient(135deg,#7C3AED,#3B0764)!important;border-color:#4C1D95!important;color:#FDE68A!important;box-shadow:0 6px 18px rgba(76,29,149,.28)}'
++'#edhome .ok{background:#15803d!important;border-color:#15803d!important;color:#fff!important}'
+/* hero */
++'.eh-hero{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,40px);align-items:center;margin:clamp(22px,5vw,54px) 0 clamp(20px,4vw,36px)}'
++'.eh-logo{position:relative;width:clamp(120px,22vw,176px);aspect-ratio:1;animation:ehFloat 6s ease-in-out infinite alternate}'
++'.eh-logo img{position:relative;z-index:1;width:100%;height:100%;border-radius:22%;box-shadow:0 18px 40px rgba(59,7,100,.35)}'
++'.eh-logo::before{content:"";position:absolute;inset:-9px;border-radius:26%;background:conic-gradient(from 0deg,#6D28D9,#F4B92A,#8B5CF6,#FFE08A,#6D28D9);animation:ehSpin 6s linear infinite;filter:blur(1px)}'
++'.eh-logo::after{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(closest-side,rgba(244,185,42,.35),transparent);z-index:-1;animation:ehPulse 3.5s ease-in-out infinite alternate}'
++'@keyframes ehFloat{from{transform:translateY(0)}to{transform:translateY(-8px)}}@keyframes ehPulse{from{opacity:.5;transform:scale(.9)}to{opacity:1;transform:scale(1.08)}}'
++'.eh-eye{font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6B5C7E)}'
++'.eh-h1{margin:4px 0 6px;font:800 clamp(2rem,6vw,3.6rem)/1.02 var(--f-display,system-ui);background:linear-gradient(90deg,#6D28D9,#B8860B,#6D28D9);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ehShine 8s linear infinite}'
++'html[data-theme="dark"] .eh-h1{background-image:linear-gradient(90deg,#C4B5FD,#F4B92A,#C4B5FD)}@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .eh-h1{background-image:linear-gradient(90deg,#C4B5FD,#F4B92A,#C4B5FD)}}'
++'@keyframes ehShine{to{background-position:200% 0}}'
++'.eh-lead{margin:0;max-width:56ch;color:var(--muted,#6B5C7E);font-size:1.05rem}.eh-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.eh-chips span{padding:5px 12px;border-radius:99px;font-size:.82rem;font-weight:700;background:color-mix(in srgb,var(--mv1,#6D28D9) 12%,transparent);color:var(--ink,#25173A)}'
+/* class cards */
++'.eh-h2{display:flex;align-items:center;gap:10px;margin:34px 0 14px;font:800 1.45rem var(--f-display,system-ui)}.eh-h2::after{content:"";flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--mv1,#6D28D9),#F4B92A,transparent);opacity:.6}'
++'.eh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;align-items:start}'
++'.eh-card{position:relative;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:22px;border:2px solid var(--line,#EADDB6);background:color-mix(in srgb,var(--paper,#fff) 82%,transparent);box-shadow:0 10px 30px rgba(59,7,100,.08);overflow:hidden;opacity:0;transform:translateY(18px);animation:ehIn .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--i,0s);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease}'
++'.eh-card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#6D28D9,#F4B92A)}'
++'.eh-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(59,7,100,.18);border-color:color-mix(in srgb,var(--mv1,#6D28D9) 50%,var(--line,#EADDB6))}'
++'@keyframes ehIn{to{opacity:1;transform:none}}'
++'.eh-ch{display:flex;align-items:center;gap:14px}.eh-ch img,.eh-ch .ph{width:64px;height:64px;border-radius:16px;flex:none;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.eh-card:hover .eh-ch img{transform:rotate(-6deg) scale(1.06)}'
++'.eh-ch .ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3B0764,#6D28D9);color:#F4B92A}.eh-ch .ph svg{animation:ehSpin 14s linear infinite}'
++'.eh-ch h3{margin:0;font:800 1.2rem/1.15 var(--f-display,system-ui);color:var(--mv1,#6D28D9)!important}.eh-card.soon .eh-ch{padding-right:44px}.eh-ch p{margin:2px 0 0;font-size:.88rem;color:var(--muted,#6B5C7E)}'
++'.eh-meta{display:flex;flex-wrap:wrap;gap:6px}.eh-meta span{font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--soft,#FFF7E3);border:1px solid var(--line,#EADDB6)}'
++'.eh-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}'
++'.eh-card.soon{animation-name:ehInS}@keyframes ehInS{to{opacity:.74;transform:none}}html.edhome-open #edig{z-index:2147483300!important}.eh-card.soon .eh-ch img,.eh-card.soon .eh-ch .ph{filter:saturate(.6)}.eh-rib{position:absolute;top:14px;right:-34px;transform:rotate(35deg);background:#F4B92A;color:#3B0764;font-weight:800;font-size:.7rem;letter-spacing:.08em;padding:4px 40px;text-transform:uppercase}'
++'.eh-links{display:none;border-top:1px dashed var(--line,#EADDB6);padding-top:10px;max-height:340px;overflow:auto}.eh-card.open .eh-links{display:block;animation:ehIn .4s ease forwards}'
++'.eh-lk{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:7px 2px;border-bottom:1px solid color-mix(in srgb,var(--line,#EADDB6) 70%,transparent)}.eh-lk>span{font-weight:800;color:var(--mv1,#6D28D9);font-size:.85rem}.eh-lk b{font-size:.9rem}.eh-lk code{display:block;font-size:.72rem;color:var(--muted,#6B5C7E);overflow-wrap:anywhere}'
++'#edhome .eh-lk button{min-height:34px;padding:4px 12px;font-size:.8rem}'
+/* notes */
++'.eh-notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}.eh-note{padding:18px 20px;border-radius:20px;border:2px solid var(--line,#EADDB6);background:color-mix(in srgb,var(--paper,#fff) 82%,transparent);opacity:0;transform:translateY(18px);animation:ehIn .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--i,0s)}'
++'.eh-note h3{margin:0 0 8px;font:800 1.1rem var(--f-display,system-ui)}.eh-note ul{margin:0;padding-left:20px}.eh-note li{margin:4px 0}.eh-note p{margin:6px 0;color:var(--muted,#6B5C7E)}.eh-note .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}'
++'.eh-foot{margin-top:36px;text-align:center;font-size:.82rem;color:var(--muted,#6B5C7E)}'
++'@media (max-width:640px){.eh-hero{grid-template-columns:1fr;justify-items:center;text-align:center}.eh-chips{justify-content:center}.eh-lead{margin:0 auto}}'
+/* inside a class: Home and Teacher mode in the course bar; the old Teacher notes button goes away */
++'#tnBtn,#tnBtnF{display:none!important}.edbar .ehnav{display:inline-flex;gap:6px;flex-wrap:wrap}.edbar .ehnav button{font:700 .85rem var(--f-body,system-ui);min-height:38px;padding:6px 14px;border-radius:99px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}'
++'.edbar .ehnav button.home{background:linear-gradient(135deg,#7C3AED,#3B0764);border-color:#4C1D95;color:#FDE68A}.edbar .ehnav button[aria-pressed=true]{background:#F4B92A;border-color:#B8860B;color:#3B0764}';
+
+function el(h){var t=D.createElement('div');t.innerHTML=h;return t.firstChild}
+function greet(){var h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
+function notes(){return W.EDNOTES||{classes:[],master:''}}
+function linksFor(n){var c=(notes().classes||[]).filter(function(x){return x.n===n})[0];return c||null}
+function base(){var m=notes().master||'';return m?m.replace(/[^\/]*$/,''):location.href.split('#')[0].replace(/[^\/]*$/,'')}
+function themeNow(){var t=R.getAttribute('data-theme');if(t==='dark'||t==='light')return t;try{return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){return 'light'}}
+function bg(){var h='<div class="eh-bg" aria-hidden="true">',G=[[6,14,150,14,90],[88,10,110,10,70],[78,72,190,16,120],[12,80,120,12,80],[50,46,70,9,50],[94,46,80,10,64]];
+ G.forEach(function(g,i){h+='<div class="eh-g'+(i%2?' r':'')+(i%3===2?' gold':'')+'" style="left:'+g[0]+'%;top:'+g[1]+'%;--d:'+g[4]+'s;margin:-'+g[2]/2+'px 0 0 -'+g[2]/2+'px">'+gearSvg(g[3],g[2])+'</div>'});
+ for(var i=0;i<18;i++)h+='<i class="eh-s'+(i%3?'':' p')+'" style="left:'+((i*53)%97+1)+'%;top:'+((i*37)%93+3)+'%;--d:'+(3+(i%5))+'s;--dl:-'+(i*.7).toFixed(1)+'s"></i>';
+ return h+'</div>'}
+function card(c,i){var L=linksFor(c.n),cur=c.ed===W.ED;
+ var icon=c.icon?'<img src="'+c.icon+'" alt="">':'<span class="ph">'+gearSvg(12,40)+'</span>';
+ var meta=c.live?('<span>'+(L?(L.links.length>1?L.links.length+' releases':'Fully open'):'')+'</span><span>Student app: '+esc(c.file)+'</span>'):'<span>Next year</span>';
+ return '<article class="eh-card'+(c.live?'':' soon')+'" style="--i:'+(.08*i+.15).toFixed(2)+'s" data-ed="'+c.ed+'">'+(c.live?'':'<span class="eh-rib">Next year</span>')
+  +'<div class="eh-ch">'+icon+'<div><h3>'+esc(c.n)+'</h3><p>'+esc(c.sub)+'</p></div></div><div class="eh-meta">'+meta+'</div>'
+  +'<div class="eh-act"><button type="button" class="pri" data-open="'+c.ed+'">'+(c.live?'Open class →':'Preview →')+'</button>'
+  +(L?'<button type="button" data-links>🔗 Canvas links</button>':'')+(c.live?'<button type="button" data-cp="'+esc(base()+c.file)+'">📋 Student app link</button>':'')+'</div>'
+  +(L?'<div class="eh-links"><p style="margin:0 0 6px;font-size:.85rem;color:var(--muted)">'+esc(L.note)+'</p>'+L.links.map(function(l,k){return '<div class="eh-lk"><span>'+(L.links.length>1?k+1:'')+'</span><div><b>'+esc(l[0])+'</b><code>'+esc(l[1])+'</code></div><button type="button" data-cp="'+esc(l[1])+'">Copy</button></div>'}).join('')+'</div>':'')
+  +'</article>'}
+function page(){var live=CL.filter(function(c){return c.live}).length,th=themeNow();
+ return bg()+'<div class="eh-in"><div class="eh-top"><div class="eh-brand"><img src="mva2-icon-192.png?v=11" alt="">MVA Engineering</div><div class="b">'
+  +'<button type="button" data-theme-t>'+(th==='dark'?'☀️ Light mode':'🌙 Dark mode')+'</button><button type="button" data-install>📲 Install app</button></div></div>'
+  +'<section class="eh-hero"><div class="eh-logo"><img src="mva2-icon-512.png?v=11" alt="MVA Engineering logo"></div><div><div class="eh-eye">MVA Engineering · 2026–2027</div><h1 class="eh-h1">Teacher home</h1>'
+  +'<div class="eh-chips"><span>'+live+' classes this semester</span><span>'+(CL.length-live)+' coming next year</span><span>Montverde Academy</span></div></div></section>'
+  +'<h2 class="eh-h2">Your classes</h2><div class="eh-grid">'+CL.map(card).join('')+'</div>'
+  +'<h2 class="eh-h2">Teacher notes</h2><div class="eh-notes">'
+  +'<div class="eh-note" style="--i:.5s"><h3>🔓 How the releases work</h3><ul><li>Basic, Aerospace and Advanced have one link per tab. Each link opens that tab and everything before it.</li><li>Earlier tabs show as complete with answers shown; later tabs stay grey and locked.</li><li>Students only need the newest link. Pasting it into <b>Progress/Info</b> in their app, or tapping the locked <b>Go to the next section</b> button, unlocks it there too.</li><li>To open several tabs at once, post a later link: everything before it opens.</li><li>FTC Robotics is fully open: post its one link once.</li></ul></div>'
+  +'<div class="eh-note" style="--i:.58s"><h3>🎓 Teacher mode</h3><p>Open a class, then tap <b>🎓 Teacher mode</b> in the course bar at the top. Every lesson unlocks and the answers show. Every question also has a <b>👁 Reveal answer</b> button, even with teacher mode off.</p><p>Tap <b>🏠 Home</b> in the course bar to come back here.</p></div>'
+  +'<div class="eh-note" style="--i:.66s"><h3>📱 The apps</h3><p>Each class installs as its own app on student iPads and phones, with its own logo. New lessons and fixes download by themselves.</p><div class="row"><button type="button" data-install>📲 Show the install guide</button></div></div>'
+  +'<div class="eh-note" style="--i:.74s"><h3>🔒 This master site</h3><p>Keep this address private. It is the only page with every class, the teacher tools and every release code.</p><div class="row"><button type="button" data-cp="'+esc(notes().master||location.href.split('#')[0])+'">📋 Copy the master link</button></div></div>'
+  +'</div><div class="eh-foot">Montverde Academy · Engineering 2026–2027</div></div>'}
+var box=null;
+function copy(btn,u){var ok=function(){var t=btn.textContent;btn.textContent='Copied ✓';btn.classList.add('ok');setTimeout(function(){btn.textContent=t;btn.classList.remove('ok')},1500)};
+ try{navigator.clipboard.writeText(u).then(ok,function(){fb(u);ok()})}catch(x){fb(u);ok()}}
+function fb(u){try{var t=D.createElement('textarea');t.value=u;D.body.appendChild(t);t.select();D.execCommand('copy');t.remove()}catch(e){}}
+function build(){if(box){box.innerHTML=page();return}
+ if(!D.getElementById('edhome-css')){var st=D.createElement('style');st.id='edhome-css';st.textContent=CSS;(D.head||R).appendChild(st)}
+ box=D.createElement('div');box.id='edhome';box.setAttribute('role','main');box.setAttribute('aria-label','Teacher home');box.innerHTML=page();(D.body||R).appendChild(box);
+ box.addEventListener('click',function(e){var t=e.target;
+  var o=t.closest('[data-open]');if(o){openClass(o.dataset.open);return}
+  var l=t.closest('[data-links]');if(l){var c=l.closest('.eh-card');c.classList.toggle('open');l.textContent=c.classList.contains('open')?'✕ Hide links':'🔗 Canvas links';return}
+  var c2=t.closest('[data-cp]');if(c2){copy(c2,c2.dataset.cp);return}
+  if(t.closest('[data-install]')){if(W.EDINSTALL)W.EDINSTALL();return}
+  if(t.closest('[data-theme-t]')){toggleTheme();return}})}
+function toggleTheme(){var next=themeNow()==='dark'?'light':'dark',tb=D.getElementById('themeBtn');
+ if(tb&&!W.EDEXT&&tb.offsetParent!==undefined){try{tb.click()}catch(e){}}
+ if(themeNow()!==next){R.setAttribute('data-theme',next)}
+ ['basic','aero','adv','ftc','hon','ele'].forEach(function(e){try{W.EDRAWSET&&W.EDRAWSET('ed:'+e+':be-theme',next)}catch(x){}});
+ try{var f=D.querySelector('.edframe');if(f&&f.contentDocument)f.contentDocument.documentElement.setAttribute('data-theme',next)}catch(e){}
+ var b=box&&box.querySelector('[data-theme-t]');if(b)b.textContent=next==='dark'?'☀️ Light mode':'🌙 Dark mode'}
+function open(){build();box.hidden=false;void box.offsetWidth;box.classList.remove('hide');R.classList.add('edhome-open');box.scrollTop=0;
+ try{history.replaceState(null,'',location.pathname+location.search+'#home')}catch(e){}}
+function hide(cb){if(!box){cb&&cb();return}box.classList.add('hide');R.classList.remove('edhome-open');setTimeout(function(){box.hidden=true;cb&&cb()},600)}
+function openClass(ed){
+ if(ed===W.ED){hide();try{history.replaceState(null,'',location.pathname+location.search+'#course-'+ed)}catch(e){}return}
+ hide(function(){if(W.EDGO)W.EDGO(ed);else{location.hash='#course-'+ed;location.reload()}})}
+W.EDHOME=open;
+/* teacher mode for the class that is open (FTC keeps its own switch inside its frame) */
+function tOn(){try{if(W.ED==='ftc'){var f=D.querySelector('.edframe');return !!(f&&f.contentWindow.FTCTEACHER_ON())}return typeof S!=='undefined'&&!!S.teacher}catch(e){return false}}
+function tSet(on){try{if(W.ED==='ftc'){var f=D.querySelector('.edframe');f.contentWindow.FTCTEACHER(on);return}if(typeof S!=='undefined'){S.teacher=on;save();render()}}catch(e){}}
+function nav(){var bar=D.getElementById('edbar');if(!bar)return false;
+ var put=function(){if(bar.querySelector('.ehnav'))return;var n=D.createElement('div');n.className='ehnav';
+  n.innerHTML='<button type="button" class="home" data-h>🏠 Home</button><button type="button" data-ehtm aria-pressed="false">🎓 Teacher mode</button>';bar.insertBefore(n,bar.firstChild);
+  var tm=n.querySelector('[data-ehtm]'),paint=function(){var on=tOn();tm.setAttribute('aria-pressed',String(on));tm.textContent=on?'🎓 Teacher mode on':'🎓 Teacher mode'};
+  n.querySelector('[data-h]').onclick=open;tm.onclick=function(){tSet(!tOn());setTimeout(paint,80)};setInterval(paint,2000);paint()};
+ put();new MutationObserver(put).observe(bar,{childList:true});return true}
+function start(){if(!D.getElementById('edhome-css')){var st=D.createElement('style');st.id='edhome-css';st.textContent=CSS;D.head.appendChild(st)}
+ if(!nav()){var k=0,t=setInterval(function(){if(nav()||++k>100)clearInterval(t)},150)}
+ if(box)box.innerHTML=page()}   /* fill in the Canvas links once the notes have loaded */
+if(show){open()}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
 </head>
@@ -19757,7 +19959,7 @@ html,body{overflow-x:clip}
 </style>
 <script id="teacher-notes">/* TEACHER NOTES: a button beside Progress/Info that opens this semester's Canvas links and a teacher mode switch. Only in the master file. */
 (function(){
-var N={"master": "https://marsh-engineering.github.io/teacher-asd123.html", "classes": [{"n": "Basic Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/basic.html?release=1-intro-4kcm9"], ["Tinkercad 3D modeling", "https://marsh-engineering.github.io/basic.html?release=2-tinkercad-dk7fg"], ["Civil Engineering", "https://marsh-engineering.github.io/basic.html?release=3-civil-ds7c6"], ["Balsa bridge", "https://marsh-engineering.github.io/basic.html?release=4-balsa-bridge-e4ghf"], ["Exam 1", "https://marsh-engineering.github.io/basic.html?release=5-exam-1-8bxpj"], ["Mechanical Engineering", "https://marsh-engineering.github.io/basic.html?release=6-mechanical-6jd8r"], ["LEGO clock", "https://marsh-engineering.github.io/basic.html?release=7-lego-clock-zbrk8"], ["Electrical Engineering", "https://marsh-engineering.github.io/basic.html?release=8-electrical-u2kev"], ["Tinkercad circuits", "https://marsh-engineering.github.io/basic.html?release=9-circuits-5pkvg"], ["Exam 2", "https://marsh-engineering.github.io/basic.html?release=10-exam-2-6ygce"], ["Aerospace Engineering", "https://marsh-engineering.github.io/basic.html?release=11-aerospace-2dtk3"], ["Bottle rocket", "https://marsh-engineering.github.io/basic.html?release=12-bottle-rocket-f2b7s"], ["Chemical Engineering", "https://marsh-engineering.github.io/basic.html?release=13-chemical-mvkp7"], ["Nuclear Engineering", "https://marsh-engineering.github.io/basic.html?release=14-nuclear-kj8my"], ["Exam 3", "https://marsh-engineering.github.io/basic.html?release=15-exam-3-782hy"], ["3D-printed robot (final project)", "https://marsh-engineering.github.io/basic.html?release=16-final-robot-96jqv"]]}, {"n": "Aerospace Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/aerospace.html?release=1-intro-q77fp"], ["Tinkercad 3D modeling", "https://marsh-engineering.github.io/aerospace.html?release=2-tinkercad-w8x2k"], ["Civil Engineering", "https://marsh-engineering.github.io/aerospace.html?release=3-civil-kxje6"], ["Exam 1", "https://marsh-engineering.github.io/aerospace.html?release=4-exam-1-fhte8"], ["Mechanical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=5-mechanical-f7y8d"], ["Electrical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=6-electrical-cyfry"], ["Exam 2", "https://marsh-engineering.github.io/aerospace.html?release=7-exam-2-xbm9f"], ["Chemical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=8-chemical-n8675"], ["Nuclear Engineering", "https://marsh-engineering.github.io/aerospace.html?release=9-nuclear-f6mrq"], ["Aerospace: forces", "https://marsh-engineering.github.io/aerospace.html?release=10-forces-mxy9f"], ["Payload parachute", "https://marsh-engineering.github.io/aerospace.html?release=11-parachute-kfh7s"], ["Aerospace: flight", "https://marsh-engineering.github.io/aerospace.html?release=12-flight-zbj34"], ["Paper airplane", "https://marsh-engineering.github.io/aerospace.html?release=13-paper-airplane-ky8rn"], ["Aerospace: rockets and orbits", "https://marsh-engineering.github.io/aerospace.html?release=14-rockets-r6b3u"], ["Bottle rocket", "https://marsh-engineering.github.io/aerospace.html?release=15-bottle-rocket-ebajz"], ["Exam 3", "https://marsh-engineering.github.io/aerospace.html?release=16-exam-3-hhcnq"], ["3D-printed water rocket (final project)", "https://marsh-engineering.github.io/aerospace.html?release=17-final-rocket-xkh8q"]]}, {"n": "Advanced Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/advanced.html?release=1-intro-pbpcb"], ["Civil Engineering", "https://marsh-engineering.github.io/advanced.html?release=2-civil-khrb9"], ["Mechanical Engineering", "https://marsh-engineering.github.io/advanced.html?release=3-mechanical-yhgs4"], ["Exam 1", "https://marsh-engineering.github.io/advanced.html?release=4-exam-1-43q7d"], ["Electrical Engineering", "https://marsh-engineering.github.io/advanced.html?release=5-electrical-qj3ju"], ["Aerospace Engineering", "https://marsh-engineering.github.io/advanced.html?release=6-aerospace-4x8bc"], ["Chemical Engineering", "https://marsh-engineering.github.io/advanced.html?release=7-chemical-hdg6s"], ["Nuclear Engineering", "https://marsh-engineering.github.io/advanced.html?release=8-nuclear-842gt"], ["Exam 2", "https://marsh-engineering.github.io/advanced.html?release=9-exam-2-7trbu"], ["Project 1", "https://marsh-engineering.github.io/advanced.html?release=10-project-1-amudr"], ["Project 2", "https://marsh-engineering.github.io/advanced.html?release=11-project-2-7bup8"], ["Final project", "https://marsh-engineering.github.io/advanced.html?release=12-final-project-un7b6"]]}, {"n": "FTC Robotics", "note": "Fully open. Post this one link once.", "links": [["Whole course", "https://marsh-engineering.github.io/ftc.html"]]}]},D=document;
+var N=window.EDNOTES={"master": "https://marsh-engineering.github.io/teacher-asd123.html", "classes": [{"n": "Basic Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/basic.html?release=1-intro-4kcm9"], ["Tinkercad 3D modeling", "https://marsh-engineering.github.io/basic.html?release=2-tinkercad-dk7fg"], ["Civil Engineering", "https://marsh-engineering.github.io/basic.html?release=3-civil-ds7c6"], ["Balsa bridge", "https://marsh-engineering.github.io/basic.html?release=4-balsa-bridge-e4ghf"], ["Exam 1", "https://marsh-engineering.github.io/basic.html?release=5-exam-1-8bxpj"], ["Mechanical Engineering", "https://marsh-engineering.github.io/basic.html?release=6-mechanical-6jd8r"], ["LEGO clock", "https://marsh-engineering.github.io/basic.html?release=7-lego-clock-zbrk8"], ["Electrical Engineering", "https://marsh-engineering.github.io/basic.html?release=8-electrical-u2kev"], ["Tinkercad circuits", "https://marsh-engineering.github.io/basic.html?release=9-circuits-5pkvg"], ["Exam 2", "https://marsh-engineering.github.io/basic.html?release=10-exam-2-6ygce"], ["Aerospace Engineering", "https://marsh-engineering.github.io/basic.html?release=11-aerospace-2dtk3"], ["Bottle rocket", "https://marsh-engineering.github.io/basic.html?release=12-bottle-rocket-f2b7s"], ["Chemical Engineering", "https://marsh-engineering.github.io/basic.html?release=13-chemical-mvkp7"], ["Nuclear Engineering", "https://marsh-engineering.github.io/basic.html?release=14-nuclear-kj8my"], ["Exam 3", "https://marsh-engineering.github.io/basic.html?release=15-exam-3-782hy"], ["3D-printed robot (final project)", "https://marsh-engineering.github.io/basic.html?release=16-final-robot-96jqv"]]}, {"n": "Aerospace Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/aerospace.html?release=1-intro-q77fp"], ["Tinkercad 3D modeling", "https://marsh-engineering.github.io/aerospace.html?release=2-tinkercad-w8x2k"], ["Civil Engineering", "https://marsh-engineering.github.io/aerospace.html?release=3-civil-kxje6"], ["Exam 1", "https://marsh-engineering.github.io/aerospace.html?release=4-exam-1-fhte8"], ["Mechanical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=5-mechanical-f7y8d"], ["Electrical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=6-electrical-cyfry"], ["Exam 2", "https://marsh-engineering.github.io/aerospace.html?release=7-exam-2-xbm9f"], ["Chemical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=8-chemical-n8675"], ["Nuclear Engineering", "https://marsh-engineering.github.io/aerospace.html?release=9-nuclear-f6mrq"], ["Aerospace: forces", "https://marsh-engineering.github.io/aerospace.html?release=10-forces-mxy9f"], ["Payload parachute", "https://marsh-engineering.github.io/aerospace.html?release=11-parachute-kfh7s"], ["Aerospace: flight", "https://marsh-engineering.github.io/aerospace.html?release=12-flight-zbj34"], ["Paper airplane", "https://marsh-engineering.github.io/aerospace.html?release=13-paper-airplane-ky8rn"], ["Aerospace: rockets and orbits", "https://marsh-engineering.github.io/aerospace.html?release=14-rockets-r6b3u"], ["Bottle rocket", "https://marsh-engineering.github.io/aerospace.html?release=15-bottle-rocket-ebajz"], ["Exam 3", "https://marsh-engineering.github.io/aerospace.html?release=16-exam-3-hhcnq"], ["3D-printed water rocket (final project)", "https://marsh-engineering.github.io/aerospace.html?release=17-final-rocket-xkh8q"]]}, {"n": "Advanced Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/advanced.html?release=1-intro-pbpcb"], ["Civil Engineering", "https://marsh-engineering.github.io/advanced.html?release=2-civil-khrb9"], ["Mechanical Engineering", "https://marsh-engineering.github.io/advanced.html?release=3-mechanical-yhgs4"], ["Exam 1", "https://marsh-engineering.github.io/advanced.html?release=4-exam-1-43q7d"], ["Electrical Engineering", "https://marsh-engineering.github.io/advanced.html?release=5-electrical-qj3ju"], ["Aerospace Engineering", "https://marsh-engineering.github.io/advanced.html?release=6-aerospace-4x8bc"], ["Chemical Engineering", "https://marsh-engineering.github.io/advanced.html?release=7-chemical-hdg6s"], ["Nuclear Engineering", "https://marsh-engineering.github.io/advanced.html?release=8-nuclear-842gt"], ["Exam 2", "https://marsh-engineering.github.io/advanced.html?release=9-exam-2-7trbu"], ["Project 1", "https://marsh-engineering.github.io/advanced.html?release=10-project-1-amudr"], ["Project 2", "https://marsh-engineering.github.io/advanced.html?release=11-project-2-7bup8"], ["Final project", "https://marsh-engineering.github.io/advanced.html?release=12-final-project-un7b6"]]}, {"n": "FTC Robotics", "note": "Fully open. Post this one link once.", "links": [["Whole course", "https://marsh-engineering.github.io/ftc.html"]]}]},D=document;
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var css='#tnBtn{white-space:nowrap}#tn{position:fixed;inset:0;z-index:2147481000;background:rgba(15,23,42,.55);display:flex;justify-content:center;align-items:flex-start;padding:max(16px,env(safe-area-inset-top,0px)) 12px 16px;overflow-y:auto}#tn[hidden]{display:none}'
 +'#tn .tnb{width:min(860px,100%);background:var(--paper,#fff);color:var(--ink,#1A2733);border-radius:20px;padding:20px 22px 26px;box-shadow:0 24px 60px rgba(0,0,0,.35);font:16px/1.5 var(--f-body,system-ui,sans-serif)}'
@@ -20013,6 +20215,15 @@ function ftc(){var f=D.querySelector('.edframe'),d=null;try{d=f&&f.contentDocume
  new MutationObserver(place).observe(d.body,{childList:true,subtree:true});place();return true}
 var fn=W.ED==='ftc'?ftc:core;if(!fn()){var n=0,t=setInterval(function(){if(fn()||++n>200)clearInterval(t)},150)}
 })();
+</script>
+<style id="edapp-fs">/* the installed app on Android already fills the screen: no Full screen button there */@media (display-mode:fullscreen){#edfsb{display:none!important}}</style>
+<script id="mva-theme-frame">/* MONTVERDE PURPLE AND GOLD inside FTC Robotics (it runs in its own frame): the same page colors as the rest of the site */
+(function(){var L='--bg:#FBF4DE;--paper:#FFFDF6;--soft:#FFF7E3;--line:#EADDB6;--grid:rgba(109,40,217,.055);--ink:#25173A;--muted:#6B5C7E',K='--bg:#0B0613;--paper:#170E25;--soft:#1F1431;--line:#352650;--grid:rgba(244,185,42,.045);--ink:#F0E9F9;--muted:#AA9AC2';
+var css='html:root,html:root[data-theme="light"]{'+L+'}html:root[data-theme="dark"]{'+K+'}@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){'+K+'}}';var OLD='html:root{--bg:#FBF4DE;--paper:#FFFDF6;--soft:#FFF7E3;--line:#EADDB6;--grid:rgba(109,40,217,.055);--ink:#25173A;--muted:#6B5C7E}'
++'html[data-theme="dark"]{--bg:#0B0613;--paper:#170E25;--soft:#1F1431;--line:#352650;--grid:rgba(244,185,42,.045);--ink:#F0E9F9;--muted:#AA9AC2}';
+var n=0,t=setInterval(function(){var f=document.querySelector('.edframe'),d=null;try{d=f&&f.contentDocument}catch(e){}
+ if(d&&d.head&&d.getElementById('themeBtn')){if(!d.getElementById('mva-theme')){var s=d.createElement('style');s.id='mva-theme';s.textContent=css;d.head.appendChild(s)}}
+ if(++n>150)clearInterval(t)},300)})();
 </script>
 </body>
 </html>

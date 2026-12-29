@@ -1,7 +1,7 @@
 /* Aerospace Engineering app: keeps a copy of this class so the installed app opens even without internet.
    The page is always fetched fresh when online (so lesson updates show up right away); the saved copy is used only when offline.
    Only aerospace.html is controlled. The teacher site and the other classes are never touched. */
-const CACHE = 'engineering-aerospace-v2';
+const CACHE = 'engineering-aerospace-v4';
 const PAGE = 'aerospace.html';
 const CORE = [PAGE, 'aerospace.webmanifest', 'aerospace-icon-192.png', 'aerospace-icon-512.png', 'aerospace-icon-maskable-512.png', 'aerospace-apple-touch-icon.png'];
 const CDN = /^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;

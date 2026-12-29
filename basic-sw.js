@@ -1,7 +1,7 @@
 /* Basic Engineering app: keeps a copy of this class so the installed app opens even without internet.
    The page is always fetched fresh when online (so lesson updates show up right away); the saved copy is used only when offline.
    Only basic.html is controlled. The teacher site and the other classes are never touched. */
-const CACHE = 'engineering-basic-v2';
+const CACHE = 'engineering-basic-v4';
 const PAGE = 'basic.html';
 const CORE = [PAGE, 'basic.webmanifest', 'basic-icon-192.png', 'basic-icon-512.png', 'basic-icon-maskable-512.png', 'basic-apple-touch-icon.png'];
 const CDN = /^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;

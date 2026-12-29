@@ -1,7 +1,7 @@
 /* Advanced Engineering app: keeps a copy of this class so the installed app opens even without internet.
    The page is always fetched fresh when online (so lesson updates show up right away); the saved copy is used only when offline.
    Only advanced.html is controlled. The teacher site and the other classes are never touched. */
-const CACHE = 'engineering-advanced-v2';
+const CACHE = 'engineering-advanced-v4';
 const PAGE = 'advanced.html';
 const CORE = [PAGE, 'advanced.webmanifest', 'advanced-icon-192.png', 'advanced-icon-512.png', 'advanced-icon-maskable-512.png', 'advanced-apple-touch-icon.png'];
 const CDN = /^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;

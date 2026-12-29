@@ -1,7 +1,7 @@
 /* Robotics app: keeps a copy of this class so the installed app opens even without internet.
    The page is always fetched fresh when online (so lesson updates show up right away); the saved copy is used only when offline.
    Only ftc.html is controlled. The teacher site and the other classes are never touched. */
-const CACHE = 'engineering-ftc-v2';
+const CACHE = 'engineering-ftc-v4';
 const PAGE = 'ftc.html';
 const CORE = [PAGE, 'ftc.webmanifest', 'ftc-icon-192.png', 'ftc-icon-512.png', 'ftc-icon-maskable-512.png', 'ftc-apple-touch-icon.png'];
 const CDN = /^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;

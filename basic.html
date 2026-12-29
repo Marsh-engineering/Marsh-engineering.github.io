@@ -104,7 +104,7 @@ var st=D.createElement('style');st.textContent='.edscr{position:fixed;top:52px;b
  +'.edscr.r::before,.edscr.r i{left:'+railX.r+'px}.edscr.l::before,.edscr.l i{left:'+railX.l+'px}'
  +'.edscr::before{bottom:6px;'+trackCss+'}'
  +'.edscr i{bottom:6px;clip-path:inset(0 0 100% 0);will-change:clip-path;'+trackCss.replace(/background-image:[^;]+;?/,'')+';'+fillCss+'}'
- +'.edscr b{position:absolute;left:0;top:0;width:44px;height:44px;margin-top:-22px;will-change:transform;pointer-events:auto;touch-action:none;cursor:grab}.edscr b::after{content:"";position:absolute;inset:-14px -6px}'
+ +'.edscr b{position:absolute;left:0;top:0;width:44px;height:44px;margin-top:-22px;will-change:transform;pointer-events:auto;touch-action:none;cursor:grab;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.edscr b::after{content:"";position:absolute;inset:-14px -6px}'
  +'.edscr .gk{display:block;width:44px;height:44px;transition:transform .28s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))}'
  +'.edscr.drag .gk{transform:scale(1.16)}.edscr svg{display:block;overflow:visible}'
  +'.edscr .gk:has(.grs){filter:none;position:relative}.edscr .grs,.edscr .hbs{position:absolute;left:0;top:0}.edscr .grs{will-change:transform;transform-origin:50% 50%;backface-visibility:hidden}'
@@ -120,8 +120,10 @@ var bars=['r','l'].map(function(side){var bar=D.createElement('div');bar.classNa
  bar.innerHTML='<i></i><b><span class="gk">'+(rs.charAt(0)==='\u0001'?'<span class="gsh"></span>'+sv+' class="grs">'+rs.slice(1).split('\u0002')[0]+'</svg>'+sv+' class="hbs">'+rs.split('\u0002')[1]+'</svg>':sv+'>'+rs+'</svg>')+'</span></b>';
  D.body.appendChild(bar);D.documentElement.classList.add('edtouch');bar._t=null;bar._dist=0;bar._dir=1;bar._spd=0;return bar});
 var placeBars=function(){var h=null;try{h=D.querySelector('header .hbtns');var f=D.querySelector('.edframe');if((!h||!h.offsetParent)&&f&&f.contentDocument){var fh=f.contentDocument.querySelector('header .hbtns');if(fh){var fr=f.getBoundingClientRect(),r2=fh.getBoundingClientRect();h={getBoundingClientRect:function(){return {bottom:fr.top+r2.bottom}},offsetParent:1}}}}catch(e){}var t=52;if(h&&h.offsetParent){t=Math.round(h.getBoundingClientRect().bottom+(W.scrollY||0)+44)}t=Math.max(52,Math.min(t,330));bars.forEach(function(b){b.style.top=t+'px'})};placeBars();setTimeout(placeBars,1500);setTimeout(placeBars,4000);W.addEventListener('resize',function(){setTimeout(placeBars,200)});var drag=false,raf=0,fxRaf=0;
+/* iPads and iPhones pass raw finger wobble straight through (Android smooths it), so there the page glides after the finger instead of jumping to it every frame */
+var IOS=/iP(ad|hone|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* the page height is measured at most twice a second, not on every frame while scrolling (much smoother on iPads) */
-var MX=0,mxT=-1e9,max=function(){var n=performance.now();if(n-mxT>500){MX=Math.max(0,D.documentElement.scrollHeight-innerHeight);mxT=n}return MX};var mxReset=function(){mxT=-1e9};W.addEventListener('resize',mxReset);D.addEventListener('fullscreenchange',mxReset);D.addEventListener('webkitfullscreenchange',mxReset);
+var MX=0,mxT=-1e9,max=function(){if(drag&&MX)return MX;var n=performance.now();if(n-mxT>500){MX=Math.max(0,D.documentElement.scrollHeight-innerHeight);mxT=n}return MX};var mxReset=function(){mxT=-1e9};W.addEventListener('resize',mxReset);D.addEventListener('fullscreenchange',mxReset);D.addEventListener('webkitfullscreenchange',mxReset);
 // propeller blur fades out after the page stops moving
 var fx=function(){fxRaf=0;var more=false;bars.forEach(function(bar){bar._spd*=.86;if(bar._spd>.02)more=true;paintSpeed(bar)});if(more)fxRaf=requestAnimationFrame(fx)};
 var paintSpeed=function(bar){if(S.kind!=='prop')return;var s=Math.min(1,bar._spd),d=bar.querySelector('.pdisc'),p=bar.querySelector('.pr');d.setAttribute('opacity',f2(s*.9));p.setAttribute('opacity',f2(1-s*.55))};
@@ -148,17 +150,17 @@ var req=function(){if(!raf)raf=requestAnimationFrame(sync)};
 var pollUntil=0,polling=false,poll=function(){sync();if(performance.now()<pollUntil)requestAnimationFrame(poll);else polling=false};
 var watch=function(){pollUntil=performance.now()+700;if(!polling){polling=true;requestAnimationFrame(poll)}};
 /* the moving background holds still while the page scrolls */
-var bgT=0,bgHold=function(){var R=D.documentElement;if(!R.classList.contains('edbgpause'))R.classList.add('edbgpause');clearTimeout(bgT);bgT=setTimeout(function(){R.classList.remove('edbgpause')},700)};var bgs=D.createElement('style');bgs.textContent='html.edbgpause .edbg,html.edbgpause .edbg *{animation-play-state:paused!important}';D.head.appendChild(bgs);W.addEventListener('scroll',function(){req();watch();bgHold()},{passive:true});D.addEventListener('touchstart',bgHold,{passive:true});D.addEventListener('touchmove',watch,{passive:true});D.addEventListener('touchend',watch,{passive:true});W.addEventListener('wheel',watch,{passive:true});W.addEventListener('resize',req);
+var bgT=0,bgOn=false,bgSet=function(on){D.querySelectorAll('.edbg').forEach(function(e){e.classList.toggle('edbgpause',on)})},bgHold=function(){if(!bgOn){bgOn=true;bgSet(true)}clearTimeout(bgT);bgT=setTimeout(function(){bgOn=false;bgSet(false)},700)};var bgs=D.createElement('style');bgs.textContent='.edbg.edbgpause,.edbg.edbgpause *{animation-play-state:paused!important}';D.head.appendChild(bgs);W.addEventListener('scroll',function(){req();watch();bgHold()},{passive:true});D.addEventListener('touchstart',bgHold,{passive:true});D.addEventListener('touchmove',watch,{passive:true});D.addEventListener('touchend',watch,{passive:true});W.addEventListener('wheel',watch,{passive:true});W.addEventListener('resize',req);
 if(W.ResizeObserver)new ResizeObserver(function(){mxReset();req()}).observe(D.body);setInterval(req,1500);
 // smooth follow: the page eases toward where your finger points, then coasts after a flick
 var target=null,cur=0,vel=0,lastT=0,looping=false,samples=[],aimRaf=0,aimF=0;
 var stop=function(){target=null;vel=0};
-var to=function(y){try{W.scrollTo({top:y,left:0,behavior:'instant'})}catch(e){W.scrollTo(0,y)}};
+var DPR=W.devicePixelRatio||1,to=function(y){y=Math.round(y*DPR)/DPR;try{W.scrollTo({top:y,left:0,behavior:'instant'})}catch(e){W.scrollTo(0,y)}};
 var loop=function(t){var dt=Math.min(.05,lastT?(t-lastT)/1000:.016);lastT=t;
  if(target===null){looping=false;return}
  var m=max();
  if(!drag){target+=vel*dt;vel*=Math.exp(-dt*4.2);if(target<0||target>m){target=Math.min(m,Math.max(0,target));vel=0}}
- cur+=(target-cur)*(1-Math.exp(-dt*(drag?22:9)));
+ cur+=(target-cur)*(1-Math.exp(-dt*(drag?(IOS?15:22):9)));
  if(Math.abs(target-cur)<.4)cur=target;
  to(cur);var mm=max();if(mm)pos(Math.min(1,Math.max(0,cur/mm)));
  if(!drag&&Math.abs(vel)<15&&Math.abs(target-cur)<.5){target=null;looping=false;req();return}
@@ -167,18 +169,18 @@ var kick=function(){if(!looping){looping=true;lastT=0;requestAnimationFrame(loop
 W.addEventListener('wheel',function(){if(!drag)stop()},{passive:true});
 D.addEventListener('touchstart',function(e){if(!drag&&!(e.target.closest&&e.target.closest('.edscr')))stop()},{passive:true});
 bars.forEach(function(bar){
- var knob=bar.querySelector('b'),off=0;
- var aim=function(y){var r=bar.getBoundingClientRect(),f=Math.min(1,Math.max(0,(y-off-r.top-6)/(r.height-12)));target=f*max();
+ var knob=bar.querySelector('b'),off=0,oe={x:null,v:0,t:0},oef=function(y,t){if(oe.x===null){oe.x=y;oe.v=0;oe.t=t;return y}var dt=Math.max(.004,(t-oe.t)/1000);oe.t=t;var a=function(fc){var r=2*Math.PI*fc*dt;return r/(r+1)};oe.v+=a(1)*((y-oe.x)/dt-oe.v);oe.x+=a(1+.012*Math.abs(oe.v))*(y-oe.x);return oe.x};
+ var aim=function(y){if(IOS&&drag)y=oef(y,performance.now());var r=bar.getBoundingClientRect(),f=Math.min(1,Math.max(0,(y-off-r.top-6)/(r.height-12)));target=f*max();
   var now=performance.now();samples.push([now,target]);while(samples.length>2&&now-samples[0][0]>90)samples.shift();
-   if(drag){aimF=f;if(!aimRaf)aimRaf=requestAnimationFrame(function(){aimRaf=0;if(!drag)return;cur=target;to(cur);pos(aimF)})}else kick()};
+   if(drag&&!IOS){aimF=f;if(!aimRaf)aimRaf=requestAnimationFrame(function(){aimRaf=0;if(!drag)return;cur=target;to(cur);pos(aimF)})}else kick()};
  // only the gear itself can be grabbed (the strip along the edge lets ordinary swipes through), and it moves with your finger from where you grabbed it, with no jump
- knob.addEventListener('pointerdown',function(e){drag=true;vel=0;samples=[];if(target===null)cur=scrollY;var kr=knob.getBoundingClientRect();off=e.clientY-(kr.top+kr.height/2);bar.classList.add('drag');try{knob.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();aim(e.clientY)});
+ knob.addEventListener('pointerdown',function(e){mxReset();max();oe.x=null;drag=true;vel=0;samples=[];if(target===null)cur=scrollY;var kr=knob.getBoundingClientRect();off=e.clientY-(kr.top+kr.height/2);bar.classList.add('drag');try{knob.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();aim(e.clientY)});
  knob.addEventListener('pointermove',function(e){if(!drag)return;e.preventDefault();aim(e.clientY)});
  var end=function(){if(!drag)return;drag=false;bar.classList.remove('drag');
   if(samples.length>1){var a=samples[0],b=samples[samples.length-1],dt=(b[0]-a[0])/1000;if(dt>.016&&performance.now()-b[0]<80){var v=(b[1]-a[1])/dt;vel=Math.abs(v)>350?Math.max(-9000,Math.min(9000,v))*.5:0}}
   kick()};
  knob.addEventListener('pointerup',end);knob.addEventListener('pointercancel',end);knob.addEventListener('lostpointercapture',end);
- knob.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false})});
+ knob.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});knob.addEventListener('touchstart',function(e){if(IOS&&e.cancelable)e.preventDefault()},{passive:false})});
 sync();});})();</script>
 <script>/* Full screen: a button in the header, right after Dark mode (FTC: in FTC's own header). It shows only where the browser allows full screen.
    In full screen the page keeps scrolling normally, and the page fades in gently when it switches. */
@@ -212,10 +214,60 @@ D.addEventListener('DOMContentLoaded',function(){if(!can())return;
 </script>
 
 <title>Basic Engineering 2026–2027</title>
-<link rel="manifest" href="basic.webmanifest?v=2">
+<link rel="manifest" href="basic.webmanifest?v=4">
 <meta name="theme-color" content="#2A0F4A">
-<link rel="icon" type="image/png" sizes="192x192" href="basic-icon-192.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="basic-apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="basic-icon-192.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="basic-apple-touch-icon.png?v=4">
+<style id="mva-theme">/* MONTVERDE PURPLE AND GOLD. Light mode: a very pale gold page. Dark mode: a very, very dark purple page.
+   Background motion: purple in light mode, glowing gold in dark mode (Aerospace planets: gold and purple in both).
+   These selectors are one step more specific than each course's own, so they win wherever this sheet sits. */
+html:root,html:root[data-theme="light"]{--bg:#FBF4DE;--paper:#FFFDF6;--soft:#FFF7E3;--line:#EADDB6;--grid:rgba(109,40,217,.055);--ink:#25173A;--muted:#6B5C7E;--hint-soft:#F1E9FF;
+ --mv1:#6D28D9;--mv2:#8B5CF6;--mv3:#B8860B;--mvop:1;--mvgear:.16;--mvsh:none;--mvb:#6D28D9;--mvbsh:none;--mvt:linear-gradient(90deg,#6D28D9,#B8860B);--mvtsh:none;color-scheme:light}
+html:root[data-theme="dark"]{--bg:#0B0613;--paper:#170E25;--soft:#1F1431;--line:#352650;--grid:rgba(244,185,42,.045);--ink:#F0E9F9;--muted:#AA9AC2;--hint-soft:#211638;
+ --mv1:#F4B92A;--mv2:#FFD45C;--mv3:#B794F6;--mvop:1.5;--mvgear:.24;--mvsh:0 0 6px rgba(244,185,42,.55);--mvb:#FFE08A;--mvbsh:0 0 10px rgba(244,185,42,.95),0 0 3px #F4B92A;--mvt:linear-gradient(90deg,#C4B5FD,#F4B92A);--mvtsh:drop-shadow(0 0 8px rgba(244,185,42,.35));color-scheme:dark}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--bg:#0B0613;--paper:#170E25;--soft:#1F1431;--line:#352650;--grid:rgba(244,185,42,.045);--ink:#F0E9F9;--muted:#AA9AC2;--hint-soft:#211638;
+ --mv1:#F4B92A;--mv2:#FFD45C;--mv3:#B794F6;--mvop:1.5;--mvgear:.24;--mvsh:0 0 6px rgba(244,185,42,.55);--mvb:#FFE08A;--mvbsh:0 0 10px rgba(244,185,42,.95),0 0 3px #F4B92A;--mvt:linear-gradient(90deg,#C4B5FD,#F4B92A);--mvtsh:drop-shadow(0 0 8px rgba(244,185,42,.35));color-scheme:dark}}
+html{background:var(--bg)}
+
+/* gears, hexes and bolts (Basic, Advanced, Honors, Elements): every outline takes the school color; every third one the accent */
+html .edbg svg [stroke]:not([stroke="none"]){stroke:var(--mv1)!important}
+html .edbg>i:nth-child(3n) svg [stroke]:not([stroke="none"]){stroke:var(--mv2)!important}
+html .edbg>i:not(.bgph)>.edr{opacity:var(--mvgear)!important}
+/* stars: school color, with gold and purple mixed in */
+html .edbg .bgtw svg path,html .edbg .bgtw2 svg path,html .edbg .edr svg path[fill]:not([fill="none"]){fill:var(--mv1)!important}
+html .edbg>i:nth-child(odd).bgtw svg path,html .edbg>i:nth-child(3n) .bgtw2 svg path{fill:var(--mv3)!important}
+
+/* FTC Robotics: falling code purple by day, glowing gold at night */
+html .edbg .bgrain{color:color-mix(in srgb,var(--mv1) 78%,transparent)!important;opacity:calc(var(--o,.15)*var(--mvop))!important}
+html .edbg .bgrain,html .edbg .bgcode{text-shadow:var(--mvsh)}
+html .edbg .bgcode{color:var(--mv1)!important}
+html .edbg .bgrain b{color:var(--mvb)!important;text-shadow:var(--mvbsh)!important}
+
+/* Aerospace: gold and purple planets and moons, school-colored orbits */
+html .edbg .edorb>.ring{border-color:color-mix(in srgb,var(--mv1) 38%,transparent)!important}
+html .edbg .edorb+div{background:radial-gradient(circle at 34% 30%,#FFF1B8,#F4B92A 45%,#9A6A00)!important;box-shadow:0 0 10px rgba(244,185,42,.45)}
+html .edbg>i:nth-child(even) .edorb+div,html .edbg .bgph:nth-child(even) .edorb+div{background:radial-gradient(circle at 34% 30%,#E9D5FF,#8B5CF6 45%,#3B0764)!important;box-shadow:0 0 10px rgba(139,92,246,.45)}
+html .edbg .edorb .sat>b{background:#F4B92A!important}
+html .edbg>i:nth-child(odd) .edorb .sat>b{background:#8B5CF6!important}
+
+/* LOADING SCREENS: school-colored glow, a purple-to-gold bar, a purple-and-gold title and logo */
+#edsw{--edc:var(--mv1)!important;background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--mv1) 10%,var(--bg)),var(--bg) 70%)!important}
+.edglow{background:radial-gradient(closest-side,rgba(244,185,42,.34),rgba(109,40,217,.16) 60%,transparent)!important}
+.edprog{background:color-mix(in srgb,var(--mv1) 14%,transparent)!important}
+.edprog i{background:linear-gradient(90deg,#6D28D9,#F4B92A)!important;box-shadow:0 0 10px rgba(244,185,42,.5)}
+.edsw-t{background:var(--mvt);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:var(--mvtsh)}
+/* gear logos: the big gear gold, the small ones purple */
+#edsw .edlogo>.edr svg path{fill:#7C3AED!important;stroke:#7C3AED!important}
+#edsw .edlogo>.edr:last-child svg path{fill:#F4B92A!important;stroke:#D99A0B!important}
+#edsw .edrack svg path{fill:color-mix(in srgb,var(--mv1) 55%,transparent)!important;stroke:none!important}
+#edsw .edtw svg path{fill:#F4B92A!important}
+/* Aerospace logo: a purple planet with a gold moon and a lilac moon */
+#edsw [id^="edpl"] stop:nth-child(1){stop-color:#E9D5FF}#edsw [id^="edpl"] stop:nth-child(2){stop-color:#7C3AED}#edsw [id^="edpl"] stop:nth-child(3){stop-color:#3B0764}
+#edsw .edorb{--sc:#F4B92A!important}#edsw .edorb.ccw{--sc:#A78BFA!important}#edsw .edorb>.ring{border-color:color-mix(in srgb,var(--mv1) 45%,transparent)!important}
+/* FTC logo robot: purple body, gold head and arms */
+#edsw .edbot rect[fill="#D9480F"]{fill:#6D28D9}#edsw .edbot rect[fill="#0A86C2"]{fill:#E3A700}
+#edsw .edant{background:#F4B92A!important}
+</style>
 <meta name="claude:search" content="A classroom course website with engineering classes: Basic Engineering, Aerospace Engineering, FTC Robotics and Advanced Engineering. Students work through lessons with animated diagrams, formula pictures, practice questions, games and projects, and track their progress. The FTC class includes a 3D robot CAD studio and field simulator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16337,7 +16389,9 @@ html,body{overflow-x:clip}
 </style>
 <style id="edmob-classes">/* phones: section tabs in 3 columns, whole words, no lock or project icons squeezing the names (locked tabs stay grey) */
 @media (max-width:600px){#secs.secs{grid-template-columns:repeat(3,minmax(0,1fr))!important}#secs .sec{overflow-wrap:normal!important;hyphens:none!important;word-break:normal!important;font-size:.72rem}#secs .sec .rl-ic,#secs .sec .pjic,#secs .sec > svg{display:none!important}#secs .sec small.secsub{font-size:.62rem!important}}
-@media (max-width:340px){#secs.secs{grid-template-columns:repeat(2,minmax(0,1fr))!important}}</style>
+@media (max-width:340px){#secs.secs{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* the installed app on Android already fills the screen: no Full screen button there */
+@media (display-mode:fullscreen){#edfsb{display:none!important}}</style>
 <script id="install-guide">/* INSTALL GUIDE: "How to install this app" opens a step-by-step walkthrough for iPad/iPhone (Safari) and Android (Chrome).
    Each step shows a small animated picture of the screen with a pulsing tap marker on where to press, and ends with this
    class's own icon landing on the home screen. */
@@ -16445,6 +16499,7 @@ var CSS='.edup{margin:14px 0 18px;padding:16px 18px;border-radius:16px;border:2p
 +'#edupm{position:fixed;inset:0;z-index:2147482500;background:rgba(15,10,30,.6);display:flex;justify-content:center;align-items:flex-start;padding:max(40px,env(safe-area-inset-top,0px)) 12px 16px;overflow-y:auto}#edupm .edup{width:min(640px,100%);margin:0;box-shadow:0 24px 60px rgba(0,0,0,.4);background:var(--paper,#fff);position:relative}#edupm .edup-x{position:absolute;top:10px;right:10px;min-height:40px;padding:4px 14px}'
 +'.edupnext{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px 0 6px;padding:16px;border-radius:16px;border:2px dashed color-mix(in srgb,#6D28D9 50%,var(--line,#D3DDE5));text-align:center}.edupnext button{min-height:52px;padding:10px 24px;border-radius:99px;border:2px solid #4C1D95;background:linear-gradient(135deg,#6D28D9,#3B0764);color:#FDE68A;font:800 17px/1.1 inherit;font-family:inherit;cursor:pointer}.edupnext span{font-size:.9rem;color:var(--muted,#5A6A78)}'
 +'#secs > button.rl-lock{position:relative;overflow:hidden;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}#secs > button .eduph{position:absolute;left:0;bottom:0;height:5px;width:0;background:linear-gradient(90deg,#6D28D9,#F4B92A);border-radius:0 3px 3px 0}#secs > button.eduphold .eduph{width:100%;transition:width .8s linear}#secs > button.eduphold{opacity:.85!important;filter:none!important}'
++'.edup .edup-warn{margin:6px 0 4px;padding:12px 14px;border-radius:12px;border:2px solid #E3A700;background:color-mix(in srgb,#F4B92A 16%,var(--paper,#fff))}.edup .edup-warn[hidden]{display:none}.edup .edup-warn p{margin:0 0 10px!important;font-weight:600}.edup .edup-warn div{display:flex;flex-wrap:wrap;gap:8px}.edup .edup-warn .edup-yes{background:#B45309;border-color:#92400E;color:#fff}'
 +'.edup .edup-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line,#D3DDE5)}.edup .edup-foot span,.edup .edup-tip{font-size:.88rem;color:var(--muted,#5A6A78)}';
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 function standalone(){try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(e){return false}}
@@ -16472,7 +16527,19 @@ function latest(msg){
  try{navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}).catch(function(){}).then(go)}catch(e){go()}
  setTimeout(go,2500);
 }
-function unlock(txt,msg){
+/* ROLL BACK (handy for demos): an older link locks the later sections again on this device, after a warning.
+   Answers the release lock filled in for those sections are removed; a student's own earlier answers are put back. */
+function rollback(n,code){
+ try{var T=tabs(),upTo=Math.max(0,Math.min(n,T.length)-1),AUTO='Marked complete when the next tab opened.',B=S.rlBackup||{};
+  var tabOf=function(w){for(var i=0;i<T.length;i++)if(T[i].ids.indexOf(w)>=0)return i;return -1};
+  UNITS.forEach(function(u){if(tabOf(u.wk)<upTo)return;
+   (u.qs||[]).forEach(function(q){var o=S.q[q.id];if(o&&o.rl){if(B[q.id]!==undefined){S.q[q.id]=B[q.id];delete B[q.id]}else delete S.q[q.id]}});
+   (u.days||[]).forEach(function(_,i){var d=i+1,fk='w'+u.wk+'d'+d,tk='tc'+u.wk+'d'+d,nk='p'+u.wk+'-nb'+d+'-0';
+    if(S.fb&&S.fb[fk]===AUTO)delete S.fb[fk];if(S.tck&&S.tck[tk]&&S.tck[tk].rl)delete S.tck[tk];if(S.notes&&S.notes[nk]===AUTO)delete S.notes[nk]})});
+  S.rlTab=upTo;var cu=UNITS.find(function(u){return u.id===S.tab});if(S.page||!cu||tabOf(cu.wk)>=n){var t=T[n-1],nu=t&&UNITS.find(function(u){return u.wk===t.ids[0]});if(nu){S.tab=nu.id;S.day=1}}
+  save()}catch(e){console.warn('Roll back:',e)}
+ try{localStorage.setItem(KEY,String(code).trim().toLowerCase());return true}catch(e){return false}}
+function unlock(txt,msg,warn){
  var p=parse(txt);
  if(!p){msg('Paste the link from Canvas first.','bad');return}
  var other=p.file&&FILES[p.file]&&FILES[p.file]!==ED?FILES[p.file]:null;
@@ -16482,7 +16549,8 @@ function unlock(txt,msg){
  if(!p.code){msg('That link opens the class but has no unlock code. Use the newest link from Canvas (it ends in ?release=…).','bad');return}
  var n=W.RELEASE_LVL(p.code);
  if(!n){msg('That code did not work. Make sure you copied the whole link from Canvas.','bad');return}
- if(n<=W.RELEASE_LEVEL){msg('You already have that one: '+tabName(n)+' is open.','ok');return}
+ if(n===W.RELEASE_LEVEL){msg('You already have that one: '+tabName(n)+' is the newest section open.','ok');return}
+ if(n<W.RELEASE_LEVEL){var lose=W.RELEASE_LEVEL-n;msg('','');warn('⚠️ This is an older link. Rolling back locks '+(lose===1?'the section':'the '+lose+' sections')+' after '+tabName(n)+' again on this device. Answers the app filled in for '+(lose===1?'it':'them')+' are removed. Paste the newest link any time to unlock '+(lose===1?'it':'them')+' again.',function(){if(rollback(n,p.code)){msg('↩ Rolled back to '+tabName(n)+'. Reopening…','ok');reloadClean()}else msg('This device would not save the change.','bad')});return}
  try{localStorage.setItem(KEY,String(p.code).trim().toLowerCase())}catch(e){msg('This device would not save the code. Ask your teacher for help.','bad');return}
  msg('✅ Unlocked through '+tabName(n)+'! Opening it now…','ok');reloadClean();
 }
@@ -16494,14 +16562,15 @@ function card(d,pop){
   +(gated()?'<p>When your teacher posts a new link on Canvas, copy it and paste it here. The new section opens right away in this app. You do not need to reinstall anything.</p>':'<p>If your teacher posts a new link, you can paste it here too.</p>')
   +'<div class="edup-row"><input type="url" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Link from Canvas" placeholder="Paste the link from Canvas">'
   +(canPaste?'<button type="button" class="edup-paste">📋 Paste</button>':'')+'<button type="button" class="edup-go">Unlock</button></div>'
-  +'<p class="edup-msg" role="status" aria-live="polite"></p>'
+  +'<p class="edup-msg" role="status" aria-live="polite"></p><div class="edup-warn" role="alertdialog" hidden><p></p><div><button type="button" class="edup-yes">↩ Roll back</button><button type="button" class="edup-no">Cancel</button></div></div>'
   +'<div class="edup-foot"><button type="button" class="edup-ref">🔄 Get the latest version</button><span>Lesson fixes download on their own whenever you are online. Tap this if something looks out of date.</span></div>'
   +'<div class="edup-foot"><button type="button" class="edup-inst">📲 How to install this app</button><span>'+(standalone()?'Show a classmate how to put this class on their iPad or phone.':'Put this class on your Home Screen and open it like an app.')+'</span></div>';
  var inp=s.querySelector('input'),m=s.querySelector('.edup-msg');
- var msg=function(t,k){m.textContent=t;m.className='edup-msg'+(k?' '+k:'')};
- s.querySelector('.edup-go').onclick=function(){unlock(inp.value,msg)};
- inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();unlock(inp.value,msg)}});
- var pb=s.querySelector('.edup-paste');if(pb)pb.onclick=function(){navigator.clipboard.readText().then(function(t){inp.value=String(t||'').trim();if(inp.value)unlock(inp.value,msg)}).catch(function(){msg('Press and hold in the box, then tap Paste.','bad');inp.focus()})};
+ var wb=s.querySelector('.edup-warn'),msg=function(t,k){m.textContent=t;m.className='edup-msg'+(k?' '+k:'');if(t)wb.hidden=true};
+ var warn=function(t,yes){wb.querySelector('p').textContent=t;wb.hidden=false;wb.querySelector('.edup-yes').onclick=function(){wb.hidden=true;yes()};wb.querySelector('.edup-no').onclick=function(){wb.hidden=true;msg('Nothing changed.','')};wb.querySelector('.edup-no').focus()};
+ s.querySelector('.edup-go').onclick=function(){unlock(inp.value,msg,warn)};
+ inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();unlock(inp.value,msg,warn)}});
+ var pb=s.querySelector('.edup-paste');if(pb)pb.onclick=function(){navigator.clipboard.readText().then(function(t){inp.value=String(t||'').trim();if(inp.value)unlock(inp.value,msg,warn)}).catch(function(){msg('Press and hold in the box, then tap Paste.','bad');inp.focus()})};
  s.querySelector('.edup-ref').onclick=function(){latest(msg)};
  s.querySelector('.edup-inst').onclick=function(){if(pop)pop();if(W.EDINSTALL)W.EDINSTALL()};
  if(pop){var x=d.createElement('button');x.type='button';x.className='edup-x';x.textContent='✕ Close';x.onclick=pop;s.appendChild(x)}
