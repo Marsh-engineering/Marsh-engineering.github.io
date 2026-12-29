@@ -3,7 +3,8 @@
 <head>
 <script id="ed-smooth">/* SMOOTH MODE: keeps iPads, phones and older computers running smoothly.
    Nothing is removed. In smooth mode the always-moving decorations (drifting background glows, twinkles, spinning gears,
-   the shining titles) hold still, and glass blur effects are drawn as plain see-through panels. Lessons, simulators,
+   the shining titles) hold still, glass blur effects are drawn as plain see-through panels, and the lesson page
+   is solid instead of see-through (so the iPad does not have to redraw the background through it while scrolling). Lessons, simulators,
    lesson animations and the course are all the same.
    It is on by default on touch screens and on computers with 4 or fewer processor cores.
    Anyone can switch it in the "More" menu (in a class) or with the ✨ button on the teacher home page; the choice is saved on that device.
@@ -23,7 +24,9 @@ var css=D.createElement('style');css.id='ed-smooth-css';css.textContent=
 +'html.edlite .eh-h1,html.edlite header .hrow h1{animation:none!important}'
 +'html.edlite .eh-g,html.edlite .eh-ch .ph svg,html.edlite .eh-logo,html.edlite .eh-logo::before,html.edlite .eh-logo::after,html.edlite .mvlogo::before{animation:none!important}'
 +'html.edlite .eh-s{animation:none!important;opacity:.4!important;transform:none!important}'
-+'html.edlite .edbg,html.edlite .edbg *,html.edlite .edscr *,html.edlite .edr,html.edlite .edglow,html.edlite .edbot,html.edlite .edbot *{animation-play-state:paused!important}'
++'html.edlite .edbg *,html.edlite .edscr *,html.edlite .edr,html.edlite .edglow,html.edlite .edbot,html.edlite .edbot *{animation:none!important}'
++'html.edlite .edbg .bgph{opacity:1!important;transform:none!important}'
++'html.edlite #sheet.sheet{background-color:var(--paper,#FFFDF6)!important}'
 +'html.edlite #edrbar{background:var(--paper,#fff)!important}'
 /* every device: nothing moves where nobody can see it */
 +'.edoff,.edoff *{animation-play-state:paused!important}'
@@ -196,7 +199,7 @@ var pos=function(f){bars.forEach(function(bar){var h=bar.clientHeight-12,travel=
   var wa=f2(bar._dist/4.4*DEG);bar.querySelectorAll('.wh').forEach(function(w){rot(w,+wa,w.getAttribute('data-x')+'px 33.6px')});
   bar.querySelector('.rb').setAttribute('transform','translate(0 '+f2(Math.sin(bar._dist*.45)*.45)+')');
  }
- bar.setAttribute('aria-valuenow',String(Math.round(f*100)))})};
+ var av=String(Math.round(f*100));if(bar._av!==av){bar._av=av;bar.setAttribute('aria-valuenow',av)}})};
 var rot=function(el,deg,o){if(!el)return;el.style.transformBox='view-box';el.style.transformOrigin=o;el.style.transform='rotate('+f2(deg)+'deg)';el.removeAttribute('transform')};
 var sync=function(){raf=0;var m=max(),on=m>160;bars.forEach(function(bar){bar.classList.toggle('on',on)});if(drag||target!==null)return;pos(m?Math.min(1,Math.max(0,scrollY/m)):0)};
 var req=function(){if(!raf)raf=requestAnimationFrame(sync)};
@@ -19554,7 +19557,7 @@ function bg(ed){var d=document.createElement('div');d.className='edbg';d.setAttr
  var relocate=function(el){var p=edge();el.style.left=p[0]+'%';el.style.top=p[1]+'%';if(rnd()<.5)el.innerHTML='<div style="opacity:'+po+'">'+shape()+'</div>'};
  var watch=function(el){var ms=parseFloat(el.style.getPropertyValue('--d'))*1000,an=null,tick=function(){
    if(!el.isConnected)return;if(R.classList.contains('edbgpause')||document.hidden){setTimeout(tick,2000);return}
-   if(!an&&el.getAnimations)an=el.getAnimations()[0]||null;var ph=an&&an.currentTime!=null?an.currentTime%ms:null;
+   if(!an&&el.getAnimations)an=el.getAnimations()[0]||null;if(document.documentElement.classList.contains('edlite')||(an&&an.playState!=='running')){setTimeout(tick,1500);return} /* held still (smooth mode, off screen, behind the home page): leave it where it is */ var ph=an&&an.currentTime!=null?an.currentTime%ms:null;
    if(ph==null){relocate(el);setTimeout(tick,ms);return}
    if(ph<ms*.06||ph>ms*.985)relocate(el);setTimeout(tick,Math.max(120,(ms-ph)%ms+60))};
   setTimeout(tick,500)};
