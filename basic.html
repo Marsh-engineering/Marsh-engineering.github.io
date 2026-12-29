@@ -267,6 +267,69 @@ html .edbg>i:nth-child(odd) .edorb .sat>b{background:#8B5CF6!important}
 /* FTC logo robot: purple body, gold head and arms */
 #edsw .edbot rect[fill="#D9480F"]{fill:#6D28D9}#edsw .edbot rect[fill="#0A86C2"]{fill:#E3A700}
 #edsw .edant{background:#F4B92A!important}
+
+/* MVA POLISH: the Teacher home's look inside every class. The frame around the lessons gets the home page's cards, glow and motion;
+   inside the lesson panel the accent is school purple (light) or gold (dark). Lesson text itself stays plain and easy to read.
+   Each section tab keeps its small colored dot, so the units are still easy to tell apart. */
+html:root{--mvu:#6D28D9;--mvu-soft:color-mix(in srgb,#6D28D9 12%,var(--paper));--mvu-ink:#FFFDF6;--mvshadow:0 14px 38px rgba(59,7,100,.10)}
+html:root[data-theme="dark"]{--mvu:#F4B92A;--mvu-soft:color-mix(in srgb,#F4B92A 14%,var(--paper));--mvu-ink:#1B0F2B;--mvshadow:0 14px 38px rgba(0,0,0,.45)}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--mvu:#F4B92A;--mvu-soft:color-mix(in srgb,#F4B92A 14%,var(--paper));--mvu-ink:#1B0F2B;--mvshadow:0 14px 38px rgba(0,0,0,.45)}}
+@keyframes mvIn{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+@keyframes mvSpin{to{transform:rotate(360deg)}}
+@keyframes mvShine{to{background-position:200% 0}}
+
+/* soft purple and gold glows behind the page (still, so scrolling stays smooth) */
+html body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(60vmax 60vmax at 0% 0%,rgba(109,40,217,.14),transparent 60%),radial-gradient(60vmax 60vmax at 100% 100%,rgba(244,185,42,.16),transparent 60%)}
+
+/* header: the class badge with a turning gold-and-purple ring, beside a shimmering class name */
+.mvlogo{position:relative;flex:none;width:58px;height:58px;margin-right:14px;align-self:center}
+.mvlogo::before{content:"";position:absolute;inset:-4px;border-radius:17px;background:conic-gradient(from 0deg,#6D28D9,#F4B92A,#8B5CF6,#FFE08A,#6D28D9);animation:mvSpin 7s linear infinite}
+.mvlogo::after{content:"";position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(closest-side,rgba(244,185,42,.32),transparent);z-index:-1}
+.mvlogo img{position:relative;z-index:1;display:block;width:100%;height:100%;border-radius:14px;box-shadow:0 8px 20px rgba(59,7,100,.3)}
+.hrow{align-items:center}
+.wrap>header .hrow h1,header .hrow h1{margin-right:auto;background:linear-gradient(90deg,#6D28D9,#B8860B,#6D28D9);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:mvShine 9s linear infinite}
+html:root[data-theme="dark"] header .hrow h1{background-image:linear-gradient(90deg,#C4B5FD,#F4B92A,#C4B5FD)}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]) header .hrow h1{background-image:linear-gradient(90deg,#C4B5FD,#F4B92A,#C4B5FD)}}
+@media (max-width:600px){.mvlogo{width:46px;height:46px;margin-right:10px}.mvlogo::before{border-radius:14px}.mvlogo img{border-radius:11px}
+ /* mvfit: the class name fits beside the badge on phones */
+ header .hrow h1{font-size:clamp(1.35rem,6.2vw,2rem)!important;line-height:1.1!important;flex:1 1 0;min-width:0}}
+
+/* header buttons: see-through pills that lift when touched */
+header .themebtn,header .hbtn{border:2px solid var(--line)!important;background:color-mix(in srgb,var(--paper) 72%,transparent)!important;border-radius:99px!important;font-weight:600!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+header .themebtn:hover,header .hbtn:hover{transform:translateY(-1px);border-color:var(--mvu)!important;box-shadow:0 6px 16px rgba(59,7,100,.12)}
+header .themebtn[aria-pressed="true"],header .hbtn[aria-pressed="true"]{border-color:var(--mvu)!important;background:var(--mvu-soft)!important}
+#themeBtn{background:linear-gradient(135deg,#7C3AED,#3B0764)!important;border-color:#4C1D95!important;color:#FDE68A!important;box-shadow:0 6px 18px rgba(76,29,149,.28)}
+
+/* section tabs: one card with a purple-to-gold strip; the open tab in school colors, each tab keeps its unit dot */
+.secs{position:relative;border-radius:22px!important;border:2px solid var(--line)!important;box-shadow:var(--mvshadow)}
+.secs::before,.sheet::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:22px 20px 0 0;background:linear-gradient(90deg,#6D28D9,#F4B92A);pointer-events:none}
+.secs{padding-top:12px!important}
+.sec[aria-selected="true"]{border-color:var(--mvu)!important;background:var(--mvu-soft)!important;box-shadow:0 3px 0 var(--mvu)!important}
+.wk[aria-selected="true"]{border-color:var(--mvu)!important;box-shadow:0 3px 0 var(--mvu)!important;background:var(--mvu-soft)!important}
+.sec,.wk{transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s ease}
+.sec:not(.rl-lock):hover,.wk:hover{transform:translateY(-2px)}
+
+/* the lesson panel: a home-page card; everything inside takes the school accent */
+.sheet{position:relative;--u:var(--mvu)!important;border:2px solid var(--line)!important;border-top-width:2px!important;border-radius:24px!important;box-shadow:var(--mvshadow)}
+.sheet{padding-top:max(26px,clamp(18px,4vw,34px))!important}
+.crumb b{color:var(--mvu)!important}
+.vbtn[aria-selected="true"],.viewnav button[aria-selected="true"]{background:linear-gradient(135deg,#7C3AED,#3B0764)!important;border-color:#4C1D95!important;color:#FDE68A!important;box-shadow:0 6px 16px rgba(76,29,149,.25)}
+.vbtn[aria-selected="true"] small,.viewnav button[aria-selected="true"] small{color:#FDE68A!important}
+html:root[data-theme="dark"] .vbtn[aria-selected="true"],html:root[data-theme="dark"] .viewnav button[aria-selected="true"]{background:linear-gradient(135deg,#FFD45C,#D99A0B)!important;border-color:#B8860B!important;color:#1B0F2B!important}
+html:root[data-theme="dark"] .vbtn[aria-selected="true"] small,html:root[data-theme="dark"] .viewnav button[aria-selected="true"] small{color:#1B0F2B!important}
+.dtab{transition:transform .25s cubic-bezier(.2,.8,.2,1)}.dtab:hover{transform:translateY(-2px)}
+/* FTC's lesson chips sit outside its lesson panel: same school accent */
+.lt{--u:var(--mvu)!important;transition:transform .25s cubic-bezier(.2,.8,.2,1)}.lt:hover{transform:translateY(-2px)}
+
+/* the Formulas and Calculator buttons and the next-lesson buttons in school colors */
+#fmBtn,#calcBtn{border-color:var(--mvu)!important;box-shadow:0 6px 16px rgba(59,7,100,.18)!important}
+
+/* slide in when a class opens */
+html:not(.edload) .wrap>header{animation:mvIn .7s cubic-bezier(.2,.8,.2,1) both}
+html:not(.edload) .wrap>.secs{animation:mvIn .8s cubic-bezier(.2,.8,.2,1) .08s both}
+html:not(.edload) .wrap>.sheet{animation:mvIn .9s cubic-bezier(.2,.8,.2,1) .16s both}
+@media (prefers-reduced-motion:reduce){.mvlogo::before,header .hrow h1{animation:none!important}}
 </style>
 <meta name="claude:search" content="A classroom course website with engineering classes: Basic Engineering, Aerospace Engineering, FTC Robotics and Advanced Engineering. Students work through lessons with animated diagrams, formula pictures, practice questions, games and projects, and track their progress. The FTC class includes a 3D robot CAD studio and field simulator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16392,6 +16455,20 @@ html,body{overflow-x:clip}
 @media (max-width:340px){#secs.secs{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 /* the installed app on Android already fills the screen: no Full screen button there */
 @media (display-mode:fullscreen){#edfsb{display:none!important}}</style>
+<script id="mva-polish-js">/* MVA POLISH: the class badge beside the class name (FTC: inside its own frame, with the same look) */
+(function(){var D=document,W=window,ED=W.ED||'basic';
+var F={basic:'basic-icon-192.png?v=4',aero:'aerospace-icon-192.png?v=4',adv:'advanced-icon-192.png?v=4',ftc:'ftc-icon-192.png?v=4',hon:'mva2-icon-192.png?v=11',ele:'mva2-icon-192.png?v=11'};
+var src=F[ED]||F.basic,CSS="/* MVA POLISH: the Teacher home's look inside every class. The frame around the lessons gets the home page's cards, glow and motion;\n   inside the lesson panel the accent is school purple (light) or gold (dark). Lesson text itself stays plain and easy to read.\n   Each section tab keeps its small colored dot, so the units are still easy to tell apart. */\nhtml:root{--mvu:#6D28D9;--mvu-soft:color-mix(in srgb,#6D28D9 12%,var(--paper));--mvu-ink:#FFFDF6;--mvshadow:0 14px 38px rgba(59,7,100,.10)}\nhtml:root[data-theme=\"dark\"]{--mvu:#F4B92A;--mvu-soft:color-mix(in srgb,#F4B92A 14%,var(--paper));--mvu-ink:#1B0F2B;--mvshadow:0 14px 38px rgba(0,0,0,.45)}\n@media (prefers-color-scheme:dark){html:root:not([data-theme=\"light\"]){--mvu:#F4B92A;--mvu-soft:color-mix(in srgb,#F4B92A 14%,var(--paper));--mvu-ink:#1B0F2B;--mvshadow:0 14px 38px rgba(0,0,0,.45)}}\n@keyframes mvIn{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}\n@keyframes mvSpin{to{transform:rotate(360deg)}}\n@keyframes mvShine{to{background-position:200% 0}}\n\n/* soft purple and gold glows behind the page (still, so scrolling stays smooth) */\nhtml body::before{content:\"\";position:fixed;inset:0;z-index:0;pointer-events:none;\n background:radial-gradient(60vmax 60vmax at 0% 0%,rgba(109,40,217,.14),transparent 60%),radial-gradient(60vmax 60vmax at 100% 100%,rgba(244,185,42,.16),transparent 60%)}\n\n/* header: the class badge with a turning gold-and-purple ring, beside a shimmering class name */\n.mvlogo{position:relative;flex:none;width:58px;height:58px;margin-right:14px;align-self:center}\n.mvlogo::before{content:\"\";position:absolute;inset:-4px;border-radius:17px;background:conic-gradient(from 0deg,#6D28D9,#F4B92A,#8B5CF6,#FFE08A,#6D28D9);animation:mvSpin 7s linear infinite}\n.mvlogo::after{content:\"\";position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(closest-side,rgba(244,185,42,.32),transparent);z-index:-1}\n.mvlogo img{position:relative;z-index:1;display:block;width:100%;height:100%;border-radius:14px;box-shadow:0 8px 20px rgba(59,7,100,.3)}\n.hrow{align-items:center}\n.wrap>header .hrow h1,header .hrow h1{margin-right:auto;background:linear-gradient(90deg,#6D28D9,#B8860B,#6D28D9);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:mvShine 9s linear infinite}\nhtml:root[data-theme=\"dark\"] header .hrow h1{background-image:linear-gradient(90deg,#C4B5FD,#F4B92A,#C4B5FD)}\n@media (prefers-color-scheme:dark){html:root:not([data-theme=\"light\"]) header .hrow h1{background-image:linear-gradient(90deg,#C4B5FD,#F4B92A,#C4B5FD)}}\n@media (max-width:600px){.mvlogo{width:46px;height:46px;margin-right:10px}.mvlogo::before{border-radius:14px}.mvlogo img{border-radius:11px}\n /* mvfit: the class name fits beside the badge on phones */\n header .hrow h1{font-size:clamp(1.35rem,6.2vw,2rem)!important;line-height:1.1!important;flex:1 1 0;min-width:0}}\n\n/* header buttons: see-through pills that lift when touched */\nheader .themebtn,header .hbtn{border:2px solid var(--line)!important;background:color-mix(in srgb,var(--paper) 72%,transparent)!important;border-radius:99px!important;font-weight:600!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}\nheader .themebtn:hover,header .hbtn:hover{transform:translateY(-1px);border-color:var(--mvu)!important;box-shadow:0 6px 16px rgba(59,7,100,.12)}\nheader .themebtn[aria-pressed=\"true\"],header .hbtn[aria-pressed=\"true\"]{border-color:var(--mvu)!important;background:var(--mvu-soft)!important}\n#themeBtn{background:linear-gradient(135deg,#7C3AED,#3B0764)!important;border-color:#4C1D95!important;color:#FDE68A!important;box-shadow:0 6px 18px rgba(76,29,149,.28)}\n\n/* section tabs: one card with a purple-to-gold strip; the open tab in school colors, each tab keeps its unit dot */\n.secs{position:relative;border-radius:22px!important;border:2px solid var(--line)!important;box-shadow:var(--mvshadow)}\n.secs::before,.sheet::before{content:\"\";position:absolute;left:0;right:0;top:0;height:5px;border-radius:22px 20px 0 0;background:linear-gradient(90deg,#6D28D9,#F4B92A);pointer-events:none}\n.secs{padding-top:12px!important}\n.sec[aria-selected=\"true\"]{border-color:var(--mvu)!important;background:var(--mvu-soft)!important;box-shadow:0 3px 0 var(--mvu)!important}\n.wk[aria-selected=\"true\"]{border-color:var(--mvu)!important;box-shadow:0 3px 0 var(--mvu)!important;background:var(--mvu-soft)!important}\n.sec,.wk{transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s ease}\n.sec:not(.rl-lock):hover,.wk:hover{transform:translateY(-2px)}\n\n/* the lesson panel: a home-page card; everything inside takes the school accent */\n.sheet{position:relative;--u:var(--mvu)!important;border:2px solid var(--line)!important;border-top-width:2px!important;border-radius:24px!important;box-shadow:var(--mvshadow)}\n.sheet{padding-top:max(26px,clamp(18px,4vw,34px))!important}\n.crumb b{color:var(--mvu)!important}\n.vbtn[aria-selected=\"true\"],.viewnav button[aria-selected=\"true\"]{background:linear-gradient(135deg,#7C3AED,#3B0764)!important;border-color:#4C1D95!important;color:#FDE68A!important;box-shadow:0 6px 16px rgba(76,29,149,.25)}\n.vbtn[aria-selected=\"true\"] small,.viewnav button[aria-selected=\"true\"] small{color:#FDE68A!important}\nhtml:root[data-theme=\"dark\"] .vbtn[aria-selected=\"true\"],html:root[data-theme=\"dark\"] .viewnav button[aria-selected=\"true\"]{background:linear-gradient(135deg,#FFD45C,#D99A0B)!important;border-color:#B8860B!important;color:#1B0F2B!important}\nhtml:root[data-theme=\"dark\"] .vbtn[aria-selected=\"true\"] small,html:root[data-theme=\"dark\"] .viewnav button[aria-selected=\"true\"] small{color:#1B0F2B!important}\n.dtab{transition:transform .25s cubic-bezier(.2,.8,.2,1)}.dtab:hover{transform:translateY(-2px)}\n/* FTC's lesson chips sit outside its lesson panel: same school accent */\n.lt{--u:var(--mvu)!important;transition:transform .25s cubic-bezier(.2,.8,.2,1)}.lt:hover{transform:translateY(-2px)}\n\n/* the Formulas and Calculator buttons and the next-lesson buttons in school colors */\n#fmBtn,#calcBtn{border-color:var(--mvu)!important;box-shadow:0 6px 16px rgba(59,7,100,.18)!important}\n\n/* slide in when a class opens */\nhtml:not(.edload) .wrap>header{animation:mvIn .7s cubic-bezier(.2,.8,.2,1) both}\nhtml:not(.edload) .wrap>.secs{animation:mvIn .8s cubic-bezier(.2,.8,.2,1) .08s both}\nhtml:not(.edload) .wrap>.sheet{animation:mvIn .9s cubic-bezier(.2,.8,.2,1) .16s both}\n@media (prefers-reduced-motion:reduce){.mvlogo::before,header .hrow h1{animation:none!important}}\n\nhtml body::before{display:none}\n/* inside FTC: its unit cards and lesson panel; the old Teacher notes button is replaced by Home and Teacher mode in the course bar */\n.sheet{border-top-width:2px!important}\n#tnBtnF{display:none!important}\n";
+function put(doc){var h1=doc.querySelector('header .hrow h1');if(!h1)return false;
+ if(!doc.querySelector('.mvlogo')){var s=doc.createElement('span');s.className='mvlogo';s.setAttribute('aria-hidden','true');s.innerHTML='<img alt="" src="'+src+'">';h1.parentNode.insertBefore(s,h1)}return true}
+function outer(){return put(D)}
+function frame(){var f=D.querySelector('.edframe'),d=null;try{d=f&&f.contentDocument}catch(e){}if(!d||!d.head||!d.getElementById('themeBtn'))return false;
+ if(!d.getElementById('mva-polish')){var st=d.createElement('style');st.id='mva-polish';st.textContent=CSS;d.head.appendChild(st)}return put(d)}
+var fn=ED==='ftc'?frame:outer;
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go();
+function go(){if(!fn()){var n=0,t=setInterval(function(){if(fn()||++n>150)clearInterval(t)},200)}}
+})();
+</script>
 <script id="install-guide">/* INSTALL GUIDE: "How to install this app" opens a step-by-step walkthrough for iPad/iPhone (Safari) and Android (Chrome).
    Each step shows a small animated picture of the screen with a pulsing tap marker on where to press, and ends with this
    class's own icon landing on the home screen. */
