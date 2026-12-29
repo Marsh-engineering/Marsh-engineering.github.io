@@ -7,7 +7,7 @@
    is solid instead of see-through (so the iPad does not have to redraw the background through it while scrolling). Lessons, simulators,
    lesson animations and the course are all the same.
    It is on by default on touch screens and on computers with 4 or fewer processor cores.
-   Anyone can switch it in the "More" menu (in a class) or with the ✨ button on the teacher home page; the choice is saved on that device.
+   Anyone can switch it with the ✨ Effects button (in a class) or with the ✨ button on the teacher home page; the choice is saved on that device.
    On every device: animations that are scrolled off screen, or hidden behind the teacher home page, are paused. */
 (function(){
 var D=document,R=D.documentElement,K='ed-fx',LS=null,pref=null,SG=null,SS=null;
@@ -41,8 +41,8 @@ var toggle=function(e){if(e){e.preventDefault();e.stopPropagation()}set(R.classL
 window.EDFX={lite:function(){return R.classList.contains('edlite')},set:set,toggle:toggle};
 function mk(cls){var b=D.createElement('button');b.type='button';b.className=cls+' edfxb';b.title='Smooth: decorations hold still, best for iPads and older computers. Full: everything moves.';b.onclick=toggle;return b}
 function paint(){
- var pop=D.querySelector('header .v2pop'),hb=D.querySelector('header .hbtns');
- var host=pop||hb;if(host&&!host.querySelector('.edfxb'))host.appendChild(mk('themebtn'));
+ var hb=D.querySelector('.wrap > header .hbtns')||D.querySelector('header .hbtns');
+ if(hb&&!hb.querySelector('.edfxb')){var w=hb.querySelector(':scope > .v2morew');hb.insertBefore(mk('themebtn'),w||null)}
  var top=D.querySelector('.eh-top .b');if(top&&!top.querySelector('.edfxb'))top.insertBefore(mk(''),top.firstChild);
  D.querySelectorAll('.edfxb').forEach(function(b){var t=label();if(b.textContent!==t)b.textContent=t;b.setAttribute('aria-pressed',R.classList.contains('edlite'))})}
 
@@ -3647,8 +3647,8 @@ civil:R=>{const L=[10,12,15,20,30,40,60][R(0,6)];return [`Set the load to ${L} k
 truss:R=>{const a=[20,30,40,45,50,60,70][R(0,6)],t=Math.round(1000/(2*Math.sin(a*Math.PI/180)));return [`Set the cable angle to ${a}°. What tension does each cable carry?`,t,'N','Read the tension from the model.',`T = 1000 ÷ (2 × sin ${a}°) ≈ ${t} N.`]},
 stress:R=>{const F=R(5,40)*100,A=R(10,40)*10,s=Math.round(F/(A/1e4));return [`Set force to ${F} N and area to ${A} cm². What stress does the model show?`,s,'Pa','Read the stress, or divide force by area in m².',`${F} ÷ ${A/1e4} = ${s} Pa.`]},
 motion:R=>{const v=R(2,9),t=R(2,10);return [`Set speed to ${v} m/s and time to ${t} s. How far does the object go?`,v*t,'m','Read the distance.',`${v} × ${t} = ${v*t} m.`]},
-lever:R=>{const a=[1,1.5,2,2.5,3,4][R(0,5)],p=Math.round(200/a);return [`Set the effort arm to ${a} m. How much push lifts the 400 N rock?`,p,'N','Read the push needed.',`MA = ${a} ÷ 0.5 = ${a/0.5}, so 400 ÷ ${a/0.5} = ${p} N.`]},
-mech:R=>{const N=R(2,8)*6,o=+(720/N).toFixed(1);return [`Set the driven gear to ${N} teeth. What is the output speed?`,o,'RPM','The driver is 12 teeth at 60 RPM.',`Ratio = ${N} ÷ 12 = ${N/12}, so 60 ÷ ${N/12} = ${o} RPM.`]},
+lever:R=>{const a=[1,1.5,2,2.5,3,4][R(0,5)],p=Math.round(200/a);return [`The 400 N rock sits 0.5 m from the fulcrum. Set the effort arm to ${a} m. How much push lifts the rock?`,p,'N','Read the push needed.',`MA = ${a} ÷ 0.5 = ${a/0.5}, so 400 ÷ ${a/0.5} = ${p} N.`]},
+mech:R=>{const N=R(2,8)*6,o=+(720/N).toFixed(1);return [`The driver gear has 12 teeth and turns at 60 RPM. Set the driven gear to ${N} teeth. What is the output speed?`,o,'RPM','The driver is 12 teeth at 60 RPM.',`Ratio = ${N} ÷ 12 = ${N/12}, so 60 ÷ ${N/12} = ${o} RPM.`]},
 elec:R=>{const V=R(3,12),r=R(1,5)*100,i=+(V*1000/r).toFixed(1);return [`Set the battery to ${V} V and the resistor to ${r} Ω. What current does the model show?`,i,'mA','Read the current in mA.',`${V} ÷ ${r} = ${+(V/r).toFixed(4)} A = ${i} mA.`]},
 rseries:R=>{const a=R(1,10)*10,b=R(1,10)*10,p=+(a*b/(a+b)).toFixed(1);return [`Set R1 to ${a} Ω and R2 to ${b} Ω. What is the parallel total?`,p,'Ω','Read the Parallel value.',`${a}×${b} ÷ ${a+b} = ${p} Ω.`]},
 conc:R=>{const s=R(1,12)*5,w=R(2,10)*50,c=p1(s/(s+w)*100);return [`Set Salt to ${s} g and Water to ${w} g. What is the concentration?`,c,'%','Read the percent concentration.',`${s} ÷ ${s+w} × 100 = ${c}%.`]},
@@ -4222,7 +4222,7 @@ const INTRO21=(()=>{
   ${EQ('What are the major fields of engineering and what problems do they solve?','you can explain the purpose of each engineering discipline and spot examples of each in everyday life.')}
   <h3>What is engineering?</h3><p class="bigidea">Engineering is using science, math and creativity to design solutions to real-world problems. Scientists ask <i>why</i> something happens; engineers ask <i>how can we use that to solve a problem?</i></p>
   <h3>How engineers solve problems</h3><p>Every engineering job starts with a need. Engineers describe what the solution must do (its <b>criteria</b>) and the limits they must work within (its <b>constraints</b>), such as cost, size and time. Then they follow the <b>Engineering Design Process</b>: research, brainstorm, build a prototype, test it, and improve it until it works. You will study that process in Lesson 1.4.</p>
-  <h3>The six disciplines</h3><p>This course covers six major fields. Most real products need several of them working together: a smartphone needs electrical engineers for the circuits, mechanical engineers for the case and buttons, and chemical engineers for the battery.</p>
+  <h3>The six disciplines</h3><p>This course covers six major fields<span class="swnote"></span>. Most real products need several of them working together: a smartphone needs electrical engineers for the circuits, mechanical engineers for the case and buttons, and chemical engineers for the battery.</p>
   ${discHTML}
   <div class="example"><span class="eyebrow">Watch out · Chemical vs. nuclear</span><p>Both chemical and nuclear engineering deal with substances changing, so they are easy to mix up. Here is the difference. In a <b>chemical reaction</b> only the outer electrons are involved: atoms trade partners and bond in new ways, but every atom is still the same element. Burning gasoline or turning oil into plastic are chemical. In a <b>nuclear reaction</b> the nucleus itself changes, so one element can become a different element, and huge amounts of energy and radiation come out. Uranium splitting into lighter elements in a power plant is nuclear.</p><p><b>Quick test:</b> mixing, bonding, burning or making products from raw materials → <b>Chemical</b>. The nucleus, radiation, splitting atoms or radioactive decay → <b>Nuclear</b>.</p></div>
   ${SORTG('s11','Which type of engineering?',FIELDS,[
@@ -4362,7 +4362,7 @@ const INTRO21=(()=>{
   <p class="cap">Finish with the assessment questions below: vocabulary review, concept questions, calculations and scenarios.</p>`;
  const vr=[['Infrastructure','The basic systems a community needs, such as roads, bridges, water pipes and power lines.'],['Circuit','A closed loop that electric current flows through.'],['Lift','The upward force on a wing that holds an aircraft in the air.'],['Radiation','Energy given off by unstable atoms as waves or particles.'],['Precision','How closely repeated measurements agree with each other.'],['Iteration','Repeating the cycle of testing and improving a design.'],['Constraints','The limits a design must work within, such as cost, time, size or materials.']];
  vq(5,vr,'<b>Vocabulary.</b> ');
- [{t:'mc',p:'<b>Concept.</b> Which list names the six engineering disciplines in this course?',o:['Civil, Mechanical, Electrical, Aerospace, Chemical, Nuclear','Civil, Software, Electrical, Marine, Chemical, Nuclear','Mechanical, Electrical, Biomedical, Aerospace, Mining, Nuclear'],a:0,h:'Look at the chapter tabs at the top of the page.',s:'Civil, Mechanical, Electrical, Aerospace, Chemical and Nuclear.'},
+ [{t:'mc',p:'<b>Concept.</b> Which list names the six engineering disciplines in this course?',o:['Civil, Mechanical, Electrical, Aerospace, Chemical, Nuclear','Civil, Mining, Electrical, Marine, Chemical, Nuclear','Mechanical, Electrical, Biomedical, Aerospace, Mining, Nuclear'],a:0,h:'Look at the chapter tabs at the top of the page.',s:'Civil, Mechanical, Electrical, Aerospace, Chemical and Nuclear.'},
   {t:'mc',p:'<b>Concept.</b> Which is the SI unit of length?',o:['Foot','Meter','Mile','Inch'],a:1,h:'SI units are metric.',s:'The meter is the SI unit of length.'},
   {t:'mc',p:'<b>Concept.</b> In V = I × R, what does I stand for?',o:['Current','Inches','Iteration','Impulse'],a:0,h:'Ohm’s law, Lesson 1.3.',s:'I is current, measured in amps.'},
   {t:'mc',p:'<b>Concept.</b> Which step of the design process comes right before “Test”?',o:['Improve','Brainstorm','Build a prototype','Research'],a:2,h:'You need something to test.',s:'You build a prototype, then test it.'},
@@ -7047,7 +7047,10 @@ const LAYCUT={2:[[1],[2],[3,4],['um']],3:[[1],[2,3,4],['um']],5:[[1],[2,3,4],['u
    h=h.replace(/25 (designs|circuits) in 5 days/g,'25 $1 in 4 days');
    return h;};
   window.V2RN=RN;
-  UNITS.forEach(u=>{u.days.forEach(d=>{['t','qt','asg'].forEach(k=>{if(typeof d[k]==='string')d[k]=RN(d[k]);});const f=htmlOf(d);setHtml(d,()=>RN(f()));});
+  // the line at the top of each lesson ("Section 2 · Aerospace · Lessons 2.12–2.13 · …") gets its range from the lessons themselves
+  const grpRange=u=>{let M=[u];try{const g=sgOf(u.wk);if(g)M=sgMem(u.wk);}catch(e){}M=M.filter(learn);if(!M.length)return null;const a=M[0].dn(1),z=M[M.length-1].dn(M[M.length-1].days.length);return a===z?'Lesson '+a:'Lessons '+a+'–'+z;};
+  const EYE=/(<span class="eyebrow">Section \d+ · [^<·]+ · )Lessons? [\d.]+(?:\s*–\s*[\d.]+)?/;
+  UNITS.forEach(u=>{u.days.forEach(d=>{['t','qt','asg'].forEach(k=>{if(typeof d[k]==='string')d[k]=RN(d[k]);});const f=htmlOf(d);setHtml(d,()=>{const h=RN(f());if(!learn(u)||typeof h!=='string')return h;const r=grpRange(u);return r?h.replace(EYE,'$1'+r):h;});});
    if(typeof u.after==='function'){const a=u.after;u.after=(...x)=>RN(a(...x));}
    (u.qs||[]).forEach(q=>{['p','h','s'].forEach(k=>{if(typeof q[k]==='string')q[k]=RN(q[k]);});});});
   // breadcrumb: "Section 1 · Civil"
@@ -7107,7 +7110,11 @@ Object.keys(LAYCUT).forEach(k=>{LAYOLD[k]=LAY[k];LAY[k]=LAYCUT[k];});
  const TESTS=[{n:1,cis:[0,1],wk:41,w:[1,3]},{n:2,cis:[2,3],wk:42,w:[3,2]},{n:3,cis:[4,5,6],wk:43,w:[2,1,1]}],EXN=40,testFor=ci=>TESTS.find(t=>t.cis.includes(ci));(()=>{const ix=n=>SECT.findIndex(s=>s.n===n),set=(i,ns,w)=>{const c=ns.map(ix);if(!TESTS[i]||c.some(x=>x<0))return;TESTS[i].cis=c;TESTS[i].w=w;},sw=ix('Software')>=0;const SW=sw?['Software']:[],W1=sw?[1]:[];
  if(window.COURSE_V2&&window.ED==='basic'){set(0,['Intro','Civil','Mechanical'],[1,2,2]);set(1,['Electrical','Aerospace'],[2,3]);set(2,['Chemical','Nuclear'].concat(SW),[1,1].concat(W1));}
  else if(window.COURSE_V2&&window.ED==='aero'){set(0,['Intro','Civil','Mechanical','Electrical'],[1,2,2,2]);set(1,['Chemical','Nuclear'].concat(SW),[1,1].concat(W1));set(2,['Aerospace'],[1]);}
- else if(sw&&(window.ED==='basic'||window.ED==='aero')&&TESTS[2]&&!TESTS[2].cis.includes(ix('Software'))){TESTS[2].cis=TESTS[2].cis.concat(ix('Software'));TESTS[2].w=TESTS[2].w.concat(1);}})();
+ else if(sw&&(window.ED==='basic'||window.ED==='aero')&&TESTS[2]&&!TESTS[2].cis.includes(ix('Software'))){TESTS[2].cis=TESTS[2].cis.concat(ix('Software'));TESTS[2].w=TESTS[2].w.concat(1);}
+ var TL=function(){if(window.ED==='adv')return [['Intro','Civil','Mechanical'],['Electrical','Aerospace','Chemical','Nuclear']];return TESTS.map(function(t){return t.cis.map(function(c){return SECT[c]&&SECT[c].n}).filter(Boolean)})},AND=function(a){return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:(a[0]||'')};
+ window.EXAMTL=TL;window.EXAMCHS=function(){return TL().map(function(ns,i){return [41+i,ns.map(function(n){return ((SECT.find(function(s){return s.n===n})||{ids:[]}).ids).filter(function(w){var u=UNITS.find(function(x){return x.wk===w});return u&&!u.pw&&!u.named})}).filter(function(a){return a.length})]})};
+ window.EXAMCOV=function(m){var L=TL();if(m)return L.map(function(ns,k){return (k===L.length-1&&L.length>1?'and ':'')+'Exam '+(k+1)+' ('+AND(ns)+') at the end of '+ns[ns.length-1]}).join(', ')+'.';return L.map(function(ns,k){return 'Exam '+(k+1)+' ('+AND(ns)+')'}).join(', ')+'.'};
+ window.EXAMSENT=function(ci){var me=SECT[ci]&&SECT[ci].n,L=TL(),k=L.findIndex(function(ns){return ns.indexOf(me)>=0});if(k<0)return '';var ns=L[k],o=ns.filter(function(n){return n!==me});return me+' is on Exam '+(k+1)+', on paper'+(o.length?', with '+AND(o)+', at the end of '+ns[ns.length-1]:'')+'.'};})();
  const chList=cis=>{const a=cis.map(ci=>`Chapter ${ci+1} (${SECT[ci].n})`);return a.length>2?a.slice(0,-1).join(', ')+', and '+a[a.length-1]:a.join(' and ');};
  const ideaOf=u=>((u.days[0].html.match(/<p class="bigidea">([\s\S]*?)<\/p>/)||[])[1]||'');
  const uniq=a=>{const s=new Set();return a.filter(x=>x&&x[0]&&!s.has(x[0])&&s.add(x[0]));};
@@ -7255,7 +7262,7 @@ const isTest=(u,d)=>EXK.test.has(`w${u.wk}d${d}`), isChExam=(u,d)=>EXK.prac.has(
   u.afterDay=4;u.days[3]={...u.days[3],html:u.days[3].html+`<div class="example"><span class="eyebrow">Also today</span><p>After the practice problems, work on this section’s ${kind}. It is below the questions. Lesson ${u.dn(5)} is the chapter practice exam.</p></div>`};
   u.days[4]={...u.days[4],t:'Practice test',qt:`${u.dn(5)} · Chapter ${ci+1} practice exam`,get html(){return exHead+`<h3>Study for it</h3><p>Use these to study first. They are not graded. When you are ready, take the practice exam.</p>`+chapterStudy(ci);}};});
  const intro=UNITS.find(x=>x.wk===21);if(intro){intro.score=[5];const ih=intro.days[4].html;{const cur=intro.qs.filter(q=>q.d===5),have=new Set(cur.map(q=>q.p)),pool=intro.qs.filter(q=>q.d<=4&&!have.has(q.p)),o=mgShuffle(pool.length,2105);for(let i=0;cur.length<30&&i<o.length;i++){const {d,n,id,...r}=pool[o[i]];if(have.has(r.p))continue;have.add(r.p);const q={...r,d:5,n:cur.length+1,id:`w21d5q${cur.length+1}`};cur.push(q);intro.qs.push(q);}}
-intro.days[4]={...intro.days[4],t:'Section mastery: Intro',qt:`${intro.dn(5)} · Section mastery check`,lm:'Weekly review',lq:'Section mastery check',get html(){return WEEKLY21()+ih.replace(/^<span class="eyebrow">[\s\S]*?<p class="bigidea">[\s\S]*?<\/p>/,'')+`<h3>Study first</h3><p>Use these to study first. They are not graded. When you are ready, take the section mastery check. You can take it again with new numbers, and your best score is kept. Aim for 80% or more. Chapter 1 is on Exam 1, on paper, with Chapter 2 (Civil), at the end of Chapter 2.</p>`+chapterStudy(0);}};}
+intro.days[4]={...intro.days[4],t:'Section mastery: Intro',qt:`${intro.dn(5)} · Section mastery check`,lm:'Weekly review',lq:'Section mastery check',get html(){return WEEKLY21()+ih.replace(/^<span class="eyebrow">[\s\S]*?<p class="bigidea">[\s\S]*?<\/p>/,'')+`<h3>Study first</h3><p>Use these to study first. They are not graded. When you are ready, take the section mastery check. You can take it again with new numbers, and your best score is kept. Aim for 80% or more. <span class="examsent0"></span></p>`+chapterStudy(0);}};}
  [23,24,25,26].forEach(w=>{const x=UNITS.find(y=>y.wk===w);if(x)x.score=x.days.map((_,k)=>k+1);});
  const f=UNITS.find(x=>x.wk===27);if(f)f.score=[8,9,10];
 })();
@@ -7272,7 +7279,7 @@ intro.days[4]={...intro.days[4],t:'Section mastery: Intro',qt:`${intro.dn(5)} ·
  '1.2':['Engineering measurements and unit conversions',['Use metric, imperial and SI units for length, mass, volume, speed and force','Convert between units with a conversion factor','Explain why unit consistency matters, using the Mars Climate Orbiter']],
  '1.3':['Engineering math across the disciplines',['Name the math skills engineers use: algebra, ratios, percentages and graphs','Substitute numbers into a formula and label the unit on the answer','Give an example of how each engineering field uses math']],
  '1.4':['The Engineering Design Process',['List the steps of the Engineering Design Process in order','Write criteria and constraints for a problem','Apply the design process to a simple challenge']],
- '1.5':['Section mastery: Intro',['Review the vocabulary and math from Lessons 1.1 to 1.4 with the study tools','Take the 30-question section mastery check and aim for 80% or more','Write down what to study for Exam 1, which covers Intro and Civil']],
+ '1.5':['Section mastery: Intro',['Review the vocabulary and math from Lessons 1.1 to 1.4 with the study tools','Take the 30-question section mastery check and aim for 80% or more','Write down what to study for Exam 1']],
  '2.1':['Loads and forces',['Tell dead loads from live loads','Identify tension, compression, reaction forces, distributed loads and moments','Explain what capacity and factor of safety tell an engineer']],
  '2.2':['Load math: weight, reactions and moments',['Add dead and live loads and find the factor of safety','Change a mass in kilograms into a weight in newtons','Find the reaction at each support for centered and off-center loads','Rearrange a formula to solve for the unknown']],
  '2.3':['Beams, supports and balance',['Explain equilibrium using the two balance rules','Find the reaction at each support for centered, off-center and spread-out loads','Check that the reactions add up to the total load','Start your bridge model in Tinkercad']],
@@ -15358,7 +15365,7 @@ function renderGrading(){const sheet=document.getElementById('sheet'),cr=documen
  <div class="gwarn" role="note">⚠️ <b>Failing projects adds up.</b> Even with all your daily work done: ${Array.from({length:NP},(_,k)=>{const n=k+1,pc=(CW-5*n)/CW*100;return `${n} failed = <b>${pc.toFixed(0)}% ${gL(pc)}</b>`;}).join(' · ')} in classwork.</div>
 
  <h2 class="gsec">📝 Tests · 40%</h2>
- <ul class="gbul"><li><b>3 tests</b> on paper, <b>30 to 40 questions</b> each, a third of this part each: Exam 1 (Intro and Civil), Exam 2 (Mechanical and Electrical), Exam 3 (Aerospace, Chemical and Nuclear).</li><li>A test week comes before each one, with flashcards, games and 2 practice exams. Those days count as daily work.</li></ul>
+ <ul class="gbul"><li><b>3 tests</b> on paper, <b>30 to 40 questions</b> each, a third of this part each: <span class="examcov0"></span></li><li>A test week comes before each one, with flashcards, games and 2 practice exams. Those days count as daily work.</li></ul>
 
  <h2 class="gsec">🤖 Final project · 20%</h2>
  <ul class="gbul"><li><b>Not pass or fail.</b> It involves building something, a presentation and documentation of your work.</li><li>You get its rubric when it starts. Details may change.</li></ul>
@@ -15385,7 +15392,7 @@ function renderHelp(){const sheet=document.getElementById('sheet'),cr=document.g
  ${sec('Inside a lesson',['<b>Review:</b> a short warm-up game on the last lesson. Not graded.','<b>Learning material:</b> read it, try the worked examples, and use any models or pictures.','<b>Questions:</b> the practice that counts. Show your work on paper.'])}
  ${sec('The mastery rule (regular lessons)',['You need <b>100%</b> to finish a lesson.','You get <b>one free miss</b> per attempt: you can try that question again. A second miss ends the attempt.','A new attempt brings shuffled questions and new numbers, so you can’t memorize answers.','If your digits are right but the decimal point is off, you get a warning that does not count as a miss.','Use the hints. They are there to help, not to trick you.'])}
  ${sec('Completion cards and Canvas',['When you finish, answer the quick feedback question, and your completion card appears.','Screenshot the card and add it to your Canvas document. The code on it proves the card is yours.','Use the feedback box to report anything confusing or wrong. Your teacher reads it.'])}
- ${sec('Section mastery and exams',['Each section ends with a <b>section mastery</b> lesson that reviews that section and has a 30-question <b>section mastery check</b>. Questions are mostly vocabulary and big ideas, with a little math, and every question is multiple choice with unlimited hints. There are three <b>exams</b> on paper in class: Exam 1 (Intro and Civil) at the end of Civil, Exam 2 (Mechanical and Electrical) at the end of Electrical, and Exam 3 (Aerospace, Chemical and Nuclear) at the end of Nuclear. Each one has a <b>test week</b> first: 3 prep days with flashcards, matching, games and 2 practice exams, then the test day. The course ends with a 10-day <b>final project</b>: teams design, 3D print and present a tricycle robot.','Section mastery checks, practice exams and practice finals are scored: one answer per question, and your score is the percent you get right.','Use the <b>Study</b> tab first: flashcards, matching, fill in the blank, and mini quizzes.','You can take them again with new numbers, and your best score is kept.'])}
+ ${sec('Section mastery and exams',['Each section ends with a <b>section mastery</b> lesson that reviews that section and has a 30-question <b>section mastery check</b>. Questions are mostly vocabulary and big ideas, with a little math, and every question is multiple choice with unlimited hints. There are three <b>exams</b> on paper in class: <span class="examcov1"></span> Each one has a <b>test week</b> first: 3 prep days with flashcards, matching, games and 2 practice exams, then the test day. The course ends with a 10-day <b>final project</b>: teams design, 3D print and present a tricycle robot.','Section mastery checks, practice exams and practice finals are scored: one answer per question, and your score is the percent you get right.','Use the <b>Study</b> tab first: flashcards, matching, fill in the blank, and mini quizzes.','You can take them again with new numbers, and your best score is kept.'])}
  ${sec('Projects',['Civil, Mechanical and Aerospace each end with a project week: a balsa bridge, a LEGO clock and a water bottle rocket. They are pass or fail and kept simple: who is in your group, a sim to try, then build, test, make one thing better and finish.','Each project day lists what to do. Check off each step when your team finishes it. There is nothing to write.','There are no job titles: everyone takes a turn at every task.','On Day 5, your <b>project snapshot card</b> shows every day you checked off. Screenshot it (or save it as an image) for Canvas.','The final project is a 3D-printed tricycle robot: cardboard prototypes, a Tinkercad model, a printed build, a driving day just for fun, and a 6-slide presentation. Build 30 points, presentation 30, cardboard prototype 20, Tinkercad model 20.'])}
  ${NOSAVE()?'':sec('Save your progress',['Your progress is stored only in this browser on this device. Clearing browser data or switching devices loses it.','Open <b>📋 My progress</b> and tap <b>💾 Save my progress</b>. Keep the file in your Google Drive.','On a new device, tap <b>📂 Load my progress</b> and pick the file.','When you see the yellow reminder, save.'])}
  ${sec('Tools',['<b>∑ Formulas:</b> every formula in the course. Search it, or see the ones for the lesson you are on.','<b>🖩 Calculator:</b> a calculator you can drag anywhere on the screen.','<b>📋 My progress:</b> every lesson’s score, date, and code in one place.','<b>Dark mode:</b> easier on the eyes at night.'])}
@@ -16606,7 +16613,7 @@ const FXDEF=(()=>{
  window.SCAF_RUN=run;})();
 
 // ---- Smooth page changes: slide the sheet in from the direction you moved; sticky chapter bar shadow ----
-(function(){const R0=render,sheet=document.getElementById('sheet'),RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function(){const R0=render,sheet=document.getElementById('sheet'),RM=()=>document.documentElement.classList.contains('edlite')||matchMedia('(prefers-reduced-motion: reduce)').matches;
  const key=()=>S.page?'p:'+S.page:`${S.tab}|${S.day}|${S.view}`;
  const ord=()=>{if(S.page)return -1;const i=UNITS.findIndex(u=>u.id===S.tab);return i*1000+(S.day||1)*10+({rev:0,learn:1,qs:2}[S.view]??1);};
  let lastK=null,lastO=null;
@@ -16619,7 +16626,7 @@ const FXDEF=(()=>{
 
 
 // ---- Tab-switch animations: the selected highlight glides from the old tab to the new one, then the new content staggers in ----
-(function(){const R1=render,RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function(){const R1=render,RM=()=>document.documentElement.classList.contains('edlite')||matchMedia('(prefers-reduced-motion: reduce)').matches;
  const G=[{g:'#secs',i:'.sec',m:'fill'},{g:'#tabs',i:'.wk',m:'frame'},{g:'#daytabs',i:'.dtab',m:'frame',same:'tab'},{g:'.viewnav',i:'.vbtn',m:'fill',same:'day'}];
  const pos=el=>({l:el.offsetLeft,t:el.offsetTop,w:el.offsetWidth,h:el.offsetHeight,k:el.textContent.trim()});
  const pick=c=>{const g=document.querySelector(c.g);if(!g||g.hidden||!g.offsetParent)return null;const e=g.querySelector(`:scope>${c.i}[aria-selected="true"]`);return e?pos(e):null;};
@@ -16640,7 +16647,7 @@ const FXDEF=(()=>{
 
 
 // ---- Page crossfade: the old page fades out on top while the new one fades in; the page height eases instead of snapping ----
-(function(){const R2=render,sheet=document.getElementById('sheet'),RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function(){const R2=render,sheet=document.getElementById('sheet'),RM=()=>document.documentElement.classList.contains('edlite')||matchMedia('(prefers-reduced-motion: reduce)').matches;
  const key=()=>S.page?'p:'+S.page:`${S.tab}|${S.day}|${S.view}`;
  const ord=()=>{if(S.page)return -1;const i=UNITS.findIndex(u=>u.id===S.tab);return i*1000+(S.day||1)*10+({rev:0,learn:1,qs:2}[S.view]??1);};
  let K=key(),O=ord(),ghost=null;
@@ -16687,7 +16694,7 @@ ${box('Why safety comes first','<p>Our classroom is a <b>shared workshop</b> tha
 <table class="rub gsum"><tbody><tr><td><b>📘 Classwork</b></td><td>40%</td><td>This website: daily work and project weeks</td></tr><tr><td><b>📝 Tests</b></td><td>40%</td><td>3 tests on paper</td></tr><tr><td><b>🤖 Final project</b></td><td>20%</td><td>A build, a presentation and documentation</td></tr></tbody></table>
 ${box('📘 Classwork (40%)','<ul><li><b>Daily work:</b> every lesson, Tinkercad, test-prep and test day is worth <b>1 point</b>. Finish it and screenshot its card.</li><li><b>Project weeks:</b> 3 projects (the balsa bridge, the LEGO clock and the water bottle rocket), <b>pass or fail</b>, done as a group, <b>5 points each</b>.</li><li><b>Turn in every Friday:</b> put the week’s screenshots in a Google Doc or straight into Canvas and submit them.</li><li><b>Late work:</b> −1 point for each day late. 5 of 5, one day late, is 4.</li><li><b>Exceptions</b> must be talked about with your teacher <b>before</b> the due date. Excused absences can get an extension.</li></ul>')}
 ${box('👥 Group work','<ul><li>All classwork points are <b>individual</b>. If you forget to turn in your weekly classwork, that is on you, not your group.</li><li>Only the project weeks and the final project are graded as a group.</li><li>Failing projects adds up: each failed project costs 5 classwork points, even with all your daily work done.</li></ul>')}
-${box('📝 Tests (40%) and 🤖 Final project (20%)','<ul><li><b>3 tests on paper</b>, 30 to 40 questions each: Exam 1 (Intro and Civil), Exam 2 (Mechanical and Electrical), Exam 3 (Aerospace, Chemical and Nuclear).</li><li>A <b>test week</b> comes before each test, with flashcards, games and 2 practice exams.</li><li>The <b>final project</b> is a 3D-printed tricycle robot. It is not pass or fail: it is graded on the build, a presentation, a cardboard prototype and a Tinkercad model.</li></ul>')}
+${box('📝 Tests (40%) and 🤖 Final project (20%)','<ul><li><b>3 tests on paper</b>, 30 to 40 questions each: <span class="examcov0"></span></li><li>A <b>test week</b> comes before each test, with flashcards, games and 2 practice exams.</li><li>The <b>final project</b> is a 3D-printed tricycle robot. It is not pass or fail: it is graded on the build, a presentation, a cardboard prototype and a Tinkercad model.</li></ul>')}
 ${box('Grading scale','<p>A+ 97 · A 93 · A− 90 · B+ 87 · B 83 · B− 80 · C+ 77 · C 73 · C− 70 · D+ 67 · D 63 · D− 60 · F below 60. Each number is the lowest percent for that grade. Your teacher’s gradebook on Canvas is the official grade.</p>')}
 <p class="cap">Read everything above and open the ${R}, then answer the 20 questions. You can look back at the rubric while you answer.</p>`;
  const mq=(p,o,a,h,s)=>({t:'mc',p,o,a,h,s,xr:true});
@@ -16728,7 +16735,7 @@ function aeroExams(){[41,42,43].forEach(w=>{const u=UNITS.find(x=>x.wk===w);if(!
  try{EXK.prac.delete(`w${w}d3`);EXK.prac.delete(`w${w}d4`);EXK.prac.add(`w${w}d2`);EXK.prac.add(`w${w}d3`);}catch(e){}});}
 
 // ---- Exams 1–3: mostly terms, plus a little math from each chapter on each practice exam ----
-function aeroExam1(){[[41,[[21],[2,3,4]]],[42,[[5,6,7,22],[8]]],[43,[[51,52,9,53,54,10,56],[11],[12]]]].forEach(([wk,chs])=>aeroExamBasic(wk,chs));}
+function aeroExam1(){(window.EXAMCHS&&window.ED!=='adv'?EXAMCHS():[[41,[[21],[2,3,4]]],[42,[[5,6,7,22],[8]]],[43,[[51,52,9,53,54,10,56],[11],[12]]]]).forEach(([wk,chs])=>aeroExamBasic(wk,chs));}
 function aeroExamBasic(wk,chs){const u=UNITS.find(x=>x.wk===wk);if(!u)return;const U=w=>UNITS.find(x=>x.wk===w);
  const CH=chs.map(ws=>ws.map(U).filter(Boolean));
  const uniq=a=>a.filter((v,i)=>v&&v[0]&&v[1]&&a.findIndex(x=>x[0]===v[0])===i);
@@ -16897,7 +16904,7 @@ function basicCondense(){const U=w=>UNITS.find(x=>x.wk===w);
 function basicKeyFormulas(){const U=w=>UNITS.find(x=>x.wk===w);
  [['Intro',21,3],['Civil',2,1],['Mechanical',5,1],['Electrical',8,1],['Aerospace',51,1],['Chemical',11,1],['Nuclear',12,1]].forEach(([n,w,d])=>{const u=U(w);if(u&&u.days[d-1])kfWrap(u.days[d-1],h=>kfAfterObj(h,kfFull(n)));});
  UNITS.forEach(u=>{const sc=SECT.find(s=>s.ids.includes(u.wk));if(!sc||!KFC[sc.n]||u.pw)return;u.days.forEach(d=>{if(d.um)kfWrap(d,h=>kfAfterObj(h,kfList([sc.n],'Key formulas to know for this section')));});});
- [[41,['Intro','Civil'],1],[42,['Mechanical','Electrical'],2],[43,['Aerospace','Chemical','Nuclear'],3]].forEach(([w,ns,k])=>{const u=U(w);if(u&&u.days[0])kfWrap(u.days[0],h=>kfAfterObj(h,kfList(ns,`Exam ${k} formula sheet: the key formulas from these chapters`)));});
+ (window.EXAMTL&&window.ED!=='adv'?EXAMTL().map((ns,i)=>[41+i,ns.filter(n=>KFC[n]),i+1]):[[41,['Intro','Civil'],1],[42,['Mechanical','Electrical'],2],[43,['Aerospace','Chemical','Nuclear'],3]]).forEach(([w,ns,k])=>{const u=U(w);if(u&&u.days[0])kfWrap(u.days[0],h=>kfAfterObj(h,kfList(ns,`Exam ${k} formula sheet: the key formulas from these chapters`)));});
  // formulas outside the key list stay in the lessons, marked as extra
  UNITS.forEach(u=>{const C=coreOf(u);if(!C||u.pw||/^Exam/.test(u.title||''))return;if(C===KFC.Intro)return;u.days.forEach(d=>kfWrap(d,h=>h.replace(/<div class="rule"><b>([\s\S]*?)<\/b>/g,(mm,f)=>coreTxtOk(C,f)?mm:`<div class="rule rxtra"><b>${f}</b><em class="xtag">Extra · not on the formula sheet</em>`)));});}
 // ---- Nuclear: a light look at Markov chains in the coin lab ----
@@ -17549,7 +17556,7 @@ html.edtouch #fmBtn,html.edtouch #calcBtn{transition:opacity .2s,bottom .28s}
   }
  },{passive:false});
 })();
-// ---- course layout V2, simpler navigation: a Continue button, one lesson strip per section (no unit tabs), a "More" menu ----
+// ---- course layout V2, simpler navigation: a Continue button, one lesson strip per section (no unit tabs), the header buttons are in hdr.js ----
 if(window.COURSE_V2&&window.EDTABS&&typeof renderDayTabs==='function'){(function(){
  const D=document,R=D.documentElement,T=window.EDTABS;R.classList.add('v2on');
  const css=D.createElement('style');css.id='v2navcss';css.textContent=`
@@ -17572,12 +17579,8 @@ html.v2on #daytabs .v2lock{flex:0 0 auto;align-self:stretch;display:flex;align-i
 #v2cont span{display:flex;flex-direction:column;min-width:0}#v2cont small{font-weight:600;font-size:.74rem;opacity:.85}
 #v2cont b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #v2cont:hover{filter:brightness(1.06)}
-@media (max-width:1100px){#v2secs small{display:none!important}#v2secs button{padding-top:9px!important;padding-bottom:9px!important}}
-.v2morew{position:relative;display:inline-flex}
-.v2pop{position:absolute;right:0;top:calc(100% + 6px);z-index:70;display:none;flex-direction:column;gap:6px;padding:8px;border-radius:14px;background:var(--paper,#fff);border:1.5px solid var(--line,#ddd);box-shadow:0 14px 34px -12px rgba(0,0,0,.4);min-width:180px}
-.v2morew.open .v2pop{display:flex}.v2pop>*{width:100%;justify-content:flex-start;white-space:nowrap}
-html.edphone header .hbtns{grid-template-columns:repeat(3,minmax(0,1fr)) auto!important}
-html.edphone .v2morew>.themebtn{padding:6px 12px!important}`;D.head.appendChild(css);
+@media (max-width:1100px){#v2secs b{white-space:nowrap}#v2secs small{display:none!important}#v2secs button{padding-top:9px!important;padding-bottom:9px!important}}
+`;D.head.appendChild(css);
 
  /* ---- one strip of lessons for the whole section ---- */
  const tabOfWk=w=>T.findIndex(t=>t.ids.includes(w));
@@ -17617,17 +17620,202 @@ html.edphone .v2morew>.themebtn{padding:6px 12px!important}`;D.head.appendChild(
   b.onclick=()=>{S.page=null;S.tab=n.m.id;S.day=n.d;try{save();}catch(e){}render();setTimeout(()=>{const t=D.getElementById('daytabs');if(t)t.scrollIntoView({block:'start',behavior:'smooth'});},60);};}
  const oR=window.render;window.render=function(){const r=oR.apply(this,arguments);try{paintCont();}catch(e){console.warn('Continue:',e)}return r;};
 
- /* ---- header: Progress, Rubric and Simulators stay; How it works, Dark mode and Full screen go in a "More" menu ---- */
- function more(){const hb=D.querySelector('header .hbtns');if(!hb)return;let w=hb.querySelector('.v2morew');
-  if(!w){w=D.createElement('span');w.className='v2morew';w.innerHTML='<button type="button" class="themebtn" aria-haspopup="true" aria-expanded="false" title="More">⋯ More</button><div class="v2pop" role="menu"></div>';hb.appendChild(w);
-   const mb=w.firstChild;mb.onclick=e=>{e.stopPropagation();const o=w.classList.toggle('open');mb.setAttribute('aria-expanded',o);};
-   D.addEventListener('click',e=>{if(!w.contains(e.target)||e.target.closest('.v2pop button')){w.classList.remove('open');mb.setAttribute('aria-expanded','false');}});
-   D.addEventListener('keydown',e=>{if(e.key==='Escape')w.classList.remove('open');});}
-  const pop=w.lastChild;pop.querySelectorAll('.simlabbtn').forEach(b=>hb.insertBefore(b,w));['helpBtn','themeBtn','edfsb'].forEach(id=>{const b=D.getElementById(id);if(b&&b.parentNode!==pop)pop.appendChild(b);});
-  if(hb.lastElementChild!==w)hb.appendChild(w);}
- const startMore=()=>setTimeout(()=>{more();const hb=D.querySelector('header .hbtns');if(hb)new MutationObserver(()=>more()).observe(hb,{childList:true});},0);
- if(D.readyState==='loading')addEventListener('DOMContentLoaded',startMore);else startMore();
 })();}
+// ---- header buttons: Progress & rubric | Simulators | Dark mode | Effects | Full screen ----
+(function(){if(window.__edHdr)return;window.__edHdr=1;const D=document;
+ const css=D.createElement('style');css.id='edhdrcss';css.textContent=`
+header .hbtns #gradeBtn{display:none!important}
+#edpgsw{display:flex;gap:6px;padding:5px;margin:0 0 14px;border-radius:14px;background:color-mix(in srgb,var(--ink,#1F2937) 5%,transparent);width:max-content;max-width:100%}
+#edpgsw button{border:0;border-radius:10px;padding:9px 16px;font:700 .9rem var(--f-body,system-ui);background:transparent;color:inherit;cursor:pointer}
+#edpgsw button[aria-pressed="true"]{background:var(--accent,#7C3AED);color:#fff}`;D.head.appendChild(css);
+ function arrange(){const hb=D.querySelector('.wrap > header .hbtns')||D.querySelector('header .hbtns');if(!hb)return;
+  const pb=D.getElementById('progBtn'),old=hb.querySelector(':scope > .v2morew');if(old)old.remove();
+  if(pb&&pb.textContent!=='📋 Progress & rubric')pb.textContent='📋 Progress & rubric';
+  const want=[pb,hb.querySelector('.simlabbtn'),D.getElementById('themeBtn'),hb.querySelector('.edfxb'),D.getElementById('edfsb')].filter(Boolean);
+  const gb=D.getElementById('gradeBtn');if(gb&&gb.parentNode!==hb)hb.appendChild(gb);
+  let i=0;for(const el of want){if(hb.children[i]!==el)hb.insertBefore(el,hb.children[i]||null);i++;}}
+ /* Progress/Info and Course rubric share one button: a switch at the top of both pages */
+ function pageSwitch(){if(S.page!=='progress'&&S.page!=='grading')return;const sh=D.getElementById('sheet');if(!sh||D.getElementById('edpgsw'))return;
+  const sw=D.createElement('div');sw.id='edpgsw';sw.setAttribute('role','tablist');
+  sw.innerHTML=`<button type="button" data-pg="progress" aria-pressed="${S.page==='progress'}">📋 Progress/Info</button><button type="button" data-pg="grading" aria-pressed="${S.page==='grading'}">📊 Course rubric</button>`;
+  sw.onclick=e=>{const b=e.target.closest('[data-pg]');if(!b||S.page===b.dataset.pg)return;S.page=b.dataset.pg;try{save();}catch(x){}render();};
+  sh.insertBefore(sw,sh.firstChild);
+  const pb=D.getElementById('progBtn');if(pb)pb.setAttribute('aria-pressed','true');}
+ const oR=window.render;window.render=function(){const r=oR.apply(this,arguments);try{pageSwitch();}catch(e){}return r;};
+ let q=0;const tick=()=>{if(q)return;q=setTimeout(()=>{q=0;try{arrange();}catch(e){}},60);};
+ const start=()=>setTimeout(()=>{arrange();pageSwitch();const hb=D.querySelector('header .hbtns');if(hb)new MutationObserver(tick).observe(hb,{childList:true});},0);
+ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start();
+})();
+// ---- content checks that run once, after every course change above ----
+(function(){
+ // 1 · the same question twice on one day (it happens when two days were merged into one): keep the first
+ UNITS.forEach(u=>{if(!Array.isArray(u.qs))return;const seen=new Set();u.qs=u.qs.filter(q=>{const k=q.d+'|'+q.t+'|'+String(q.p).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().toLowerCase();if(seen.has(k))return false;seen.add(k);return true;});});
+ // 2 · text that depends on how the course is laid out, filled in when it shows
+ const D=document;
+ function fill(root){if(!root||!root.querySelectorAll)return;
+  root.querySelectorAll('.examcov0,.examcov1').forEach(e=>{const t=window.EXAMCOV?EXAMCOV(e.classList.contains('examcov1')?1:0):'';if(e.textContent!==t)e.textContent=t;});
+  root.querySelectorAll('.examsent0').forEach(e=>{const t=window.EXAMSENT?EXAMSENT(0):'';if(e.textContent!==t)e.textContent=t;});
+  root.querySelectorAll('.swnote').forEach(e=>{const t=SECT.some(s=>s.n==='Software')?', plus a short look at software engineering near the end':'';if(e.textContent!==t)e.textContent=t;});}
+ window.EDFILL=fill;
+ let lastK='';const oR=window.render;window.render=function(){const r=oR.apply(this,arguments);try{const sh=D.getElementById('sheet');fill(sh);
+  // smooth mode: a quick, light fade when the page changes (the full slide and crossfade are off)
+  const k=S.page?'p:'+S.page:S.tab+'|'+S.day+'|'+S.view;if(k!==lastK&&lastK&&sh&&sh.animate&&D.documentElement.classList.contains('edlite')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)sh.animate([{opacity:.35},{opacity:1}],{duration:160,easing:'ease-out'});lastK=k;}catch(e){}return r;};
+})();
+// ---- 📄 PDF for Canvas: a day's completion card (score, code, check-in, feedback) as a PDF to hand in ----
+// Screenshots still work. This adds a button on every completion card, project check-in and test-day card,
+// and a panel on the Progress page, that makes a PDF of one course day and shares or downloads it.
+(function(){
+ const D=document;
+ /* ---------- a tiny PDF writer: Helvetica text, boxes and lines, several pages ---------- */
+ const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+ const WIN={'€':128,'‚':130,'„':132,'…':133,'•':149,'‘':145,'’':146,'“':147,'”':148,'–':150,'—':151,'™':153,'·':183,'×':215,'÷':247,'°':176,'µ':181,'²':178,'³':179,'½':189,'¼':188,'¾':190,'±':177,'é':233,'è':232,'á':225,'í':237,'ó':243,'ú':250,'ñ':241,'ü':252,'ö':246,'ä':228,'ç':231,'É':201,'Ñ':209,'©':169,'®':174,'§':167};
+ const SUB={'−':'-','≈':'~','→':'->','←':'<-','↑':'^','✓':'','✔':'','✗':'x','◐':'','●':'','Ω':' ohm','≤':'<=','≥':'>=','∥':'||','√':'sqrt','π':'pi','Δ':'delta ','θ':'theta','ρ':'rho','λ':'lambda','β':'beta','₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','⁻':'-','¹':'1','⁰':'0','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','\u00a0':' '};
+ const clean=s=>{s=String(s==null?'':s).replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");let o='';for(const ch of s){const c=ch.codePointAt(0);if(c>=32&&c<127)o+=ch;else if(WIN[ch])o+=ch;else if(SUB[ch]!=null)o+=SUB[ch];else if(c===10)o+=' ';}return o.replace(/\s+/g,' ').trim();};
+ const cw=(ch,b)=>{const c=ch.charCodeAt(0);let w=c>=32&&c<127?HW[c-32]:(WIN[ch]?556:556);return b?w*1.06:w;};
+ const tw=(s,sz,b)=>{let w=0;for(const ch of s)w+=cw(ch,b);return w*sz/1000;};
+ const enc=s=>{let o='';for(const ch of s){const c=ch.charCodeAt(0);const code=c<127?c:(WIN[ch]||63);const t=String.fromCharCode(code);o+=(t==='('||t===')'||t==='\\')?'\\'+t:t;}return o;};
+ const rgb=h=>{h=h.replace('#','');return [0,2,4].map(i=>(parseInt(h.substr(i,2),16)/255).toFixed(3)).join(' ');};
+ function Doc(){const P={W:612,H:792,M:48,pages:[],y:0};
+  P.page=()=>{P.cur=[];P.pages.push(P.cur);P.y=P.M;};
+  P.text=(x,y,s,sz,b,col,sp,font)=>{P.cur.push(`BT /${font||(b?'F2':'F1')} ${sz} Tf ${sp?sp+' Tc ':''}${rgb(col||'#1F2937')} rg ${x.toFixed(1)} ${(P.H-y).toFixed(1)} Td (${enc(s)}) Tj ${sp?'0 Tc ':''}ET`);};
+  P.check=(x,y,sz,col)=>{P.cur.push(`BT /F3 ${sz} Tf ${rgb(col)} rg ${x.toFixed(1)} ${(P.H-y).toFixed(1)} Td (4) Tj ET`);};
+  P.rr=(x,y,w,h,r,fill,stroke,lw,dash,top)=>{const k=0.5523*r,X=x,Y=P.H-y-h,R=r;const bl=top?0:R,bk=top?0:k;
+   const p=`${X+bl} ${Y} m ${X+w-bl} ${Y} l ${top?'':`${X+w-bl+bk} ${Y} ${X+w} ${Y+bl-bk} ${X+w} ${Y+bl} c `}${X+w} ${Y+h-R} l ${X+w} ${Y+h-R+k} ${X+w-R+k} ${Y+h} ${X+w-R} ${Y+h} c ${X+R} ${Y+h} l ${X+R-k} ${Y+h} ${X} ${Y+h-R+k} ${X} ${Y+h-R} c ${X} ${Y+bl} l ${top?'':`${X} ${Y+bl-bk} ${X+bl-bk} ${Y} ${X+bl} ${Y} c `}h`;
+   const st=stroke?`${rgb(stroke)} RG ${lw||1} w ${dash?'['+dash+'] 0 d ':''}`:'';P.cur.push(`q ${fill?rgb(fill)+' rg ':''}${st}${p} ${fill&&stroke?'B':fill?'f':'S'} Q`);};
+  P.hline=(x1,x2,y,col,lw)=>{P.cur.push(`q ${rgb(col)} RG ${lw||1} w ${x1} ${(P.H-y).toFixed(1)} m ${x2} ${(P.H-y).toFixed(1)} l S Q`);};
+  P.rect=(x,y,w,h,fill,stroke)=>{if(fill)P.cur.push(`${rgb(fill)} rg ${x} ${(P.H-y-h).toFixed(1)} ${w} ${h.toFixed(1)} re f`);if(stroke)P.cur.push(`${rgb(stroke)} RG 0.8 w ${x} ${(P.H-y-h).toFixed(1)} ${w} ${h.toFixed(1)} re S`);};
+  P.wrap=(s,sz,b,w)=>{const out=[];let line='';for(const word of clean(s).split(' ')){const t=line?line+' '+word:word;if(tw(t,sz,b)<=w||!line)line=t;else{out.push(line);line=word;}}if(line)out.push(line);return out.length?out:[''];};
+  P.need=h=>{if(P.y+h>P.H-P.M-20){P.page();if(P.onNew)P.onNew();}};
+  P.build=()=>{const objs=[],add=s=>{objs.push(s);return objs.length;};
+   add('<< /Type /Catalog /Pages 2 0 R >>');add('');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');add('<< /Type /Font /Subtype /Type1 /BaseFont /ZapfDingbats >>');add('<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>');
+   const kids=[];let FT=clean(P.foot||'');while(FT.length>10&&tw(FT,8,false)>P.W-2*P.M-80)FT=FT.slice(0,-2);if(FT!==clean(P.foot||''))FT+='...';P.pages.forEach((ops,i)=>{const n=P.pages.length,ft=`BT /F1 8 Tf ${rgb('#6B7280')} rg ${P.M} 26 Td (${enc(FT)}) Tj ET BT /F1 8 Tf ${(P.W-P.M-60)} 26 Td (${enc('Page '+(i+1)+' of '+n)}) Tj ET`;
+    const body=ops.join('\n')+'\n'+ft;const c=add(`<< /Length ${body.length} >>\nstream\n${body}\nendstream`);kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${P.W} ${P.H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents ${c} 0 R >>`));});
+   objs[1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
+   let out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const off=[];objs.forEach((o,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`;});
+   const x=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
+   const b=new Uint8Array(out.length);for(let i=0;i<out.length;i++)b[i]=out.charCodeAt(i)&255;return b;};
+  return P;}
+
+ /* ---------- the course, as school days in order ---------- */
+ const tabsOrder=()=>{const T=window.EDTABS;if(Array.isArray(T)&&T.length){const seen=new Set(),L=[];T.forEach(t=>t.ids.forEach(w=>{const u=UNITS.find(x=>x.wk===w);if(u&&!seen.has(u)){seen.add(u);L.push(u);}}));UNITS.forEach(u=>{if(!seen.has(u)&&u.days&&u.days.length&&!L.includes(u))L.push(u);});return L;}return UNITS.slice();};
+ const allDays=()=>{const L=[];tabsOrder().forEach(u=>u.days.forEach((x,k)=>L.push({u,d:k+1})));return L;};
+ const weeks=()=>{const A=allDays(),W=[];for(let i=0;i<A.length;i+=5)W.push(A.slice(i,i+5));return W;};
+ const weekOf=(id,d)=>{const W=weeks();return Math.max(0,W.findIndex(w=>w.some(x=>x.u.id===id&&x.d===d)));};
+ const course=()=>{const h=D.querySelector('.wrap > header h1');return clean(h?h.textContent:D.title||'Engineering');};
+ const fmtWhen=t=>t?new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+ const SEL={used:'The tool I used the most',best:'The tool that helped me the most',least:'The tool that helped me the least',min:'Time I studied outside class',conf:'How ready I felt for the test',help:'One topic I still want help with'};
+
+ /* ---------- what each day's card shows (the same fields as the card on screen) ---------- */
+ function dayInfo(u,d){const x=u.days[d-1]||{},k=`w${u.wk}d${d}`,dq=(u.qs||[]).filter(q=>q.d===d);
+  const R={head:`${clean(u.dn?u.dn(d):d)} · ${clean(x.t||'')}`,unit:clean(u.title||u.name||''),fields:[],chips:[],lines:[],list:null,done:false,status:'Not started',cap:''};
+  if(dq.length){const n=dq.filter(q=>S.q[q.id]&&S.q[q.id].done).length,fb=S.fb&&S.fb[k],fin=n===dq.length&&fb!==undefined;let best=null;try{best=bestOf(u,d);}catch(e){}
+   const t=(S.tm&&S.tm[k])||{};R.done=fin;R.status=fin?'Complete':n?`${n} of ${dq.length} answered`:'Not started';
+   const auto=fin&&dq.every(q=>S.q[q.id]&&S.q[q.id].rl);
+   R.fields.push(['Time on task',t.s?fmtT(t.a):'—']);
+   if(fin&&!auto){const cnt={ok:0,mid:0,rev:0};dq.forEach(q=>{const c=qSt(S.q[q.id]||{});if(cnt[c]!=null)cnt[c]++;});
+    R.fields.push(['Score',cnt.mid||cnt.rev?Math.round(100*cnt.ok/dq.length)+'%':'100%']);
+    let sc=false;try{sc=scoreDay(u,d);}catch(e){}
+    if(sc){R.fields.push(['Correct',`${dayRight(u,d)} of ${dq.length}`]);if(best!==null)R.fields.push(['Best score',Math.max(best,dayPct(u,d))+'%']);}
+    else{const tr=tries(k);R.fields.push(['Attempts to get 100%',`${tr} ${tr===1?'(first try)':'attempts'}`]);}
+    R.fields.push(['Code',codeText(u,d),'code']);
+    try{R.chips=dayView(u,d).map(v=>({n:v.pos,st:qSt(S.q[v.id]||{})}));}catch(e){}
+    R.lines.push(['Feedback',fb||'']);R.cap='Finished '+lastDone(dq)+'.';}
+   else if(auto){R.fields.push(['Score','—']);R.lines.push(['Note','Marked complete when your teacher opened the next part.']);}
+   else{R.fields.push(['Score',best!==null?'best '+best+'%':'—']);R.cap=`Not complete yet: ${dq.length-n} question${dq.length-n===1?'':'s'} left.`;}
+   return R;}
+  let cy=null;try{cy=ckDay(u,d);}catch(e){}
+  if(cy){R.done=cy.n===cy.of;R.status=R.done?'Complete':cy.n?`${cy.n} of ${cy.of}`:'Not started';
+   const ex=/^Exam (\d)/.exec(u.title||'');
+   if(ex&&/Test day|Feedback/.test(x.t||'')){R.fields.push(['Answered',`${cy.n} of ${cy.of}`]);Object.keys(SEL).forEach(f=>{const v=S.pj&&S.pj[`ex${ex[1]}_${f}`];R.lines.push([SEL[f],v||'—']);});R.cap=R.done?'':'Not complete yet: fill in every box.';return R;}
+   const day=(typeof PJDAY!=='undefined'&&PJDAY[u.wk]&&PJDAY[u.wk][d-1])||null;
+   if(day&&day.ck){const c=day.ck.filter(z=>S.chk&&S.chk[z[0]]).length,nb=((S.notes&&S.notes[`p${u.wk}-nb${d}-0`])||'').trim();
+    R.head=`Day ${d} · ${clean(x.t||'')}`;R.fields.push(['Steps done',`${c} of ${day.ck.length}`]);
+    try{const ci=typeof pjTxt==='function'?pjTxt(`pci${u.wk}_${d}`):'',wd=typeof pjTxt==='function'?pjTxt(`pcw${u.wk}_${d}`):'';R.fields.push(['Code',hash4(JSON.stringify([S.name,u.wk,d,c,nb.length,ci,wd]))+'-'+u.wk+d,'code']);}catch(e){}
+    R.list=day.ck.map(z=>[!!(S.chk&&S.chk[z[0]]),clean(z[1])]);
+    if(!(typeof PJLAX!=='undefined'&&PJLAX.includes(u.wk)))R.lines.push(['Response',nb||'—']);
+    return R;}
+   try{const L=typeof tckItems==='function'?tckItems(u,d):null;if(L&&L.length){const r=(S.tck||{})[`tc${u.wk}d${d}`]||{c:[]};R.fields.push(['Designs done',`${cy.n} of ${cy.of}`]);R.list=L.map((t,i)=>[!!r.c[i],clean(typeof t==='string'?t:(t.t||t.n||t[0]||'Design '+(i+1)))]);if(r.e)R.cap='Finished '+fmtWhen(r.e)+'.';}}catch(e){}
+   if(S.tmk&&S.tmk[k])R.lines.push(['Note','Marked complete by your teacher.']);
+   return R;}
+  R.status='Nothing to hand in';R.cap='This day has no card to hand in.';return R;}
+
+ /* ---------- draw one card, looking like the one on screen ---------- */
+ const C={purple:'#6D28D9',cream:'#FFFDF6',ring:'#A7D3B9',green:'#1E8A4F',greenBg:'#DFF3E7',amber:'#B45309',amberBg:'#FEF3C7',red:'#B91C1C',redBg:'#FEE2E2',lbl:'#6B5C7E',ink:'#25173A',grey:'#9CA3AF'};
+ function drawCard(P,R,x,y,w,when,nm){const pad=16,iw=w-2*pad;let cy;const ops0=P.cur.length;
+  // layout first: header, two field rows, chips, list, lines, caption
+  const fields2=R.fields;const chipW=26,chipH=15,chipsPerRow=Math.max(1,Math.floor((iw+5)/(chipW+5)));
+  const listL=(R.list||[]).map(([ok,t])=>({ok,L:P.wrap(t,9.5,false,iw-22)}));
+  const lineL=R.lines.map(([k,v])=>({k,L:P.wrap(v,9.5,false,iw-tw(clean(k)+':  ',9.5,true))}));
+  const capL=R.cap?P.wrap(R.cap,9,false,iw):[];
+  let h=52+16+46+40+4;if(R.chips.length)h+=Math.ceil(R.chips.length/chipsPerRow)*(chipH+5)+6;
+  h+=listL.reduce((s,l)=>s+l.L.length*12+3,0)+(listL.length?8:0);h+=lineL.reduce((s,l)=>s+l.L.length*12.5+3,0);h+=capL.length*12+(capL.length?10:4);
+  // green ring and card
+  P.rr(x-5,y-5,w+10,h+10,24,R.done?C.ring:'#E5E7EB');P.rr(x,y,w,h,20,C.cream,C.purple,3);
+  // header
+  P.rr(x+1.5,y+1.5,w-3,50,18.5,C.purple,null,0,null,true);
+  let ht=R.head,hs=15;while(tw(ht,hs,true)>w-150&&hs>10.5)hs-=0.5;while(tw(ht,hs,true)>w-150&&ht.length>6)ht=ht.slice(0,-2);if(ht!==R.head)ht=ht.replace(/\s*\S*$/,'')+'...';
+  P.text(x+pad,y+23,ht,hs,true,'#FFFFFF');P.text(x+pad,y+40,R.unit.toUpperCase(),8.5,false,'#EDE9FE',0.8);
+  const st=R.done?'COMPLETE!':R.status.toUpperCase(),sw=tw(st,8.5,true)+st.length*0.8+16;
+  P.rr(x+w-pad-sw,y+15,sw,19,9.5,C.cream,R.done?C.green:'#9CA3AF',1.5);P.text(x+w-pad-sw+8,y+28,st,8.5,true,R.done?C.green:'#6B7280',0.8);
+  cy=y+52+16;
+  // row 1: name and date
+  const lab=(t,xx,yy)=>P.text(xx,yy,clean(t).toUpperCase(),7.5,true,C.lbl,0.8);
+  lab('Name',x+pad,cy);P.text(x+pad,cy+18,nm,14,true,C.ink);P.hline(x+pad,x+pad+200,cy+24,C.ink,1.6);
+  lab('Date and time',x+pad+250,cy);P.text(x+pad+250,cy+18,when,11.5,false,C.ink);cy+=46;
+  // row 2: the card's numbers
+  let fx=x+pad;const gap=16;fields2.forEach(([k,v,kind])=>{const isCode=kind==='code',vv=clean(v),vw=isCode?tw(vv,1,false)*0+vv.length*8.4+20:Math.max(tw(vv,12,true),tw(clean(k).toUpperCase(),7.5,true)+clean(k).length*0.8)+4;
+   if(fx+vw>x+w-pad){cy+=44;fx=x+pad;}lab(k,fx,cy);
+   if(isCode){P.rr(fx,cy+5,vw,22,10,null,C.purple,1.4,'3 2');P.text(fx+10,cy+20.5,vv,12,true,C.ink,1.2,'F4');}else P.text(fx,cy+20,vv,12,true,C.ink);
+   fx+=vw+gap;});cy+=40;
+  // chips
+  if(R.chips.length){R.chips.forEach((c,i)=>{const col=i%chipsPerRow,row=Math.floor(i/chipsPerRow),cx=x+pad+col*(chipW+5),yy=cy+row*(chipH+5);const S2=c.st==='ok'?[C.greenBg,C.green]:c.st==='mid'?[C.amberBg,C.amber]:c.st==='rev'?[C.redBg,C.red]:['#F3F4F6','#9CA3AF'];
+    P.rr(cx,yy,chipW,chipH,4,S2[0],S2[1],0.9);P.text(cx+4,yy+10.8,String(c.n),7.5,true,S2[1]);if(c.st==='ok')P.check(cx+chipW-10,yy+10.5,6.5,S2[1]);});cy+=Math.ceil(R.chips.length/chipsPerRow)*(chipH+5)+6;}
+  // checklist
+  if(listL.length){listL.forEach(l=>{P.rr(x+pad,cy+1,10,10,2,l.ok?C.greenBg:'#FFFFFF',l.ok?C.green:'#9CA3AF',0.9);if(l.ok)P.check(x+pad+1.6,cy+9.6,7.5,C.green);l.L.forEach((t,j)=>P.text(x+pad+18,cy+9.5+j*12,t,9.5,false,C.ink));cy+=l.L.length*12+3;});cy+=8;}
+  // feedback / response lines
+  lineL.forEach(l=>{const kw=tw(clean(l.k)+':  ',9.5,true);P.text(x+pad,cy+9.5,clean(l.k)+':',9.5,true,C.ink);l.L.forEach((t,j)=>P.text(x+pad+kw,cy+9.5+j*12.5,t,9.5,false,C.lbl));cy+=l.L.length*12.5+3;});
+  capL.forEach((t,j)=>P.text(x+pad,cy+12+j*12,t,9,false,C.lbl));
+  return h+10;}
+
+ /* ---------- the PDF ---------- */
+ function makePDF(key){const A=allDays(),all=key==='all',one=all?null:A.find(x=>x.u.wk+':'+x.d===key),list=all?A:(one?[one]:[]);const P=Doc(),M=P.M,CW=P.W-2*M;
+  const nm=clean(S.name||'')||'(no name yet)',when=clean(new Date().toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}));
+  const info=list.map(x=>dayInfo(x.u,x.d));
+  P.foot=`${course()} · ${nm} · ${all?'All my work so far':info[0]?info[0].head:''} · made ${when}`;
+  P.page();P.text(M,M,course(),11,true,'#5B21B6',0.4);P.text(P.W-M-tw('Completion card'+(all?'s':''),9,false),M,'Completion card'+(all?'s':''),9,false,'#6B7280');P.y=M+22;
+  info.forEach(R=>{const start=P.cur.length,y0=P.y;let h=drawCard(P,R,M+6,P.y+6,CW-12,when,nm);
+   if(P.y+h>P.H-P.M-24&&P.y>M+30){P.cur.splice(start);P.page();P.y=M;h=drawCard(P,R,M+6,P.y+6,CW-12,when,nm);}P.y+=h+18;});
+  if(!info.length)P.text(M,P.y+14,'Nothing to show for this day.',11,false,'#4B5563');
+  return P.build();}
+
+ async function deliver(key,btn){const bytes=makePDF(key),nm=clean(S.name||'').replace(/[^A-Za-z0-9 ]+/g,'').trim().replace(/\s+/g,'-')||'student';
+  const fn=`${course().replace(/[^A-Za-z0-9 ]+/g,'').trim().replace(/\s+/g,'-')}-${nm}-${key==='all'?'all-work':(()=>{const x=allDays().find(x=>x.u.wk+':'+x.d===key);return x?'lesson-'+clean(x.u.dn(x.d)).replace(/[^A-Za-z0-9.]+/g,'-'):'day';})()}.pdf`;
+  const blob=new Blob([bytes],{type:'application/pdf'});let file=null;try{file=new File([blob],fn,{type:'application/pdf'});}catch(e){}
+  const say=t=>{if(btn){const o=btn.dataset.lbl||btn.textContent;btn.dataset.lbl=o;btn.textContent=t;setTimeout(()=>{btn.textContent=o;},2600);}};
+  if(file&&navigator.canShare&&matchMedia('(pointer:coarse)').matches){try{if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:fn});say('✓ Shared');return;}}catch(e){if(e&&e.name==='AbortError')return;}}
+  const url=URL.createObjectURL(blob),a=D.createElement('a');a.href=url;a.download=fn;D.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);say('✓ PDF saved');}
+ window.EDPDF={make:makePDF,deliver,weeks};
+
+ /* ---------- buttons ---------- */
+ const css=D.createElement('style');css.textContent=`.pdfrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px}.pdfrow .btn{display:inline-flex;align-items:center;gap:6px}.pdfrow small{opacity:.7}
+.pdfpanel{margin:14px 0;padding:14px 16px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--accent,#7C3AED) 35%,transparent);background:color-mix(in srgb,var(--accent,#7C3AED) 6%,transparent)}
+.pdfpanel h3{margin:0 0 6px}.pdfpanel .pdfgo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.pdfpanel select,.pdfpanel input{font:inherit;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line,#d6d3e8);background:var(--paper,#fff);color:inherit;min-height:42px}`;D.head.appendChild(css);
+ const btnHTML=(key,sub)=>`<div class="pdfrow"><button type="button" class="btn" data-pdfday="${key}">📄 Save as PDF for Canvas</button><small>${sub}</small></div>`;
+ function inject(){const sh=D.getElementById('sheet');if(!sh)return;
+  if(S.page==='progress'){if(sh.querySelector('.pdfpanel'))return;const host=sh.querySelector('.pgtop')||sh.querySelector('h2');if(!host)return;const W=weeks(),curK=(UNITS.find(x=>x.id===S.tab)||{}).wk+':'+(+S.day||1);
+   const opts=W.map((w,i)=>`<optgroup label="Week ${i+1}">${w.map(x=>{const k=x.u.wk+':'+x.d;return `<option value="${k}"${k===curK?' selected':''}>${esc(clean(x.u.dn(x.d)))} · ${esc(clean(x.u.days[x.d-1].t||''))}</option>`;}).join('')}</optgroup>`).join('')+`<option value="all">All my work so far (one file)</option>`;
+   const p=D.createElement('section');p.className='pdfpanel';p.innerHTML=`<h3>📄 Hand in a PDF on Canvas</h3><p class="cap">Makes a PDF of one day’s completion card: score, completion code, check-in and feedback. Upload it to that day’s Canvas assignment. Screenshots still work too.</p><div class="pdfgo"><input type="text" class="nameIn" placeholder="Your name" value="${esc(S.name||'')}" aria-label="Your name" autocomplete="name"><select data-pdfsel aria-label="Which day">${opts}</select><button type="button" class="btn" data-pdfgo>📄 Make the PDF</button></div>`;
+   host.insertAdjacentElement('afterend',p);return;}
+  if(S.page)return;const u=UNITS.find(x=>x.id===S.tab);if(!u)return;const d=+S.day||1,key=u.wk+':'+d,sub=`${clean(u.dn(d))}: today’s card as one PDF`;
+  [sh.querySelector('#subcard'),...sh.querySelectorAll('.pjci'),...sh.querySelectorAll('[data-excard]')].forEach(el=>{if(!el)return;const nx=el.nextElementSibling;if(nx&&nx.classList&&nx.classList.contains('pdfrow'))return;el.insertAdjacentHTML('afterend',btnHTML(key,sub));});}
+ D.addEventListener('click',e=>{const b=e.target.closest('[data-pdfday]');if(b){e.preventDefault();if(!clean(S.name||'')){const n=prompt('Type your name for the PDF:');if(n&&n.trim()){S.name=n.trim();try{save();}catch(x){}}else return;}deliver(b.dataset.pdfday,b);return;}
+  const g=e.target.closest('[data-pdfgo]');if(g){e.preventDefault();const p=g.closest('.pdfpanel'),v=p.querySelector('[data-pdfsel]').value,ni=p.querySelector('.nameIn');if(ni&&ni.value.trim()&&ni.value.trim()!==S.name){S.name=ni.value.trim();try{save();}catch(x){}}
+   if(!clean(S.name||'')){ni&&ni.focus();return;}deliver(v,g);}});
+ D.addEventListener('input',e=>{const i=e.target.closest&&e.target.closest('.pdfpanel .nameIn');if(i){S.name=i.value;try{save();}catch(x){}}});
+ const oR=window.render;window.render=function(){const r=oR.apply(this,arguments);try{inject();}catch(e){console.warn('PDF button:',e);}return r;};
+ // the completion card appears after the last answer, without a full page change
+ if(window.MutationObserver){let q=0;const sh=D.getElementById('sheet');if(sh)new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;try{inject();}catch(e){}},150);}).observe(sh,{childList:true,subtree:true});}
+})();
 // every question the page can show, after all the course changes above
 ALL.length=0;UNITS.forEach(u=>ALL.push(...u.qs));
 render();
@@ -17965,7 +18153,7 @@ html,body{overflow-x:clip}
 @media (display-mode:fullscreen){#edfsb{display:none!important}}</style>
 <script id="mva-polish-js">/* MVA POLISH: the class badge beside the class name (FTC: inside its own frame, with the same look) */
 (function(){var D=document,W=window,ED=W.ED||'basic';
-var F={basic:'basic-icon-192.png?v=4',aero:'aerospace-icon-192.png?v=4',adv:'advanced-icon-192.png?v=4',ftc:'ftc-icon-192.png?v=4',hon:'mva2-icon-192.png?v=11',ele:'mva2-icon-192.png?v=11'};
+var F={basic:'basic-icon-192.png?v=4',aero:'aerospace-icon-192.png?v=4',adv:'advanced-icon-192.png?v=4',ftc:'ftc-icon-192.png?v=4',hon:'mva2-icon-192.png?v=12',ele:'mva2-icon-192.png?v=12'};
 var src=F[ED]||F.basic,CSS="/* MVA POLISH: the Teacher home's look inside every class. The frame around the lessons gets the home page's cards, glow and motion;\n   inside the lesson panel the accent is school purple (light) or gold (dark). Lesson text itself stays plain and easy to read.\n   Each section tab keeps its small colored dot, so the units are still easy to tell apart. */\nhtml:root{--mvu:#6D28D9;--mvu-soft:color-mix(in srgb,#6D28D9 12%,var(--paper));--mvu-ink:#FFFDF6;--mvshadow:0 14px 38px rgba(59,7,100,.10)}\nhtml:root[data-theme=\"dark\"]{--mvu:#F4B92A;--mvu-soft:color-mix(in srgb,#F4B92A 14%,var(--paper));--mvu-ink:#1B0F2B;--mvshadow:0 14px 38px rgba(0,0,0,.45)}\n@media (prefers-color-scheme:dark){html:root:not([data-theme=\"light\"]){--mvu:#F4B92A;--mvu-soft:color-mix(in srgb,#F4B92A 14%,var(--paper));--mvu-ink:#1B0F2B;--mvshadow:0 14px 38px rgba(0,0,0,.45)}}\n@keyframes mvIn{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}\n@keyframes mvSpin{to{transform:rotate(360deg)}}\n@keyframes mvShine{to{background-position:200% 0}}\n\n/* soft purple and gold glows behind the page (still, so scrolling stays smooth) */\nhtml body::before{content:\"\";position:fixed;inset:0;z-index:0;pointer-events:none;\n background:radial-gradient(60vmax 60vmax at 0% 0%,rgba(109,40,217,.14),transparent 60%),radial-gradient(60vmax 60vmax at 100% 100%,rgba(244,185,42,.16),transparent 60%)}\n\n/* header: the class badge with a turning gold-and-purple ring, beside a shimmering class name */\n.mvlogo{position:relative;flex:none;width:58px;height:58px;margin-right:14px;align-self:center}\n.mvlogo::before{content:\"\";position:absolute;inset:-4px;border-radius:17px;background:conic-gradient(from 0deg,#6D28D9,#F4B92A,#8B5CF6,#FFE08A,#6D28D9);animation:mvSpin 7s linear infinite}\n.mvlogo::after{content:\"\";position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(closest-side,rgba(244,185,42,.32),transparent);z-index:-1}\n.mvlogo img{position:relative;z-index:1;display:block;width:100%;height:100%;border-radius:14px;box-shadow:0 8px 20px rgba(59,7,100,.3)}\n.hrow{align-items:center}\n.wrap>header .hrow h1,header .hrow h1{margin-right:auto;background:linear-gradient(90deg,#6D28D9,#B8860B,#6D28D9);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:mvShine 9s linear infinite}\nhtml:root[data-theme=\"dark\"] header .hrow h1{background-image:linear-gradient(90deg,#C4B5FD,#F4B92A,#C4B5FD)}\n@media (prefers-color-scheme:dark){html:root:not([data-theme=\"light\"]) header .hrow h1{background-image:linear-gradient(90deg,#C4B5FD,#F4B92A,#C4B5FD)}}\n@media (max-width:600px){.mvlogo{width:46px;height:46px;margin-right:10px}.mvlogo::before{border-radius:14px}.mvlogo img{border-radius:11px}\n /* mvfit: the class name fits beside the badge on phones */\n header .hrow h1{font-size:clamp(1.35rem,6.2vw,2rem)!important;line-height:1.1!important;flex:1 1 0;min-width:0}}\n\n/* header buttons: see-through pills that lift when touched */\nheader .themebtn,header .hbtn{border:2px solid var(--line)!important;background:color-mix(in srgb,var(--paper) 72%,transparent)!important;border-radius:99px!important;font-weight:600!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}\nheader .themebtn:hover,header .hbtn:hover{transform:translateY(-1px);border-color:var(--mvu)!important;box-shadow:0 6px 16px rgba(59,7,100,.12)}\nheader .themebtn[aria-pressed=\"true\"],header .hbtn[aria-pressed=\"true\"]{border-color:var(--mvu)!important;background:var(--mvu-soft)!important}\n#themeBtn{background:linear-gradient(135deg,#7C3AED,#3B0764)!important;border-color:#4C1D95!important;color:#FDE68A!important;box-shadow:0 6px 18px rgba(76,29,149,.28)}\n\n/* section tabs: one card with a purple-to-gold strip; the open tab in school colors, each tab keeps its unit dot */\n.secs{position:relative;border-radius:22px!important;border:2px solid var(--line)!important;box-shadow:var(--mvshadow)}\n.secs::before,.sheet::before{content:\"\";position:absolute;left:0;right:0;top:0;height:5px;border-radius:22px 20px 0 0;background:linear-gradient(90deg,#6D28D9,#F4B92A);pointer-events:none}\n.secs{padding-top:12px!important}\n.sec[aria-selected=\"true\"]{border-color:var(--mvu)!important;background:var(--mvu-soft)!important;box-shadow:0 3px 0 var(--mvu)!important}\n.wk[aria-selected=\"true\"]{border-color:var(--mvu)!important;box-shadow:0 3px 0 var(--mvu)!important;background:var(--mvu-soft)!important}\n.sec,.wk{transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s ease}\n.sec:not(.rl-lock):hover,.wk:hover{transform:translateY(-2px)}\n\n/* the lesson panel: a home-page card; everything inside takes the school accent */\n.sheet{position:relative;--u:var(--mvu)!important;border:2px solid var(--line)!important;border-top-width:2px!important;border-radius:24px!important;box-shadow:var(--mvshadow)}\n.sheet{padding-top:max(26px,clamp(18px,4vw,34px))!important}\n.crumb b{color:var(--mvu)!important}\n.vbtn[aria-selected=\"true\"],.viewnav button[aria-selected=\"true\"]{background:linear-gradient(135deg,#7C3AED,#3B0764)!important;border-color:#4C1D95!important;color:#FDE68A!important;box-shadow:0 6px 16px rgba(76,29,149,.25)}\n.vbtn[aria-selected=\"true\"] small,.viewnav button[aria-selected=\"true\"] small{color:#FDE68A!important}\nhtml:root[data-theme=\"dark\"] .vbtn[aria-selected=\"true\"],html:root[data-theme=\"dark\"] .viewnav button[aria-selected=\"true\"]{background:linear-gradient(135deg,#FFD45C,#D99A0B)!important;border-color:#B8860B!important;color:#1B0F2B!important}\nhtml:root[data-theme=\"dark\"] .vbtn[aria-selected=\"true\"] small,html:root[data-theme=\"dark\"] .viewnav button[aria-selected=\"true\"] small{color:#1B0F2B!important}\n.dtab{transition:transform .25s cubic-bezier(.2,.8,.2,1)}.dtab:hover{transform:translateY(-2px)}\n/* FTC's lesson chips sit outside its lesson panel: same school accent */\n.lt{--u:var(--mvu)!important;transition:transform .25s cubic-bezier(.2,.8,.2,1)}.lt:hover{transform:translateY(-2px)}\n\n/* the Formulas and Calculator buttons and the next-lesson buttons in school colors */\n#fmBtn,#calcBtn{border-color:var(--mvu)!important;box-shadow:0 6px 16px rgba(59,7,100,.18)!important}\n\n/* slide in when a class opens */\nhtml:not(.edload) .wrap>header{animation:mvIn .7s cubic-bezier(.2,.8,.2,1) both}\nhtml:not(.edload) .wrap>.secs{animation:mvIn .8s cubic-bezier(.2,.8,.2,1) .08s both}\nhtml:not(.edload) .wrap>.sheet{animation:mvIn .9s cubic-bezier(.2,.8,.2,1) .16s both}\n@media (prefers-reduced-motion:reduce){.mvlogo::before,header .hrow h1{animation:none!important}}\n\nhtml body::before{display:none}\n/* inside FTC: its unit cards and lesson panel; the old Teacher notes button is replaced by Home and Teacher mode in the course bar */\n.sheet{border-top-width:2px!important}\n#tnBtnF{display:none!important}\n";
 function put(doc){var h1=doc.querySelector('header .hrow h1');if(!h1)return false;
  if(!doc.querySelector('.mvlogo')){var s=doc.createElement('span');s.className='mvlogo';s.setAttribute('aria-hidden','true');s.innerHTML='<img alt="" src="'+src+'">';h1.parentNode.insertBefore(s,h1)}return true}
