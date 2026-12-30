@@ -5,11 +5,7 @@
   "id": "./ftc.html",
   "start_url": "./ftc.html",
   "scope": "./ftc.html",
-  "display": "standalone",
-  "display_override": [
-    "fullscreen",
-    "standalone"
-  ],
+  "display": "fullscreen",
   "orientation": "any",
   "background_color": "#1A0833",
   "theme_color": "#2A0F4A",

@@ -5,11 +5,7 @@
   "id": "./advanced.html",
   "start_url": "./advanced.html",
   "scope": "./advanced.html",
-  "display": "standalone",
-  "display_override": [
-    "fullscreen",
-    "standalone"
-  ],
+  "display": "fullscreen",
   "orientation": "any",
   "background_color": "#1A0833",
   "theme_color": "#2A0F4A",

@@ -184,7 +184,7 @@ bars.forEach(function(bar){
 sync();});})();</script>
 <script>/* Full screen: a button in the header, right after Dark mode (FTC: in FTC's own header). It shows only where the browser allows full screen.
    In full screen the page keeps scrolling normally, and the page fades in gently when it switches. */
-(function(){var D=document,R=D.documentElement;
+(function(){var D=document,R=D.documentElement,W=window;
 var fsEl=function(){return D.fullscreenElement||D.webkitFullscreenElement};
 var can=function(){return !!(R.requestFullscreen||R.webkitRequestFullscreen)&&!!(D.fullscreenEnabled||D.webkitFullscreenEnabled)};
 var ICON_IN='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
@@ -204,6 +204,9 @@ D.addEventListener('DOMContentLoaded',function(){if(!can())return;
   +'@media (prefers-reduced-motion:reduce){html.edfs-anim body{animation:none}}html.edcad-open #edfsb{display:none}@media print{#edfsb{display:none}}';
  D.head.appendChild(st);
  var ch=function(){paint();fade()};D.addEventListener('fullscreenchange',ch);D.addEventListener('webkitfullscreenchange',ch);
+ /* Like the farm app: the installed app already fills the screen, so no Full screen button there */
+ var mm=function(q){return !!(W.matchMedia&&W.matchMedia(q).matches)};
+ if(mm('(display-mode: standalone)')||(mm('(display-mode: fullscreen)')&&!fsEl()))return;
  /* the engineering courses: right after Dark mode in the header */
  var hb=D.querySelector('header .hbtns');
  if(hb&&!window.EDEXT){var th=D.getElementById('themeBtn');var b=make(D,'themebtn');if(th&&th.parentNode===hb)hb.insertBefore(b,th.nextSibling);else hb.appendChild(b);return}

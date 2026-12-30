@@ -5,11 +5,7 @@
   "id": "./aerospace.html",
   "start_url": "./aerospace.html",
   "scope": "./aerospace.html",
-  "display": "standalone",
-  "display_override": [
-    "fullscreen",
-    "standalone"
-  ],
+  "display": "fullscreen",
   "orientation": "any",
   "background_color": "#1A0833",
   "theme_color": "#2A0F4A",
