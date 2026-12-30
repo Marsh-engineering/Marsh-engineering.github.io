@@ -20861,21 +20861,24 @@ const CAREMSG='It sounds like you might be going through something hard. Please 
 const BAD=/\b(fuck\w*|shit\w*|bitch\w*|porn\w*|nude\w*|sex\w*)\b/i;
 
 // ---------- the model ----------
-let eng=null,busy=false,stopFlag=false,loadP=null;
+let eng=null,busy=false,stopFlag=false,loadP=null,tried='';
+// a model that downloaded but would not start: delete it so it does not take up space
+async function drop(id){if(!id)return;try{const lib=await import(TUTOR.lib);if(lib.deleteModelAllInfoInCache)await lib.deleteModelAllInfoInCache(id);}catch(e){}}
 const gpuOK=async()=>{if(!('gpu' in navigator))return {ok:false,why:'This browser does not have WebGPU, which the tutor needs. Use Chrome or Edge on a laptop or Chromebook, or Safari on an iPad with iPadOS 26 or newer.'};
  try{const a=await navigator.gpu.requestAdapter();if(!a)return {ok:false,why:'This device’s graphics chip is not available to the browser, so the tutor cannot run here.'};return {ok:true,f16:a.features&&a.features.has('shader-f16')};}catch(e){return {ok:false,why:'WebGPU is turned off on this device.'};}};
-async function load(m){
- if(window.EDTUTOR_MOCK){eng=window.EDTUTOR_MOCK;return eng;}
+const GPUERR=/VK_|vulkan|pipeline|shader|GPUDevice|device (?:was )?lost|webgpu|out of memory|OOM|Dawn/i;
+async function load(m,f32){
+ if(window.EDTUTOR_MOCK){if(window.EDTUTOR_MOCK.failF16&&!f32)throw new Error('VK_ERROR_UNKNOWN while initializing compute pipeline (mock)');eng=window.EDTUTOR_MOCK;store.set({model:m.id,ok:1,f32:f32?1:0});return eng;}
  if(loadP)return loadP;
  loadP=(async()=>{const g=await gpuOK();if(!g.ok)throw new Error(g.why);
   const lib=await import(TUTOR.lib).catch(()=>{throw new Error('Could not load the tutor program. You need internet the first time (a school filter may also block cdn.jsdelivr.net).');});
-  const id=m.id+(g.f16?'-q4f16_1-MLC':'-q4f32_1-MLC');
+  const id=m.id+(g.f16&&!f32?'-q4f16_1-MLC':'-q4f32_1-MLC');tried=id;
   try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();}catch(e){}
   const opts={initProgressCallback:r=>prog(r.progress,r.text)};
   try{const w=new Worker(URL.createObjectURL(new Blob([`import {WebWorkerMLCEngineHandler} from '${TUTOR.lib}';const h=new WebWorkerMLCEngineHandler();self.onmessage=m=>h.onmessage(m);`],{type:'text/javascript'})),{type:'module'});
    eng=await lib.CreateWebWorkerMLCEngine(w,id,opts);}
   catch(e){eng=await lib.CreateMLCEngine(id,opts);} // no worker: run on the page
-  store.set({model:m.id,full:id,ok:1});return eng;})();
+  store.set({model:m.id,full:id,ok:1,f32:f32?1:0});return eng;})();
  try{return await loadP;}catch(e){loadP=null;throw e;}}
 async function forget(){const s=store.get();try{const lib=await import(TUTOR.lib);if(s.full&&lib.deleteModelAllInfoInCache)await lib.deleteModelAllInfoInCache(s.full);}catch(e){}
  try{(await caches.keys()).filter(k=>/webllm/i.test(k)).forEach(k=>caches.delete(k));}catch(e){}
@@ -20951,20 +20954,28 @@ function ctxLine(){const c=cur();ctxEl.innerHTML=c?`📍 Helping with <b>${E(lab
 function paint(){ctxLine();const s=store.get();
  if(locked()){body.innerHTML=`<div class="lk">🔒<br><br>${LOCKMSG}</div>`;return;}
  if(!eng&&state!=='loading'){
-  if(s.ok&&state!=='error'){state='loading';paintLoading('Starting the tutor…','It is already saved on this device, so this takes a few seconds.');const m=TUTOR.models.find(x=>x.id===s.model)||TUTOR.models[0];load(m).then(()=>{state='ready';paint();}).catch(e=>{state='error';paintSetup(e.message);});return;}
+  if(s.ok&&state!=='error'){state='loading';paintLoading('Starting the tutor…','It is already saved on this device, so this takes a few seconds.');const m=TUTOR.models.find(x=>x.id===s.model)||TUTOR.models[0];load(m,!!s.f32).then(()=>{state='ready';paint();}).catch(e=>{state='error';eng=null;loadP=null;const msg=e&&e.message||String(e);if(GPUERR.test(msg)&&!s.f32){try{localStorage.removeItem(KEY);}catch(x){}paintSetup('The tutor would not start on this device’s graphics chip. The compatible version usually works. ('+msg.slice(0,120)+')',TUTOR.models.indexOf(m));}else paintSetup(msg);});return;}
   paintSetup();return;}
  if(state==='loading')return;
  paintChat();}
-function paintSetup(err){body.innerHTML=`<div class="setup"><h3>Meet your tutor</h3>
+function paintSetup(err,retry){body.innerHTML=`<div class="setup"><h3>Meet your tutor</h3>
  <p>The tutor is a small AI that runs <b>on this device</b>. Your questions never leave it, and it works without internet once it is downloaded.</p>
  <p>It reads the lesson you have open, explains it step by step, quizzes you, and gives hints on questions. It will not give answers to questions you have not tried, and it is off on practice exams and test days.</p>
  <div class="warn">⬇️ It is a <b>one-time download</b>, shared by every engineering class on this site. Use school Wi-Fi, and keep this page open until it finishes. It needs a newer laptop, Chromebook or iPad.</div>
- ${err?`<p class="warn" role="alert" style="margin-top:10px">⚠️ ${E(err)}</p>`:''}
+ ${err?`<p class="warn" role="alert" style="margin-top:10px">⚠️ ${E(err)}</p>`:''}${retry!=null?`<div class="pick"><button type="button" data-retry="${retry}"><b>🔁 Try the compatible version · about 1 GB</b><small>Works on more graphics chips. The copy that failed was already removed.</small></button></div><p style="font-size:.85rem;margin-top:8px">Or choose again:</p>`:''}
  <div class="pick">${TUTOR.models.map((m,i)=>`<button type="button" data-m="${i}"><b>${i?'🧠':'⚡'} ${m.name} · ${m.size}</b><small>${m.note}</small></button>`).join('')}</div>
  <p style="font-size:.78rem;opacity:.75">AI can make mistakes. Always check numbers with the 🖩 Calculator and the lesson.</p></div>`;
  body.querySelectorAll('[data-m]').forEach(b=>b.onclick=async()=>{const m=TUTOR.models[+b.dataset.m];const g=window.EDTUTOR_MOCK?{ok:true}:await gpuOK();if(!g.ok){paintSetup(g.why);return;}
   state='loading';paintLoading('Downloading the tutor ('+m.size+')…','This happens once. You can keep working in the lesson while it downloads.');
-  load(m).then(()=>{state='ready';log.push({r:'a',t:`Hi! I’m your ${COURSE} tutor. I can see the lesson you have open. Tap a button below or ask me anything about it.`});paint();}).catch(e=>{state='error';paintSetup(e.message||String(e));});});}
+  start(m,false);});
+ const r=body.querySelector('[data-retry]');if(r)r.onclick=()=>{const m=TUTOR.models[+r.dataset.retry];start(m,true);};}
+function start(m,f32){state='loading';paintLoading(f32?'Trying the compatible version…':'Downloading the tutor ('+m.size+')…',f32?'This version skips the graphics tricks your device had trouble with. It is a little bigger and a little slower.':'This happens once. You can keep working in the lesson while it downloads.');
+ load(m,f32).then(()=>{state='ready';log.push({r:'a',t:`Hi! I’m your ${COURSE} tutor. I can see the lesson you have open. Tap a button below or ask me anything about it.`});paint();})
+ .catch(e=>{state='error';const msg=e&&e.message||String(e),gpu=GPUERR.test(msg),bad=tried;eng=null;loadP=null;
+  if(gpu)drop(bad); // free the space the failed copy took
+  if(gpu&&!f32)paintSetup('Your device downloaded the tutor, but its graphics driver could not start it (this happens on some Android phones and older Chromebooks). The compatible version usually works. ('+msg.slice(0,120)+')',TUTOR.models.indexOf(m));
+  else if(gpu)paintSetup('This device’s graphics driver cannot run the tutor, even in the compatible version, so I removed the download to free the space. It should work on a newer laptop, Chromebook or iPad. ('+msg.slice(0,120)+')');
+  else paintSetup(msg);});}
 function paintLoading(h,p){body.innerHTML=`<div class="setup"><h3>${E(h)}</h3><p>${E(p)}</p><div class="bar"><i></i></div><div class="ptxt"></div></div>`;progEl=body.querySelector('.bar i');ptxtEl=body.querySelector('.ptxt');}
 function paintChat(){
  body.innerHTML=`<div class="tlog" role="log" aria-live="polite"></div>
