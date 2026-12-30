@@ -403,6 +403,11 @@ html{background:var(--bg,#EEF3F6)}
 #edsw.on{opacity:1}
 #edsw.off{opacity:0;pointer-events:none;transition:opacity 1.7s cubic-bezier(.45,0,.2,1) .25s}
 #edsw.instant,#edsw.instant .edsw-card{transition:none!important}
+/* LOCKED SPEEDS, part 2: the teacher home and the class badge keep their real speeds too. Without these they race on computers set to reduce motion. */
+.eh-bg::before,.eh-bg::after{animation-duration:22s!important}.eh-g{animation-duration:var(--d,60s)!important}.eh-s{animation-duration:var(--d,4s)!important}
+.eh-logo,.eh-logo::before{animation-duration:6s!important}.eh-logo::after{animation-duration:3.5s!important}.eh-h1{animation-duration:8s!important}.eh-ch .ph svg{animation-duration:14s!important}
+.eh-card,.eh-note{animation-duration:.7s!important}.eh-card.open .eh-links{animation-duration:.4s!important}
+.mvlogo::before{animation-duration:7s!important}.wrap>header .hrow h1,header .hrow h1{animation-duration:9s!important}
 .edsw-card{display:flex;flex-direction:column;align-items:center;gap:22px;opacity:0;transform:translate3d(0,22px,0) scale(.95);transition:opacity 1.2s cubic-bezier(.3,0,.2,1) .35s,transform 1.8s cubic-bezier(.16,.84,.24,1) .35s;will-change:opacity,transform}
 #edsw.on .edsw-card{opacity:1;transform:none}
 #edsw.off .edsw-card{opacity:0;transform:translate3d(0,-16px,0) scale(1.04);transition:opacity 1.1s cubic-bezier(.4,0,.6,1),transform 2s cubic-bezier(.3,0,.2,1)}
@@ -21183,19 +21188,75 @@ html.edtouch #daytabs.daytabs{display:flex!important;flex-wrap:nowrap;overflow-x
 html.edtouch #daytabs .dtab{flex:0 0 auto;min-width:116px;max-width:170px;scroll-snap-align:center}
 html.edphone #daytabs .dtab{min-width:96px}
 html.edtouch .crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* the reading bar */
-#edrbar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);z-index:60;display:flex;gap:4px;padding:5px;border-radius:18px;background:color-mix(in srgb,var(--paper,#fff) 94%,transparent);border:1.5px solid var(--line,#ddd);box-shadow:0 10px 30px -8px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .28s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 16px)}
-#edrbar.on{transform:translate(-50%,0)}
-#edrbar button{flex:0 0 auto;min-width:48px;height:46px;border:0;border-radius:13px;background:transparent;color:var(--ink,#1F2937);font:700 .78rem var(--f-body,system-ui);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;padding:0 8px}
-#edrbar button:active{background:color-mix(in srgb,var(--accent,#7C3AED) 14%,transparent)}
-#edrbar button .bi{font-size:1.15rem;line-height:1}#edrbar button small{font-size:.62rem;font-weight:700;opacity:.75}
-#edrbar button.main{background:var(--accent,#7C3AED);color:#fff}
-#edrbar button[disabled]{opacity:.3}
-html:not(.edtouch) #edrbar{display:none}
-html.edphone.edbaron #fmBtn,html.edphone.edbaron #calcBtn{opacity:0;pointer-events:none}
-html.edtouch.edbaron:not(.edphone) #fmBtn,html.edtouch.edbaron:not(.edphone) #calcBtn{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
-html.edtouch #fmBtn,html.edtouch #calcBtn{transition:opacity .2s,bottom .28s}
-@media print{#edrbar{display:none}}`;D.head.appendChild(css);
+/* LESSON TOOLS ORB: a gold-and-purple orb in the bottom corner. Tapping it opens the tools bar (Back, Menu, Formulas, Calculator, Questions, Next)
+   with flowing waves and a glowing edge. It replaces the floating Formulas and Calculator buttons on phones, tablets and computers. */
+html.edtools #fmBtn,html.edtools #calcBtn{visibility:hidden!important;pointer-events:none!important}
+#edtools{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:62;width:60px;height:60px;pointer-events:none;-webkit-tap-highlight-color:transparent}
+#edtools[hidden]{display:none}
+html:not(.edtools) #edtools,html.aero-open #edtools,html.edhome-open #edtools,html.edcad-open #edtools{display:none}
+/* the orb */
+#edtool{position:absolute;right:0;bottom:0;width:60px;height:60px;padding:0;border:0;border-radius:50%;cursor:pointer;pointer-events:auto;background:radial-gradient(circle at 50% 55%,#2A0F4A 0,#12021F 72%);isolation:isolate;touch-action:manipulation;transition:transform .45s cubic-bezier(.34,1.56,.64,1);z-index:2}
+#edtool:active{transform:scale(.9)}
+#edtool .o{position:absolute;inset:0;border-radius:50%;overflow:hidden;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+#edtool .o i{position:absolute;display:block;inset:-25%;will-change:transform}
+#edtool .o .b1{background:conic-gradient(from 0deg,#5B21B6,#8B5CF6,#F4B92A,#6D28D9,#E0A00F,#4C1D95,#5B21B6);border-radius:42% 58% 55% 45%/48% 42% 58% 52%;filter:blur(4px);opacity:1;animation:edtSpin 6s linear infinite}
+#edtool .o .b2{background:radial-gradient(circle at 30% 35%,#FFE08A 0,#F4B92A 22%,transparent 52%);border-radius:55% 45% 40% 60%/45% 60% 40% 55%;filter:blur(3px);opacity:.85;animation:edtSpin 4.2s linear infinite reverse,edtMorph 5s ease-in-out infinite alternate}
+#edtool .o .b3{background:radial-gradient(circle at 70% 70%,#A78BFA 0,#7C3AED 25%,transparent 55%);opacity:.8;border-radius:45% 55% 60% 40%/55% 45% 55% 45%;filter:blur(3px);animation:edtSpin 7.5s linear infinite,edtMorph 6.5s ease-in-out infinite alternate-reverse}
+#edtool .o .b4{inset:30%;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.75) 0,rgba(244,185,42,.35) 40%,transparent 72%);filter:blur(2px);mix-blend-mode:normal;animation:edtBreath 3.2s ease-in-out infinite}
+#edtool .gl{position:absolute;left:20%;top:8%;width:40%;height:24%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);pointer-events:none}
+#edtool .rim{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,224,138,.55),inset 0 -6px 12px rgba(18,2,31,.6),0 8px 22px rgba(59,7,100,.45);pointer-events:none}
+#edtool::before{content:"";position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(from 0deg,rgba(124,58,237,.7),rgba(244,185,42,.75),rgba(167,139,250,.7),rgba(255,224,138,.7),rgba(124,58,237,.7));filter:blur(9px);z-index:-1;animation:edtSpin 5s linear infinite,edtHalo 3.2s ease-in-out infinite alternate}
+#edtool .ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#FFFDF6;pointer-events:none}
+#edtool .ic svg{position:absolute;filter:drop-shadow(0 1px 3px rgba(18,2,31,.8));transition:opacity .3s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+#edtool .ic .x{opacity:0;transform:rotate(-90deg) scale(.4)}
+#edtools.open #edtool .ic .x{opacity:1;transform:none}
+#edtools.open #edtool .ic .sp{opacity:0;transform:rotate(90deg) scale(.4)}
+#edtools.open #edtool .o .b1{animation-duration:2.6s}
+#edtools.open #edtool{transform:scale(.92)}
+#edtools.open #edtool:active{transform:scale(.84)}
+/* the bar: grows out of the orb toward the left */
+#edrbar{position:absolute;right:0;bottom:0;height:60px;width:min(560px,calc(100vw - 2*max(14px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))));display:block;padding:0;margin:0;border:0;border-radius:30px;background:transparent;box-shadow:none;transform:none;max-width:none;pointer-events:none;
+ clip-path:inset(0 0 0 calc(100% - 60px) round 30px);opacity:0;transition:clip-path .6s cubic-bezier(.22,1,.36,1),opacity .25s ease .3s;z-index:1}
+html.edlite #edrbar{background:transparent!important}
+#edtools.open #edrbar{clip-path:inset(-26px -26px -26px -26px round 56px);opacity:1;pointer-events:auto;transition:clip-path .65s cubic-bezier(.22,1,.36,1),opacity .15s ease}
+#edrbar .eg{position:absolute;inset:-3px;border-radius:33px;overflow:hidden;filter:blur(12px);opacity:.75;pointer-events:none}
+#edrbar .er{position:absolute;inset:0;border-radius:30px;overflow:hidden;pointer-events:none}
+#edrbar .eg i,#edrbar .er i{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;margin-left:-75%;transform:translateY(-50%);display:block}
+#edrbar .eg i>b,#edrbar .er i>b{position:absolute;inset:0;display:block;background:conic-gradient(from 0deg,#6D28D9,#F4B92A,#A78BFA,#FFE08A,#7C3AED,#F4B92A,#6D28D9);animation:edtSpin 4s linear infinite}
+#edrbar .ebg{position:absolute;inset:2px;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#2A0F4A,#160428);pointer-events:none}
+#edrbar .ebg svg{position:absolute;left:0;bottom:-4px;width:200%;height:100%;display:block;will-change:transform}
+#edrbar .ebg .w1{animation:edtWave 7s linear infinite;opacity:.55}
+#edrbar .ebg .w2{animation:edtWave 11s linear infinite reverse;opacity:.45}
+#edrbar .ebg .w3{animation:edtWave 5s linear infinite;opacity:.35}
+#edrbar .ebg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 45%)}
+#edrbar .eb{position:relative;display:flex;align-items:center;height:100%;gap:2px;padding:0 66px 0 8px}
+#edrbar button{flex:1 1 0;min-width:0;height:48px;padding:0 2px;border:0;border-radius:24px;background:transparent;color:#FFFDF6;font:700 .64rem/1 var(--f-display,system-ui);letter-spacing:.01em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;touch-action:manipulation;
+ opacity:0;transform:translateX(18px) scale(.85);transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.56,.64,1),background-color .2s,color .2s}
+#edtools.open #edrbar button{opacity:1;transform:none}
+#edtools.open #edrbar button:nth-last-child(1){transition-delay:.08s,.08s,0s,0s}#edtools.open #edrbar button:nth-last-child(2){transition-delay:.12s,.12s,0s,0s}
+#edtools.open #edrbar button:nth-last-child(3){transition-delay:.16s,.16s,0s,0s}#edtools.open #edrbar button:nth-last-child(4){transition-delay:.2s,.2s,0s,0s}
+#edtools.open #edrbar button:nth-last-child(5){transition-delay:.24s,.24s,0s,0s}#edtools.open #edrbar button:nth-last-child(6){transition-delay:.28s,.28s,0s,0s}
+#edrbar button[hidden]{display:none}
+#edrbar button svg{width:20px;height:20px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+#edrbar button small{font:inherit;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media (hover:hover){#edrbar button:hover:not([disabled]):not(.main):not(.open){background:rgba(255,255,255,.12)}#edrbar button.main:hover,#edrbar button.open:hover{filter:brightness(1.08)}}
+#edrbar button:active:not([disabled]){transform:scale(.94)}#edrbar button:active:not([disabled]):not(.main):not(.open){background:rgba(255,255,255,.2)}
+#edrbar button.main,#edrbar button.open{background:linear-gradient(135deg,#FFE08A,#F4B92A 55%,#E0A00F);color:#3B0764;box-shadow:0 0 14px rgba(244,185,42,.55)}
+#edrbar button.main svg,#edrbar button.open svg{filter:none}
+#edrbar button[disabled]{opacity:.3!important}
+@media (max-width:440px){#edrbar .eb{gap:0;padding:0 64px 0 5px}#edrbar button{font-size:.56rem;letter-spacing:-.02em}#edrbar button.main{flex-grow:1.25}}
+@media (min-width:600px){#edrbar button{font-size:.72rem}#edrbar button svg{width:22px;height:22px}}
+@keyframes edtSpin{to{transform:rotate(360deg)}}
+@keyframes edtMorph{0%{border-radius:55% 45% 40% 60%/45% 60% 40% 55%;scale:1}100%{border-radius:40% 60% 58% 42%/58% 40% 60% 42%;scale:1.12}}
+@keyframes edtBreath{0%,100%{transform:scale(.75);opacity:.45}50%{transform:scale(1.1);opacity:.85}}
+@keyframes edtHalo{from{opacity:.45;scale:.92}to{opacity:.95;scale:1.08}}
+@keyframes edtWave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* locked speeds: devices set to reduce motion shorten every animation to almost nothing, so the orb keeps its own pace */
+#edtool .o .b1{animation-duration:6s!important}#edtools.open #edtool .o .b1{animation-duration:2.6s!important}
+#edtool .o .b2{animation-duration:4.2s,5s!important}#edtool .o .b3{animation-duration:7.5s,6.5s!important}#edtool .o .b4{animation-duration:3.2s!important}
+#edtool::before{animation-duration:5s,3.2s!important}#edrbar .eg i>b,#edrbar .er i>b{animation-duration:4s!important}
+#edrbar .ebg .w1{animation-duration:7s!important}#edrbar .ebg .w2{animation-duration:11s!important}#edrbar .ebg .w3{animation-duration:5s!important}
+@media print{#edtools{display:none!important}}`;D.head.appendChild(css);
  // ---- keep the open tab and lesson in view inside their scrolling rows ----
  const center=(row,el)=>{if(!row||!el||row.scrollWidth<=row.clientWidth)return;const r=row.getBoundingClientRect(),e=el.getBoundingClientRect();row.scrollTo({left:row.scrollLeft+(e.left-r.left)-(r.width-e.width)/2,behavior:'smooth'});};
  const tidy=()=>{if(!R.classList.contains('edtouch'))return;const sc=D.getElementById('secs');center(sc,sc&&sc.querySelector('.sec[aria-selected="true"]'));const dt=D.getElementById('daytabs');center(dt,dt&&dt.querySelector('.dtab[aria-selected="true"]'));};
@@ -21204,10 +21265,36 @@ html.edtouch #fmBtn,html.edtouch #calcBtn{transition:opacity .2s,bottom .28s}
  const toLesson=()=>{const c=['crumb','daytabs','sheet'].map(i=>D.getElementById(i)).find(e=>e&&e.offsetParent!==null);if(!c)return;const y=c.getBoundingClientRect().top+scrollY-8;if(Math.abs(scrollY-y)>4)scrollTo({top:y,behavior:'smooth'});};
  const base=window.render;
  window.render=function(){const r=base.apply(this,arguments);try{const k=key();if(!first&&k!==last&&R.classList.contains('edtouch')&&!S.page)setTimeout(toLesson,60);first=false;last=k;setTimeout(tidy,30);paintBar();}catch(e){}return r;};
- // ---- the reading bar ----
- const bar=D.createElement('nav');bar.id='edrbar';bar.setAttribute('aria-label','Lesson navigation');
- bar.innerHTML=`<button type="button" data-b="prev" aria-label="Previous lesson"><span class="bi">◀</span><small>Back</small></button><button type="button" data-b="menu" aria-label="Back to the menu"><span class="bi">☰</span><small>Menu</small></button><button type="button" data-b="fm" aria-label="Formulas"><span class="bi">Σ</span><small>Formulas</small></button><button type="button" data-b="calc" aria-label="Calculator"><span class="bi">🖩</span><small>Calc</small></button><button type="button" data-b="view" class="main"><span class="bi">✍️</span><small>Questions</small></button><button type="button" data-b="next" aria-label="Next lesson"><span class="bi">▶</span><small>Next</small></button>`;
- D.body.appendChild(bar);
+ // ---- the lesson tools orb: tap it and the tools bar flows out of it ----
+ const I=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+ const IC={prev:I('<path d="M15 5l-7 7 7 7"/>'),next:I('<path d="M9 5l7 7-7 7"/>'),menu:I('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+  fm:I('<path d="M18 5H6l6.5 7L6 19h12"/>'),
+  calc:I('<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" stroke-width="2.8"/>'),
+  q:I('<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>'),
+  book:I('<path d="M12 6.5C9.5 4.5 6.5 4.5 4 6v13c2.5-1.5 5.5-1.5 8 .5 2.5-2 5.5-2 8-.5V6c-2.5-1.5-5.5-1.5-8 .5z"/><path d="M12 6.5v13"/>')};
+ const wave=(a,y)=>{let d='M0 '+y;for(let x=0;x<400;x+=100)d+=` Q${x+25} ${y-a} ${x+50} ${y} T${x+100} ${y}`;return d+' L400 70 L0 70Z';};
+ const wv=(k,a,y,c1,c2)=>`<svg class="w${k}" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="edtg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}" stop-opacity="0"/></linearGradient></defs><path d="${wave(a,y)}" fill="url(#edtg${k})"/></svg>`;
+ const tools=D.createElement('div');tools.id='edtools';
+ tools.innerHTML=`<nav id="edrbar" aria-label="Lesson tools"><div class="eg" aria-hidden="true"><i><b></b></i></div><div class="er" aria-hidden="true"><i><b></b></i></div>`
+  +`<div class="ebg">${wv(1,9,30,'#8B5CF6','#6D28D9')}${wv(2,7,38,'#F4B92A','#B8860B')}${wv(3,11,44,'#C4B5FD','#7C3AED')}</div><div class="eb">`
+  +`<button type="button" data-b="prev" aria-label="Previous lesson">${IC.prev}<small>Back</small></button>`
+  +`<button type="button" data-b="menu" aria-label="Back to the menu">${IC.menu}<small>Menu</small></button>`
+  +`<button type="button" data-b="fm" aria-label="Formulas">${IC.fm}<small>Formulas</small></button>`
+  +`<button type="button" data-b="calc" aria-label="Calculator">${IC.calc}<small>Calc</small></button>`
+  +`<button type="button" data-b="view" class="main">${IC.q}<small>Questions</small></button>`
+  +`<button type="button" data-b="next" aria-label="Next lesson">${IC.next}<small>Next</small></button></div></nav>`
+  +`<button type="button" id="edtool" aria-expanded="false" aria-controls="edrbar" aria-label="Lesson tools"><span class="o" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></span><span class="gl"></span><span class="rim"></span>`
+  +`<span class="ic" aria-hidden="true"><svg class="sp" width="20" height="20" viewBox="0 0 24 24"><path d="M12 2.5l2 6.2 6.5 2.3-6.5 2.3-2 6.2-2-6.2L3.5 11l6.5-2.3z" fill="currentColor" opacity=".95"/></svg><svg class="x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span></button>`;
+ D.body.appendChild(tools);
+ const bar=tools.querySelector('#edrbar'),orb=tools.querySelector('#edtool');bar.inert=true;
+ /* FTC (inside the teacher site) keeps its own floating buttons */
+ R.classList.toggle('edtools',!window.EDEXT);
+ const isOpen=()=>tools.classList.contains('open');
+ const setOpen=o=>{tools.classList.toggle('open',o);orb.setAttribute('aria-expanded',String(o));bar.inert=!o;if(o)paintBar();};
+ orb.addEventListener('click',()=>setOpen(!isOpen()));
+ /* a tap anywhere else folds it back into the orb (the Formulas and Calculator panels stay usable while it is open) */
+ D.addEventListener('pointerdown',e=>{if(!isOpen())return;const t=e.target;if(tools.contains(t)||(t.closest&&t.closest('#fm,#calc')))return;setOpen(false);},true);
+ D.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen())setOpen(false);});
  const U=()=>UNITS.find(u=>u.id===S.tab)||UNITS[0];
  const step=dir=>{const u=U(),i=UNITS.indexOf(u);let d=S.day+dir,t=u;
   if(d<1){t=UNITS[i-1];if(!t)return;d=t.days.length;}else if(d>u.days.length){t=UNITS[i+1];if(!t)return;d=1;}
@@ -21215,22 +21302,14 @@ html.edtouch #fmBtn,html.edtouch #calcBtn{transition:opacity .2s,bottom .28s}
  const views=()=>[...D.querySelectorAll('#sheet .viewnav .vbtn')];
  const onQ=()=>{const v=views();if(v.length<2)return null;const sel=v.findIndex(b=>b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true'||b.classList.contains('on')||b.classList.contains('active'));return sel===1;};
  function paintBar(){const u=U(),i=UNITS.indexOf(u);bar.querySelector('[data-b="prev"]').disabled=i<=0&&S.day<=1;bar.querySelector('[data-b="next"]').disabled=i>=UNITS.length-1&&S.day>=u.days.length;
-  const vb=bar.querySelector('[data-b="view"]'),q=onQ();vb.hidden=q===null;if(q!==null)vb.innerHTML=q?'<span class="bi">📖</span><small>Lesson</small>':'<span class="bi">✍️</span><small>Questions</small>';
-  bar.querySelector('[data-b="fm"]').hidden=!D.getElementById('fmBtn');bar.querySelector('[data-b="calc"]').hidden=!D.getElementById('calcBtn');}
+  const vb=bar.querySelector('[data-b="view"]'),q=onQ();vb.hidden=q===null;if(q!==null)vb.innerHTML=q?IC.book+'<small>Lesson</small>':IC.q+'<small>Questions</small>';
+  [['fm','fmBtn'],['calc','calcBtn']].forEach(([k,id])=>{const b=bar.querySelector('[data-b="'+k+'"]'),f=D.getElementById(id);let off=!f;try{off=off||getComputedStyle(f).display==='none';}catch(e){}b.hidden=off;b.classList.toggle('open',!off&&f.getAttribute('aria-expanded')==='true');b.setAttribute('aria-pressed',String(b.classList.contains('open')));});}
  bar.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b||b.disabled)return;const k=b.dataset.b;
-  if(k==='prev')step(-1);else if(k==='next')step(1);else if(k==='menu')scrollTo({top:0,behavior:'smooth'});
-  else if(k==='fm'){const f=D.getElementById('fmBtn');if(f)f.click();}else if(k==='calc'){const f=D.getElementById('calcBtn');if(f)f.click();}
+  if(k==='prev')step(-1);else if(k==='next')step(1);else if(k==='menu'){scrollTo({top:0,behavior:'smooth'});setOpen(false);}
+  else if(k==='fm'){const f=D.getElementById('fmBtn');if(f)f.click();setTimeout(paintBar,30);}else if(k==='calc'){const f=D.getElementById('calcBtn');if(f)f.click();setTimeout(paintBar,30);}
   else if(k==='view'){const v=views(),q=onQ();if(v.length<2)return;(q?v[0]:v[1]).click();setTimeout(()=>{paintBar();toLesson();},60);}});
- // shown once the menus have scrolled away, so it never covers them.
- // An IntersectionObserver tells us when the menu row leaves the screen, so nothing is measured while scrolling.
- let navEl=null,past=false,io=null,farY=false;
- const apply=()=>{const on=R.classList.contains('edtouch')&&(navEl?past:farY)&&!S.page&&!R.classList.contains('aero-open')&&!R.classList.contains('edhome-open');if(bar.classList.contains('on')!==on){bar.classList.toggle('on',on);R.classList.toggle('edbaron',on);}};
- const show=()=>{const nav=D.querySelector('#sheet .viewnav')||D.getElementById('daytabs')||D.getElementById('crumb');
-  if(nav!==navEl){navEl=nav;if(io)io.disconnect();if(nav&&window.IntersectionObserver){io=new IntersectionObserver(es=>{const e=es[es.length-1];past=!e.isIntersecting&&e.boundingClientRect.bottom<0;apply();});io.observe(nav);}else navEl=null;}
-  apply();};
- let fq=0;addEventListener('scroll',()=>{if(navEl)return;if(fq)return;fq=requestAnimationFrame(()=>{fq=0;const f=scrollY>400;if(f!==farY){farY=f;apply();}});},{passive:true});
- addEventListener('resize',show);D.addEventListener('click',()=>setTimeout(()=>{paintBar();show();},80));
- paintBar();setTimeout(tidy,300);
+ D.addEventListener('click',()=>setTimeout(()=>{paintBar();if(isOpen()&&(R.classList.contains('aero-open')||R.classList.contains('edhome-open')||R.classList.contains('edcad-open')))setOpen(false);},80));
+paintBar();setTimeout(tidy,300);
 })();
 
 /* mouse wheel on sideways rows: turn up/down wheel into left/right scrolling.
