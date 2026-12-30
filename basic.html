@@ -15296,15 +15296,15 @@ function saveFile(){const now=Date.now();S.lastSave=now;S.doneAtSave=countDone(S
   const m=document.getElementById('saveMsg');if(m)m.innerHTML=`<b>Saved.</b> Keep the file somewhere safe, like your Google Drive. Last saved ${fmtDay(now)}.`;
   document.getElementById('saveNag')?.remove();}
 let PENDING=null;
-function loadPick(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';
+function loadPick(){const i=document.createElement('input');i.type='file';i.accept='.json,.pdf,application/json,application/pdf';
   i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const box=document.getElementById('loadBox');
-    try{const d=JSON.parse(r.result);if(!d||d.app!=='basic-engineering-2026-27'||!d.S||typeof d.S!=='object')throw 0;PENDING=d;
+    try{const d=JSON.parse(window.EDPDFJSON?EDPDFJSON(r.result):r.result);if(!d||d.app!=='basic-engineering-2026-27'||!d.S||typeof d.S!=='object')throw 0;PENDING=d;
      if(box)box.innerHTML=`<div class="example"><span class="eyebrow">Check before you load</span><p><b>In the file:</b> ${esc(d.name||'No name')} · ${countDone(d.S)} lessons done · saved ${fmtDay(d.savedAt)}</p><p><b>On this device now:</b> ${esc(S.name||'No name')} · ${countDone(S)} lessons done</p><p>Loading replaces the progress on this device with the progress in the file.</p><div class="nextrow" style="justify-content:flex-start;gap:10px;flex-wrap:wrap"><button type="button" class="btn" data-loadyes>Yes, load this file</button><button type="button" class="btn ghost" data-loadno>Cancel</button></div></div>`;}
-    catch(e){PENDING=null;if(box)box.innerHTML=`<p class="sgfb bad">That file is not a Basic Engineering progress file. Pick the .json file you saved from this site.</p>`;}};r.readAsText(f);};i.click();}
+    catch(e){PENDING=null;if(box)box.innerHTML=`<p class="sgfb bad">That file is not a Basic Engineering progress file. Pick the .json file you saved from this site, or a PDF you made for Canvas.</p>`;}};r.readAsText(f);};i.click();}
 function saveNag(){if(NOSAVE())return '';const n=countDone(S),since=n-(S.doneAtSave||0),old=S.lastSave&&Date.now()-S.lastSave>7*864e5,snz=S.snooze&&Date.now()-S.snooze<864e5;
   if(snz||since<=0||!(since>=3||old))return '';
   return `<div class="savenag" id="saveNag" role="status"><span>💾 <b>${since} lesson${since>1?'s':''} done since your last save.</b> ${S.lastSave?`Last saved ${fmtDay(S.lastSave)}.`:'You have not saved your progress yet.'} Save a copy so you don’t lose it.</span><span class="savebtns"><button type="button" class="btn" data-savefile>Save now</button><button type="button" class="btn ghost" data-savelater>Later</button></span></div>`;}
-function saveBlock(){if(NOSAVE())return '';return `<section class="savebox"><h3>Save your progress</h3><p>Your progress is stored only in this browser on this device. Save a file to keep a copy, then load it on any device, in any browser, or after your browser data gets cleared.</p>
+function saveBlock(){if(NOSAVE())return '';return `<section class="savebox"><h3>Save your progress</h3><p>Your progress is stored only in this browser on this device. Save a file to keep a copy, then load it on any device, in any browser, or after your browser data gets cleared. Every PDF you make for Canvas carries a copy too, so you can load one of those.</p>
   <div class="nextrow" style="justify-content:flex-start;gap:10px;flex-wrap:wrap"><button type="button" class="btn" data-savefile>💾 Save my progress</button><button type="button" class="btn ghost" data-loadfile>📂 Load my progress</button></div>
   <p class="cap" id="saveMsg">${S.lastSave?`Last saved ${fmtDay(S.lastSave)}.`:'You have not saved a copy yet.'}</p><div id="loadBox"></div></section>`;}
 document.addEventListener('click',e=>{
@@ -17689,7 +17689,11 @@ header .hbtns #gradeBtn{display:none!important}
   P.wrap=(s,sz,b,w)=>{const out=[];let line='';for(const word of clean(s).split(' ')){const t=line?line+' '+word:word;if(tw(t,sz,b)<=w||!line)line=t;else{out.push(line);line=word;}}if(line)out.push(line);return out.length?out:[''];};
   P.need=h=>{if(P.y+h>P.H-P.M-20){P.page();if(P.onNew)P.onNew();}};
   P.build=()=>{const objs=[],add=s=>{objs.push(s);return objs.length;};
-   add('<< /Type /Catalog /Pages 2 0 R >>');add('');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');add('<< /Type /Font /Subtype /Type1 /BaseFont /ZapfDingbats >>');add('<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>');
+   add('<< /Type /Catalog /Pages 2 0 R >>');add('');
+   // progress backup: a real PDF attachment (progress-backup.json), written as plain ASCII so it survives any download
+   if(P.attach&&P.attach.data){const A=P.attach,ef=add(`<< /Type /EmbeddedFile /Subtype /application#2Fjson /Length ${A.data.length} >>\nstream\n${A.data}\nendstream`),
+    fs=add(`<< /Type /Filespec /F (${A.name}) /UF (${A.name}) /Desc (Progress backup: load it with Load my progress) /EF << /F ${ef} 0 R >> >>`);
+    objs[0]=`<< /Type /Catalog /Pages 2 0 R /Names << /EmbeddedFiles << /Names [(${A.name}) ${fs} 0 R] >> >> /PageMode /UseNone >>`;}add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');add('<< /Type /Font /Subtype /Type1 /BaseFont /ZapfDingbats >>');add('<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>');
    const kids=[];let FT=clean(P.foot||'');while(FT.length>10&&tw(FT,8,false)>P.W-2*P.M-80)FT=FT.slice(0,-2);if(FT!==clean(P.foot||''))FT+='...';P.pages.forEach((ops,i)=>{const n=P.pages.length,ft=`BT /F1 8 Tf ${rgb('#6B7280')} rg ${P.M} 26 Td (${enc(FT)}) Tj ET BT /F1 8 Tf ${(P.W-P.M-60)} 26 Td (${enc('Page '+(i+1)+' of '+n)}) Tj ET`;
     const body=ops.join('\n')+'\n'+ft;const c=add(`<< /Length ${body.length} >>\nstream\n${body}\nendstream`);kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${P.W} ${P.H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents ${c} 0 R >>`));});
    objs[1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
@@ -17780,18 +17784,29 @@ header .hbtns #gradeBtn{display:none!important}
   return h+10;}
 
  /* ---------- the PDF ---------- */
+ // ---- the progress backup that rides along in every PDF ----
+ const APPID=()=>{try{const m=String(saveFile).match(/app:'([^']+)'/);return m?m[1]:null;}catch(e){return null;}};
+ function backupJSON(){const id=APPID();if(!id)return null;const now=Date.now(),SS={...S};delete SS.teacher;
+  const data={app:id,v:1,savedAt:now,name:S.name||'',done:typeof countDone==='function'?countDone(S):0,S:SS,from:'pdf'};
+  return JSON.stringify(data).replace(/[\u007f-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));}
+ // Load my progress: a PDF made here holds the same backup as the .json file
+ window.EDPDFJSON=t=>{t=String(t||'');if(!/^\s*%PDF/.test(t))return t;const i=t.lastIndexOf('/Type /EmbeddedFile');if(i<0)throw new Error('no backup');
+  const a=t.indexOf('stream\n',i),b=t.indexOf('\nendstream',a);if(a<0||b<0)throw new Error('no backup');return t.slice(a+7,b);};
  function makePDF(key){const A=allDays(),all=key==='all',one=all?null:A.find(x=>x.u.wk+':'+x.d===key),list=all?A:(one?[one]:[]);const P=Doc(),M=P.M,CW=P.W-2*M;
   const nm=clean(S.name||'')||'(no name yet)',when=clean(new Date().toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}));
   const info=list.map(x=>dayInfo(x.u,x.d));
   P.foot=`${course()} · ${nm} · ${all?'All my work so far':info[0]?info[0].head:''} · made ${when}`;
   P.page();P.text(M,M,course(),11,true,'#5B21B6',0.4);P.text(P.W-M-tw('Completion card'+(all?'s':''),9,false),M,'Completion card'+(all?'s':''),9,false,'#6B7280');P.y=M+22;
+  if(S.restoredAt){P.text(M,M+16,clean(`Progress restored from a backup on ${new Date(S.restoredAt).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric'})} (backup made ${S.restoredFrom&&S.restoredFrom.savedAt?new Date(S.restoredFrom.savedAt).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric'}):'earlier'})`),8,false,'#B45309');P.y=M+32;}
   info.forEach(R=>{const start=P.cur.length,y0=P.y;let h=drawCard(P,R,M+6,P.y+6,CW-12,when,nm);
    if(P.y+h>P.H-P.M-24&&P.y>M+30){P.cur.splice(start);P.page();P.y=M;h=drawCard(P,R,M+6,P.y+6,CW-12,when,nm);}P.y+=h+18;});
   if(!info.length)P.text(M,P.y+14,'Nothing to show for this day.',11,false,'#4B5563');
+  try{const bk=backupJSON();if(bk)P.attach={name:'progress-backup.json',data:bk};}catch(e){}
   return P.build();}
 
  async function deliver(key,btn){const bytes=makePDF(key),nm=clean(S.name||'').replace(/[^A-Za-z0-9 ]+/g,'').trim().replace(/\s+/g,'-')||'student';
   const fn=`${course().replace(/[^A-Za-z0-9 ]+/g,'').trim().replace(/\s+/g,'-')}-${nm}-${key==='all'?'all-work':(()=>{const x=allDays().find(x=>x.u.wk+':'+x.d===key);return x?'lesson-'+clean(x.u.dn(x.d)).replace(/[^A-Za-z0-9.]+/g,'-'):'day';})()}.pdf`;
+  try{if(typeof NOSAVE!=='function'||!NOSAVE()){S.lastSave=Date.now();S.doneAtSave=countDone(S);delete S.snooze;save();const ng=D.getElementById('saveNag');if(ng)ng.remove();}}catch(e){}
   const blob=new Blob([bytes],{type:'application/pdf'});let file=null;try{file=new File([blob],fn,{type:'application/pdf'});}catch(e){}
   const say=t=>{if(btn){const o=btn.dataset.lbl||btn.textContent;btn.dataset.lbl=o;btn.textContent=t;setTimeout(()=>{btn.textContent=o;},2600);}};
   if(file&&navigator.canShare&&matchMedia('(pointer:coarse)').matches){try{if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:fn});say('✓ Shared');return;}}catch(e){if(e&&e.name==='AbortError')return;}}
@@ -17817,6 +17832,41 @@ header .hbtns #gradeBtn{display:none!important}
  const oR=window.render;window.render=function(){const r=oR.apply(this,arguments);try{inject();}catch(e){console.warn('PDF button:',e);}return r;};
  // the completion card appears after the last answer, without a full page change
  if(window.MutationObserver){let q=0;const sh=D.getElementById('sheet');if(sh)new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;try{inject();}catch(e){}},150);}).observe(sh,{childList:true,subtree:true});}
+})();
+
+/* keep the saved progress: ask the browser not to clear this site's storage on its own */
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)return navigator.storage.persist();}).catch(()=>{});}catch(e){}
+/* ---- Restore my progress (student class pages) ----
+   Students cannot load progress files on the class pages (so nobody can load a classmate's work), but every PDF they make
+   for Canvas carries a backup of their progress. If their progress is lost, they download their latest PDF from Canvas and
+   restore it here. Allowed only on an empty device or when the name in the backup matches the name on this device.
+   A restore is stamped on every later PDF ("Progress restored from a backup..."), so the teacher can see it happened. */
+(function(){if(window.__edRestore)return;window.__edRestore=1;const D=document;
+ const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+ let PEND=null;
+ const box=()=>`<section class="savebox" id="edrestore"><h3>Lost your progress?</h3><p>Every PDF you make for Canvas also holds a backup of your progress. If your progress disappears (a new iPad, cleared browser data), download your <b>newest</b> PDF from Canvas and restore it here.</p>
+  <div class="nextrow" style="justify-content:flex-start;gap:10px;flex-wrap:wrap"><button type="button" class="btn ghost" data-edrestore>📂 Restore from my Canvas PDF</button></div><div id="edrestorebox" aria-live="polite"></div></section>`;
+ function inject(){try{if(S.page!=='progress'||typeof NOSAVE!=='function'||!NOSAVE())return;if(D.getElementById('edrestore'))return;const sh=D.getElementById('sheet');if(!sh)return;
+  const w=D.createElement('div');w.innerHTML=box();sh.appendChild(w.firstElementChild);}catch(e){}}
+ const R0=render;render=function(){const r=R0.apply(this,arguments);inject();return r;};
+ const say=h=>{const b=D.getElementById('edrestorebox');if(b)b.innerHTML=h;};
+ function pick(){const i=D.createElement('input');i.type='file';i.accept='.pdf,.json,application/pdf,application/json';
+  i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{PEND=null;let d=null;
+    try{d=JSON.parse(window.EDPDFJSON?EDPDFJSON(r.result):r.result);}catch(e){}
+    const id=(()=>{try{const m=String(saveFile).match(/app:'([^']+)'/);return m?m[1]:null;}catch(e){return null;}})();
+    if(!d||!d.S||typeof d.S!=='object'||(id&&d.app!==id)){say('<p class="sgfb bad">That file has no backup from this class. Pick a PDF you made with “Save as PDF for Canvas”.</p>');return;}
+    const here=countDone(S),there=countDone(d.S),empty=here===0,same=norm(S.name)&&norm(S.name)===norm(d.name);
+    if(!empty&&!same){say(`<p class="sgfb bad">This backup belongs to <b>${esc(d.name||'someone else')}</b>. You can only restore your own backup. If this really is yours, ask your teacher.</p>`);return;}
+    PEND=d;say(`<div class="example"><span class="eyebrow">Check before you restore</span><p><b>In the backup:</b> ${esc(d.name||'No name')} · ${there} lessons done · made ${fmtDay(d.savedAt)}</p><p><b>On this device now:</b> ${esc(S.name||'No name')} · ${here} lessons done</p>
+     ${there<here?'<p class="sgfb bad">This backup has <b>fewer</b> lessons done than this device. Restoring it would lose work. Pick a newer PDF.</p>':''}
+     <p>Restoring replaces the progress on this device with the backup.</p><div class="nextrow" style="justify-content:flex-start;gap:10px;flex-wrap:wrap"><button type="button" class="btn" data-edrestoreyes>Yes, restore it</button><button type="button" class="btn ghost" data-edrestoreno>Cancel</button></div></div>`);};
+   r.readAsText(f);};i.click();}
+ D.addEventListener('click',e=>{
+  if(e.target.closest('[data-edrestore]')){pick();return;}
+  if(e.target.closest('[data-edrestoreno]')){PEND=null;say('');return;}
+  if(e.target.closest('[data-edrestoreyes]')&&PEND){const d=PEND;PEND=null;
+   S=Object.assign({q:{},tab:'w21',day:1,name:''},d.S);S.page='progress';S.restoredAt=Date.now();S.restoredFrom={name:d.name||'',savedAt:d.savedAt||0};save();render();
+   say('<p class="sgfb good"><b>Restored.</b> Your progress from the backup is back.</p>');scrollTo(0,0);}});
 })();
 // ---- 3D quality: one setting for every 3D view (the simulators, the Structure Lab and CAD Studio) ----
 // Auto: starts sharp, and quietly lowers the resolution if the picture starts to stutter (raises it again when there is room).
@@ -18066,7 +18116,7 @@ html.edlite .sxmhand{animation:none}
   const common=(a,b)=>{for(let x=a;x;x=x.parentElement)if(x.contains(b))return x;return null;};
   for(let j=S.length-1;j>0;j--){const A=S[j-1],Bs=S[j];if(A.t===Bs.t&&A.h===Bs.h&&A.tab===Bs.tab){const ea=A.el(),eb=Bs.el(),c=ea&&eb&&common(ea,eb);if(c&&!c.classList.contains('sxpanel')){A.el=()=>c;S.splice(j,1);}}}
   return S;}
- function tour(ov,force){endTour();const steps=stepsFor(ov);if(!steps.length)return;let i=0;
+ function tour(ov,force){endTour();try{window.EDSHEET&&EDSHEET.ensure(ov);}catch(e){}const steps=stepsFor(ov);if(!steps.length)return;let i=0;
   const ring=D.createElement('div');ring.className='sxtour-ring';const hand=D.createElement('div');hand.className='sxtour-hand';hand.textContent='👆';hand.setAttribute('aria-hidden','true');
   const tip=D.createElement('div');tip.className='sxtour-tip';tip.setAttribute('role','dialog');tip.setAttribute('aria-live','polite');
   D.body.append(ring,tip,hand);T={els:[ring,tip,hand],ov};
@@ -18104,7 +18154,7 @@ html.edlite .sxmhand{animation:none}
   D.querySelectorAll('.sxtab.sxneed').forEach(b=>b.classList.remove('sxneed'));
   need.forEach(e=>{const pane=e.closest('.sxpane');if(pane){const b=pane.parentElement.querySelector(`:scope>.sxtabs .sxtab[data-i="${pane.dataset.i}"]`);if(b)b.classList.add('sxneed');}});
   const key=need.map(e=>e.dataset.c+':'+(e.dataset.v||e.dataset.s||e.textContent.slice(0,12))).join('|');
-  if(key&&key!==mKey&&!T){const inPane=need.find(e=>e.closest('.sxpane'));if(inPane){reveal(inPane);setTimeout(()=>{try{inPane.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},60);const sb=ov.querySelector('.sx.sxnopanel');if(sb){sb.classList.remove('sxnopanel');dispatchEvent(new Event('resize'));}}}
+  if(key&&key!==mKey&&!T){const inPane=need.find(e=>e.closest('.sxpane'));if(inPane){try{window.EDSHEET&&EDSHEET.ensure(ov);}catch(e){}reveal(inPane);setTimeout(()=>{try{inPane.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},60);const sb=ov.querySelector('.sx.sxnopanel');if(sb){sb.classList.remove('sxnopanel');dispatchEvent(new Event('resize'));}}}
   mKey=key;
   const tgt=T?null:need.find(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&!e.closest('.sxpane[hidden]');});
   if(!tgt){if(mh){mh.remove();mh=null;}return;}
@@ -18340,6 +18390,204 @@ html.edlite .sxld-orb>svg{animation-duration:14s}
     new MutationObserver(()=>{if(ld.classList.contains('done')&&!ld.__warped){ld.__warped=1;ov.classList.remove('sxwarp');void ov.offsetWidth;ov.classList.add('sxwarp');setTimeout(()=>ov.classList.remove('sxwarp'),700);}else if(!ld.classList.contains('done'))ld.__warped=0;}).observe(ld,{attributes:true,attributeFilter:['class']});}}catch(e){}return r;};
   W.__themed=1;window.SXLOAD=W;return true;};
  if(!wrap()){let n=0;const t=setInterval(()=>{if(wrap()||++n>40)clearInterval(t);},250);}
+})();
+/* ---- Simulators for screen readers and keyboards ----
+   - every button gets a spoken name: number chips say what they set ("Fins: 3"), − and + say "fewer"/"more" and what,
+     ⟲ says "Reset", colour swatches say their colour group and value
+   - the picture is labelled, and status messages are announced when they change
+   - the control tabs move with the arrow keys, like real tabs */
+(function(){if(window.__edA11y)return;window.__edA11y=1;const D=document;
+ const words=s=>/[A-Za-z0-9]{2,}/.test(s||'');
+ const clean=s=>String(s||'').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').replace(/\s+/g,' ').trim();
+ const ctxClean=s=>clean(s).replace(/^\d+\s*[·.:)-]\s*/,'').replace(/[?:]+$/,'');
+ // colour swatches: say the colour, not its code
+ const colourName=hex=>{const m=String(hex).match(/^#?([0-9a-f]{6})$/i);if(!m)return hex;const n=parseInt(m[1],16),r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;
+  if(d<0.12)return l>0.85?'white':l<0.18?'black':l>0.6?'light grey':'grey';let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360;
+  const nm=h<15?'red':h<40?'orange':h<65?'yellow':h<160?'green':h<200?'teal':h<250?'blue':h<285?'indigo':h<330?'purple':'pink';return (l<0.3?'dark ':l>0.75?'light ':'')+nm;};
+ const SYM={'−':'fewer','-':'fewer','–':'fewer','+':'more','⟲':'Reset','↺':'Reset','↻':'Redo','✕':'Close','×':'Close','▶':'Start','■':'Stop','⏸':'Pause'};
+ // what a control belongs to: its row label, or the nearest heading above it
+ function context(el){
+  const row=el.closest('.abrow,.sepadd,.brw,[class*="row"]');if(row){const lab=[...row.children].find(c=>c!==el&&!c.matches('button')&&words(clean(c.textContent)));if(lab)return ctxClean(lab.textContent);}
+  const grp=el.closest('.sxchips,.sxbtns,.cbpaint,.cwcol,[role=radiogroup]')||el;
+  for(let n=grp.previousElementSibling;n;n=n.previousElementSibling){if(n.matches('h4,h3,label,b,strong')&&words(clean(n.textContent)))return ctxClean(n.textContent);if(n.matches('.sxchips,.sxbtns,section,div.sxsl'))break;}
+  const h=grp.closest('.sxpane,.sxpanel,section');if(h){const hh=h.querySelector('h4,h3');if(hh)return ctxClean(hh.textContent);}return '';}
+ function nameButtons(root){root.querySelectorAll('button,[role=button]').forEach(b=>{
+   if(b.closest('.sxtour-tip'))return;const al=b.getAttribute('aria-label');if(al&&/#[0-9a-f]{6}\b/i.test(al)){b.setAttribute('aria-label',al.replace(/#[0-9a-f]{6}\b/ig,h=>colourName(h)));return;}
+   const own=b.getAttribute('aria-label')||b.getAttribute('title')||'';const txt=clean(b.textContent);
+   if(words(own)||words(txt))return;const ctx=context(b),raw=(b.textContent||'').trim();
+   let name='';if(SYM[raw])name=SYM[raw]==='fewer'||SYM[raw]==='more'?`${SYM[raw]} ${ctx||'of this'}`:SYM[raw];
+   else if(raw)name=(ctx?ctx+': ':'')+raw.replace(/×$/,' times');
+   else{const v=b.dataset.v||b.dataset.c||'';const bg=b.style.backgroundColor||'';const hx=/^#?[0-9a-f]{6}$/i.test(v)?v:(bg.match(/\d+/g)||[]).length>=3?'#'+bg.match(/\d+/g).slice(0,3).map(x=>(+x).toString(16).padStart(2,'0')).join(''):'';name=(ctx?ctx+': ':'')+(hx?colourName(hx):v||'option');}
+   name=name.charAt(0).toUpperCase()+name.slice(1);b.setAttribute('aria-label',name);});}
+ function fix(ov){if(!ov)return;const t=(ov.querySelector('.aerobar>b')||{}).title||(ov.querySelector('.aerobar>b')||{}).textContent||'Simulator';
+  ov.querySelectorAll('.sxstage').forEach(st=>{const cv=st.querySelector(':scope>canvas');if(cv&&!cv.getAttribute('aria-label')){cv.setAttribute('role','img');cv.setAttribute('aria-label',`${clean(t)}: the live picture. The numbers it shows are also in the Readings tab.`);}});
+  ov.querySelectorAll('.sxmsg').forEach(m=>{if(!m.getAttribute('role')){m.setAttribute('role','status');m.setAttribute('aria-live','polite');}});
+  ov.querySelectorAll('.sxtabs').forEach(tb=>{if(tb.__keys)return;tb.__keys=1;tb.addEventListener('keydown',e=>{if(!/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key))return;
+    const tabs=[...tb.querySelectorAll('.sxtab')].filter(x=>!x.hidden);let i=tabs.indexOf(D.activeElement);if(i<0)return;e.preventDefault();
+    i=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[i].click();tabs[i].focus();});});
+  ov.querySelectorAll('.sxtab').forEach(x=>{x.tabIndex=x.getAttribute('aria-selected')==='true'?0:-1;});
+  nameButtons(ov);}
+ let q=0;const later=()=>{if(q)return;q=setTimeout(()=>{q=0;D.querySelectorAll('.sxov:not([hidden])').forEach(fix);},250);};
+ D.addEventListener('click',later,true);D.addEventListener('keyup',later,true);
+ new MutationObserver(later).observe(D.body,{childList:true});
+ window.EDA11Y={fix};
+})();
+/* ---- Slide it out of the way: every bar on a simulator can be pushed off the screen and pulled back ----
+   - Bars floating over the picture (readings, toolbars, flight sticks, touch buttons, the bridge builder's header and
+     material bar) are grouped by the screen edge they sit against. Each group gets a small pull tab: drag it (or tap it)
+     to slide the group off that edge; the tab stays peeking at the edge so you can pull it back.
+   - On phones and portrait tablets the control panel becomes a bottom sheet: drag its handle down to just the tab row,
+     to half the screen, or up to nearly full height. The picture grows to fill what the sheet leaves.
+   The same code is placed inside the bridge builder (Structure Lab), which runs in its own frame. */
+function EDSLIDE_INSTALL(W){if(W.EDSLIDE&&W.EDSLIDE.doc===W.document)return W.EDSLIDE;const D=W.document;
+ const css=D.createElement('style');css.textContent=`
+.edsl-layer{position:absolute;inset:0;pointer-events:none;z-index:50}
+.edsl-layer.fx{position:fixed;z-index:60}
+.edsl-tab{position:absolute;pointer-events:auto;display:grid;place-items:center;border:0;padding:0;margin:0;background:transparent;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.edsl-tab.h{width:64px;height:30px}.edsl-tab.v{width:30px;height:64px}
+.edsl-tab i{display:grid;place-items:center;border-radius:999px;background:rgba(27,15,43,.88);border:1.5px solid rgba(244,185,42,.65);box-shadow:0 4px 12px -4px rgba(0,0,0,.6);color:#FDE68A;font:800 11px/1 system-ui;font-style:normal;transition:background .2s,transform .2s}
+.edsl-tab.h i{width:52px;height:18px}.edsl-tab.v i{width:18px;height:52px}
+.edsl-tab:active i,.edsl-tab.drag i{background:#F4B92A;color:#1B0F2B;transform:scale(1.08)}
+.edsl-tab:focus-visible i{outline:3px solid #F4B92A;outline-offset:2px}
+.edsl-anim{transition:translate .3s cubic-bezier(.2,.8,.2,1)!important}
+`;(D.head||D.documentElement).appendChild(css);
+ const SS=(()=>{try{return W.sessionStorage;}catch(e){return null;}})();
+ const store={get:k=>{try{return SS&&SS.getItem('edsl:'+k);}catch(e){return null;}},set:(k,v)=>{try{SS&&SS.setItem('edsl:'+k,v);}catch(e){}}};
+ const ARROW={top:['▲','▼'],bottom:['▼','▲'],left:['◀','▶'],right:['▶','◀']};
+ const NAME={top:'top bar',bottom:'bottom bar',left:'left toolbar',right:'right panel'};
+ // one host: a picture stage (absolute) or a whole frame (fixed)
+ function Host(el,fixed,key){const H={el,fixed,key,groups:{},layer:D.createElement('div')};H.layer.className='edsl-layer'+(fixed?' fx':'');(fixed?D.body:el).appendChild(H.layer);
+  H.rect=()=>fixed?{left:0,top:0,width:W.innerWidth,height:W.innerHeight}:el.getBoundingClientRect();return H;}
+ function edgeOf(b,Wd,Ht){const d={top:b.top,bottom:Ht-b.bottom,left:b.left,right:Wd-b.right};
+  // wide bars slide up or down, tall bars slide sideways, anything else goes to its nearest edge
+  const ks=b.width>=b.height*1.6?['top','bottom']:b.height>=b.width*1.6?['left','right']:['top','bottom','left','right'];
+  return ks.sort((x,y)=>d[x]-d[y])[0];}
+ function group(H,edge){let G=H.groups[edge];if(G)return G;
+  const tab=D.createElement('button');tab.type='button';tab.className='edsl-tab '+(edge==='top'||edge==='bottom'?'h':'v');tab.innerHTML='<i></i>';H.layer.appendChild(tab);
+  G=H.groups[edge]={edge,els:[],tab,hidden:store.get(H.key+':'+edge)==='1',t:0,D:0};
+  const setT=(t,anim)=>{G.t=t;const v=edge==='top'||edge==='left'?-t:t,tr=edge==='top'||edge==='bottom'?`0 ${v}px`:`${v}px 0`;
+   [...G.els,tab].forEach(e=>{e.classList.toggle('edsl-anim',!!anim);e.style.translate=t?tr:'';});};
+  G.apply=anim=>{setT(G.hidden?G.D:0,anim);G.els.forEach(e=>{if(G.hidden)e.setAttribute('inert','');else e.removeAttribute('inert');});
+   tab.querySelector('i').textContent=ARROW[edge][G.hidden?1:0];tab.setAttribute('aria-label',(G.hidden?'Show the ':'Hide the ')+NAME[edge]);tab.setAttribute('aria-expanded',String(!G.hidden));};
+  G.set=(hid,anim=true)=>{G.hidden=hid;store.set(H.key+':'+edge,hid?'1':'0');G.apply(anim);};
+  // drag the tab, or tap it
+  // the moves are heard on the window first, so a simulator's own joystick code cannot swallow them
+  let s=null;const mv=e=>{if(!s||e.pointerId!==s.id)return;e.stopPropagation();move(e);},up=e=>{if(!s||e.pointerId!==s.id)return;e.stopPropagation();W.removeEventListener('pointermove',mv,true);W.removeEventListener('pointerup',up,true);W.removeEventListener('pointercancel',up,true);end();};
+  tab.__edslDown=e=>{s={id:e.pointerId,x:e.clientX,y:e.clientY,t0:G.t,moved:false,last:G.t,v:0,lt:performance.now()};tab.classList.add('drag');e.preventDefault();e.stopPropagation();
+   W.addEventListener('pointermove',mv,true);W.addEventListener('pointerup',up,true);W.addEventListener('pointercancel',up,true);};
+  const move=e=>{if(!s)return;const dx=e.clientX-s.x,dy=e.clientY-s.y,along=edge==='top'?-dy:edge==='bottom'?dy:edge==='left'?-dx:dx;
+   if(Math.abs(dx)+Math.abs(dy)>6)s.moved=true;if(!s.moved)return;const t=Math.max(0,Math.min(G.D,s.t0+along)),now=performance.now();s.v=(t-s.last)/Math.max(1,now-s.lt);s.last=t;s.lt=now;setT(t,false);};
+  const end=()=>{if(!s)return;tab.classList.remove('drag');const st=s;s=null;if(!st.moved){G.set(!G.hidden);return;}
+   // a short deliberate pull is enough: it goes the way the finger went
+   const moved=G.t-st.t0,need=Math.min(60,G.D*0.35);const hid=moved>need||st.v>0.35?true:moved<-need||st.v<-0.35?false:G.hidden;G.set(hid);};
+  tab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();G.set(!G.hidden);}});
+  tab.addEventListener('click',e=>{if(e.detail===0)G.set(!G.hidden);});
+  return G;}
+ // measure where things are (with the slide undone) and place the tabs
+ function layout(H,cands){const hr=H.rect();if(hr.width<40||hr.height<40)return;const Wd=hr.width,Ht=hr.height;const by={};
+  cands.forEach(el=>{const old=el.style.translate,an=el.classList.contains('edsl-anim');el.classList.remove('edsl-anim');el.style.translate='';const r=el.getBoundingClientRect();el.style.translate=old;if(an)el.classList.add('edsl-anim');
+   if(r.width<4||r.height<4)return;const b={left:r.left-hr.left,top:r.top-hr.top,right:r.right-hr.left,bottom:r.bottom-hr.top,width:r.width,height:r.height};
+   const e=el.dataset.edslEdge||edgeOf(b,Wd,Ht);(by[e]=by[e]||[]).push({el,b});});
+  for(const edge of ['top','bottom','left','right']){const list=by[edge]||[];const G=list.length?group(H,edge):H.groups[edge];if(!G)continue;
+   G.els.forEach(e=>{if(!list.some(x=>x.el===e)){e.style.translate='';e.removeAttribute('inert');}});G.els=list.map(x=>x.el);
+   G.tab.hidden=!list.length;if(!list.length)continue;
+   const U={left:Math.min(...list.map(x=>x.b.left)),top:Math.min(...list.map(x=>x.b.top)),right:Math.max(...list.map(x=>x.b.right)),bottom:Math.max(...list.map(x=>x.b.bottom))};
+   const tw=edge==='top'||edge==='bottom'?64:30,th=edge==='top'||edge==='bottom'?30:64,cx=Math.max(4,Math.min(Wd-tw-4,(U.left+U.right)/2-tw/2)),cy=Math.max(4,Math.min(Ht-th-4,(U.top+U.bottom)/2-th/2));
+   let x,y;if(edge==='top'){G.D=U.bottom+2;x=cx;y=U.bottom;}else if(edge==='bottom'){G.D=Ht-U.top+2;x=cx;y=U.top-th;}else if(edge==='left'){G.D=U.right+2;x=U.right;y=cy;}else{G.D=Wd-U.left+2;x=U.left-tw;y=cy;}
+   x=Math.max(2,Math.min(Wd-tw-2,x));y=Math.max(2,Math.min(Ht-th-2,y));
+   G.tab.style.left=Math.round(x)+'px';G.tab.style.top=Math.round(y)+'px';G.apply(false);}}
+ // drags start here, on the window, before a simulator's own touch code can claim the finger
+ W.addEventListener('pointerdown',e=>{const t=e.target&&e.target.closest&&e.target.closest('.edsl-tab,.sxgrab');if(t&&t.__edslDown)t.__edslDown(e);},true);
+ W.addEventListener('touchstart',e=>{const t=e.target&&e.target.closest&&e.target.closest('.edsl-tab,.sxgrab');if(t)e.stopPropagation();},{capture:true,passive:true});
+ const API={hosts:[],doc:D};
+ // a picture stage inside a simulator: what floats over it, apart from the picture itself and small single buttons
+ const SKIP=/(^|\s)(sx3dl|sx3dfx|sx3dhint|sxload|sx3dqtip|sx3dbtn|sx3dq|csim|lgfabw|edsl-layer|nkzoom|nkcap|sxtour)/;
+ API.stage=function(stage,key){if(!stage)return;let H=stage.__edsl;if(!H){H=stage.__edsl=Host(stage,false,key||'stage');API.hosts.push(H);
+   if(W.ResizeObserver)new W.ResizeObserver(()=>API.relayout(H)).observe(stage);}
+  H.cands=()=>[...stage.children].filter(c=>c.tagName!=='CANVAS'&&!SKIP.test(c.className||'')&&!c.hidden&&getComputedStyle(c).display!=='none'&&/absolute|fixed/.test(getComputedStyle(c).position)).filter(c=>{const r=c.getBoundingClientRect();return r.width*r.height>=6000||r.height>=120||r.width>=250;});
+  API.relayout(H);return H;};
+ // a whole page in a frame (the bridge builder): its fixed bars
+ API.frame=function(key){let H=API.hosts.find(h=>h.fixed);if(!H){H=Host(D.body,true,key||'frame');API.hosts.push(H);W.addEventListener('resize',()=>API.relayout(H));}
+  H.cands=()=>[...D.body.querySelectorAll('*')].filter(e=>{if(e.closest('.edsl-layer')||e.tagName==='CANVAS'||e.tagName==='SCRIPT')return false;const c=W.getComputedStyle(e);if(c.position!=='fixed'||c.display==='none'||c.visibility==='hidden')return false;
+    const r=e.getBoundingClientRect(),A=W.innerWidth*W.innerHeight;if(r.width*r.height<6000||r.width*r.height>A*0.55)return false;if(+c.opacity===0)return false;
+    for(let p=e.parentElement;p&&p!==D.body;p=p.parentElement){if(W.getComputedStyle(p).position==='fixed')return false;}return true;});
+  API.relayout(H);return H;};
+ API.relayout=function(H){if(!H||H.busy)return;H.busy=1;W.requestAnimationFrame(()=>{H.busy=0;try{layout(H,H.cands());}catch(e){}});};
+ API.showAll=function(H){if(!H)return;for(const k in H.groups){const G=H.groups[k];if(G.hidden)G.set(false);}};
+ let q=0;const again=()=>{if(q)return;q=setTimeout(()=>{q=0;API.hosts.forEach(h=>{if(h.fixed||h.el.isConnected)API.relayout(h);});},300);};
+ D.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('.edsl-tab')))again();},true);W.addEventListener('resize',again);
+ W.EDSLIDE=API;return API;}
+
+/* ---- in the course page: simulator stages, the bottom sheet, and the bridge builder's frame ---- */
+(function(){if(window.__edSlideCourse)return;window.__edSlideCourse=1;const D=document,SL=EDSLIDE_INSTALL(window);
+ const on=()=>matchMedia('(pointer:coarse)').matches||innerWidth<=900;
+ const css=D.createElement('style');css.textContent=`
+/* phones and portrait tablets: the control panel is a bottom sheet over a full-height picture */
+html .sxov .sx.sxsheet{display:block!important;position:relative;grid-template-columns:none!important;grid-template-rows:none!important}
+html .sxov .sx.sxsheet>.sxstage{position:absolute;left:0;right:0;top:0;bottom:var(--sxsb,45%);transition:bottom .3s cubic-bezier(.2,.8,.2,1)}
+html .sxov .sx.sxsheet>.sxpanel{position:absolute;left:0;right:0;bottom:0;height:var(--sxsh,45%);z-index:30;border-top:0;border-left:0;box-shadow:0 -14px 30px -16px rgba(27,10,50,.55);padding-bottom:max(24px,env(safe-area-inset-bottom));transition:height .3s cubic-bezier(.2,.8,.2,1)}
+html .sxov .sx.sxsheet.sxdrag>.sxpanel,html .sxov .sx.sxsheet.sxdrag>.sxstage,html .sxov .sx.sxsheet.sxdrag>.sxgrab{transition:none}
+html .sxov .sx.sxsheet>.sxgrab{position:absolute;left:0;right:0;bottom:var(--sxsh,45%);height:30px;z-index:31;display:grid;place-items:center;border:0;padding:0;margin:0;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;
+ background:var(--sxP,#FFFDF6);border-radius:18px 18px 0 0;border-top:1px solid var(--sxL,#EADDB6);transition:bottom .3s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
+html .sxov .sx.sxsheet>.sxgrab i{display:block;width:46px;height:5px;border-radius:9px;background:color-mix(in srgb,var(--sxM,#6B5C7E) 60%,transparent)}
+html .sxov .sx.sxsheet>.sxgrab:focus-visible{outline:3px solid var(--sxA,#6D28D9);outline-offset:-3px}
+html .sxov .sx.sxsheet>.sxgrab b{position:absolute;right:14px;top:6px;font:700 .7rem var(--f-body,system-ui);color:var(--sxM,#6B5C7E)}
+html .sxov .sx.sxsheet.sxnopanel>.sxgrab{display:none}
+html .sxov .sx.sxsheet.sxnopanel>.sxstage{bottom:0}
+html .sxov .sx:not(.sxsheet)>.sxgrab{display:none}
+/* the bridge builder's own bar: slim on phones */
+@media (max-width:600px){html .aeroov:not(.sxov)>.aerobar{gap:8px;min-height:48px;flex-wrap:nowrap;padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px}
+ html .aeroov:not(.sxov)>.aerobar>b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html .aeroov:not(.sxov)>.aerobar>span{display:none}
+ html .aeroov:not(.sxov) .aeroback{font-size:0!important;padding:6px 12px!important;min-width:44px;min-height:38px}
+ html .aeroov:not(.sxov) .aeroback::before{content:'←';font-size:1.25rem;line-height:1}
+ html .aeroov:not(.sxov) .aerobar .sx3dq span{display:none}}`;D.head.appendChild(css);
+
+ // ---- the bottom sheet ----
+ const STOPS=sx=>{const H=sx.clientHeight;return {peek:Math.min(H*0.3,96),half:Math.round(H*0.45),full:Math.round(H*0.86)};};
+ function sheet(sx){const want=innerWidth<=820;if(!want){if(sx.classList.contains('sxsheet')){sx.classList.remove('sxsheet');sx.style.removeProperty('--sxsh');sx.style.removeProperty('--sxsb');dispatchEvent(new Event('resize'));}return;}
+  if(!sx.querySelector(':scope>.sxpanel'))return;let g=sx.querySelector(':scope>.sxgrab');
+  if(!g){g=D.createElement('button');g.type='button';g.className='sxgrab';g.innerHTML='<i></i><b></b>';sx.appendChild(g);bindGrab(sx,g);}
+  if(!sx.classList.contains('sxsheet')){sx.classList.add('sxsheet');setStop(sx,sx.__stop||sessionStorage.getItem('edsheet')||'half',false);}else setStop(sx,sx.__stop||'half',false);}
+ function setH(sx,h){const H=sx.clientHeight||1;sx.style.setProperty('--sxsh',Math.round(h)+'px');sx.style.setProperty('--sxsb',Math.round(Math.min(h,H*0.5))+'px');}
+ function setStop(sx,name,save=true){const S=STOPS(sx);sx.__stop=name;setH(sx,S[name]||S.half);if(save)try{sessionStorage.setItem('edsheet',name);}catch(e){}
+  const g=sx.querySelector(':scope>.sxgrab');if(g){g.setAttribute('aria-label',name==='peek'?'Controls are tucked away. Drag up or tap to show them.':name==='full'?'Controls are full size. Drag down or tap to make the picture bigger.':'Drag up for more controls, or down for a bigger picture.');g.querySelector('b').textContent=name==='peek'?'▲ controls':'';}}
+ function bindGrab(sx,g){let s=null;
+  const mv=e=>{if(!s||e.pointerId!==s.id)return;e.stopPropagation();move(e);},up=e=>{if(!s||e.pointerId!==s.id)return;e.stopPropagation();removeEventListener('pointermove',mv,true);removeEventListener('pointerup',up,true);removeEventListener('pointercancel',up,true);end();};
+  g.__edslDown=e=>{const S=STOPS(sx),h=parseFloat(getComputedStyle(sx.querySelector(':scope>.sxpanel')).height);s={id:e.pointerId,y:e.clientY,h0:h,moved:false,v:0,lh:h,lt:performance.now(),S};sx.classList.add('sxdrag');e.preventDefault();e.stopPropagation();
+   addEventListener('pointermove',mv,true);addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);};
+  const move=e=>{if(!s)return;const dy=e.clientY-s.y;if(Math.abs(dy)>5)s.moved=true;if(!s.moved)return;const h=Math.max(s.S.peek,Math.min(s.S.full,s.h0-dy)),now=performance.now();s.v=(h-s.lh)/Math.max(1,now-s.lt);s.lh=h;s.lt=now;
+   sx.style.setProperty('--sxsh',Math.round(h)+'px');};
+  const end=()=>{if(!s)return;const st=s;s=null;sx.classList.remove('sxdrag');
+   if(!st.moved){setStop(sx,sx.__stop==='peek'?'half':sx.__stop==='half'?'peek':'half');return;}
+   // go to the next stop in the direction of the pull (or further, if pulled far)
+   const h=st.lh,S=st.S,order=['peek','half','full'],cur=order.indexOf(sx.__stop||'half'),dh=h-st.h0;let name;
+   if(Math.abs(dh)<50&&Math.abs(st.v)<0.4)name=order[cur];
+   else{const d={peek:Math.abs(h-S.peek),half:Math.abs(h-S.half),full:Math.abs(h-S.full)};name=Object.keys(d).sort((a,b)=>d[a]-d[b])[0];
+    if(name===order[cur])name=order[Math.max(0,Math.min(2,cur+(dh>0?1:-1)))];}
+   setStop(sx,name);};
+  g.addEventListener('keydown',e=>{const order=['peek','half','full'],i=order.indexOf(sx.__stop||'half');if(e.key==='ArrowUp'){e.preventDefault();setStop(sx,order[Math.min(2,i+1)]);}if(e.key==='ArrowDown'){e.preventDefault();setStop(sx,order[Math.max(0,i-1)]);}});}
+ // make sure the controls can be seen (the guide and the mission pointer call this)
+ window.EDSHEET={ensure(ov){ov&&ov.querySelectorAll('.sx.sxsheet').forEach(sx=>{if(sx.__stop==='peek')setStop(sx,'half');});ov&&ov.querySelectorAll('.sxstage').forEach(st=>SL.showAll(st.__edsl));},stop:setStop};
+
+ // ---- apply to every open simulator ----
+ function scan(){D.querySelectorAll('.sxov:not([hidden])').forEach(ov=>{const key=(ov.getAttribute('aria-label')||'sim').slice(0,40);
+   ov.querySelectorAll('.sx').forEach(sheet);
+   if(on())ov.querySelectorAll('.sxstage').forEach(st=>{if(st.offsetParent)SL.stage(st,key);});});}
+ let q=0;const later=()=>{if(q)return;q=setTimeout(()=>{q=0;scan();},350);};
+ D.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-sx],.sxov'))later();},true);
+ addEventListener('resize',later);addEventListener('orientationchange',later);
+ new MutationObserver(later).observe(D.body,{childList:true});
+
+ // ---- the bridge builder runs in a frame: give it the same pull tabs ----
+ const SRC='('+EDSLIDE_INSTALL.toString()+')(window);';
+ function intoFrame(fr){if(fr.__edsl)return;fr.__edsl=1;const go=()=>{try{const w=fr.contentWindow,d=fr.contentDocument;if(!d||!d.body)return;
+    if(d.URL!=='about:srcdoc'||!d.body.children.length)return;
+    if(!w.EDSLIDE||w.EDSLIDE.doc!==d){const s=d.createElement('script');s.textContent=SRC;d.head.appendChild(s);}
+    const run=()=>{try{if(on()||w.innerWidth<=900)w.EDSLIDE.frame('bridge');}catch(e){}};setTimeout(run,600);setTimeout(run,2000);}catch(e){}};
+  if(fr.contentDocument&&fr.contentDocument.readyState==='complete')go();fr.addEventListener('load',go);}
+ const frames=()=>D.querySelectorAll('body>.aeroov:not(.sxov) iframe').forEach(intoFrame);
+ new MutationObserver(frames).observe(D.body,{childList:true});frames();
 })();
 // every question the page can show, after all the course changes above
 ALL.length=0;UNITS.forEach(u=>ALL.push(...u.qs));

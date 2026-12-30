@@ -1,10 +1,20 @@
 /* Teacher app: keeps a copy of the teacher site so the installed app opens even without internet.
    The page itself is always fetched fresh when online (so updates show up right away); the saved copy is used only when offline.
    Only the teacher page is controlled. Student pages are never touched. */
-const CACHE = 'engineering-teacher-v12';
+const CACHE = 'engineering-teacher-v13';
 const CORE = ['teacher-asd123.html', 'teacher.webmanifest', 'mva2-icon-192.png', 'mva2-icon-512.png', 'mva2-icon-maskable-512.png', 'mva2-apple-touch-icon.png'];
-const CDN = /^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
+const CDN = /^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
+const T3B = 'https://cdn.jsdelivr.net/npm/three@0.163.0/';
+// every 3D file the simulators, Structure Lab and CAD Studio use: saved when the app installs, so 3D works offline after one online visit
+const T3 = ['build/three.module.js', 'examples/jsm/controls/OrbitControls.js', 'examples/jsm/controls/TransformControls.js',
+  'examples/jsm/postprocessing/EffectComposer.js', 'examples/jsm/postprocessing/RenderPass.js', 'examples/jsm/postprocessing/UnrealBloomPass.js',
+  'examples/jsm/postprocessing/OutputPass.js', 'examples/jsm/postprocessing/ShaderPass.js', 'examples/jsm/postprocessing/MaskPass.js', 'examples/jsm/postprocessing/Pass.js',
+  'examples/jsm/shaders/CopyShader.js', 'examples/jsm/shaders/LuminosityHighPassShader.js', 'examples/jsm/shaders/OutputShader.js',
+  'examples/jsm/environments/RoomEnvironment.js'].map(p => T3B + p);
+// if a school filter blocks jsdelivr and there is no saved copy yet, the same files come from unpkg instead
+const ALT = url => url.startsWith(T3B) ? url.replace(T3B, 'https://unpkg.com/three@0.163.0/') : null;
+const save3D = c => Promise.allSettled(T3.map(u => c.match(u, { ignoreVary: true }).then(m => m || fetch(u, { mode: 'cors' }).then(res => res.ok ? c.put(u, res) : Promise.reject()).catch(() => { const a = ALT(u); return fetch(a, { mode: 'cors' }).then(res => res.ok ? c.put(u, res) : null); }))));
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).then(() => save3D(c))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('engineering-teacher-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
@@ -19,6 +29,9 @@ self.addEventListener('fetch', e => {
   if (u.origin === location.origin && CORE.some(f => u.pathname.endsWith('/' + f))) { e.respondWith(caches.match(r, { ignoreSearch: true }).then(m => m || fetch(r))); return; }
   // fonts and 3D libraries from the web: use the saved copy, refresh it in the background
   if (CDN.test(r.url)) {
-    e.respondWith(caches.open(CACHE).then(c => c.match(r).then(m => { const net = fetch(r).then(res => { if (res.ok || res.type === 'opaque') c.put(r, res.clone()); return res; }).catch(() => m); return m || net; })));
+    e.respondWith(caches.open(CACHE).then(c => c.match(r, { ignoreVary: true }).then(m => {
+      const alt = () => { const a = ALT(r.url); return a ? fetch(a, { mode: 'cors', credentials: 'omit' }).then(res => { if (res.ok) c.put(r, res.clone()); return res; }) : Promise.reject(new Error('offline')); };
+      const net = fetch(r).then(res => { if (res.ok || res.type === 'opaque') { c.put(r, res.clone()); return res; } return m || alt().catch(() => res); }).catch(() => m || alt());
+      return m || net; })));
   }
 });
