@@ -1671,7 +1671,7 @@ body.printing-ho .pjc-btns{display:none!important}
 #daytabs.daytabs>.dtab span{white-space:normal!important;overflow-wrap:break-word;hyphens:auto}
 #daytabs .dtrow{grid-column:1/-1;font:800 .78rem/1.2 var(--f-display,system-ui);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:8px 2px 0}
 @media (max-width:560px){#daytabs.daytabs>.dtab{flex-direction:column;gap:0;padding:4px 2px}#daytabs.daytabs>.dtab span{font-size:.62rem!important;text-align:center!important}#daytabs.daytabs>.dtab b{font-size:.8rem}}
-.exfb textarea{width:100%}
+.exfb textarea{width:100%;min-height:3.2em;font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}.exfb .exck{flex-direction:row!important;align-items:center;gap:10px;font-size:1.05rem}.exfb .exck input{width:24px;height:24px;accent-color:var(--accent,#7C3AED)}
 #gradeBtn[aria-pressed="true"]{border-color:var(--ink);font-weight:700}.gwarn{border:3px solid #F59E0B;background:rgba(245,158,11,.14);border-radius:14px;padding:12px 16px;margin:18px 0 8px;font-size:1.05rem}.gscale,.pjfail{table-layout:fixed;width:100%}.gscale td,.gscale th,.pjfail td,.pjfail th,.glate td,.glate th{text-align:center!important;width:auto!important;white-space:nowrap}.glate{table-layout:fixed;width:100%}.gbul li{margin:4px 0}.gsum td{text-align:left!important;width:auto!important;font-weight:400}.gsum td:first-child{white-space:nowrap;width:1%!important}.gsum td:nth-child(2){font-weight:800;white-space:nowrap;width:1%!important}.gsec{margin-top:28px;padding-top:14px;border-top:3px solid var(--line)}.gmode{margin:4px 0 8px;display:flex;gap:8px;flex-wrap:wrap}.gmode .sxchip{background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:700;min-height:40px;cursor:pointer}.gmode .sxchip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.gcalc th:last-child{white-space:nowrap}.gcalcbox h4{margin:14px 0 4px}.gcalc{margin-top:12px}.gbig{font-size:1.25rem}
 .ggroup ul{margin:6px 0 0 18px}.ggroup{border-color:#6366F1;background:rgba(99,102,241,.1)}.pjci{border-style:dashed}.pjdaycard.pjdc-wait{opacity:.75}
 .ixfx .fxpanel svg{max-height:240px}.ixt{font:600 11px var(--f-body,system-ui);fill:var(--ink)}.ixt.ixs{font-size:10.5px;fill:var(--muted)}.ixt.ixb{font-weight:800;font-size:12px}.ixt.ixw{fill:#fff;font-weight:800}.ixt.ixbig{font:800 17px var(--f-display,system-ui)}.ixt.ixans{fill:var(--good)}
@@ -2166,7 +2166,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else st
    - Ch 1 Intro (1 week): Basic's Intro lessons,
    - Ch 2–7 Civil, Mechanical, Electrical, Aerospace, Chemical, Nuclear (1 week each): a refresher of Basic, 3 deeper lessons with more math
      (from the Honors lessons) and a section review with a 30-question check. Students work through them on their own,
-   - 2 exams, each with a full study week (4 study days, then the test on paper): Exam 1 after Mechanical, Exam 2 after Nuclear,
+   - 2 exams, each with a full study week (4 study days, then the test on paper): Exam 1 after Electrical, Exam 2 after Software (each unit and each exam week is 4 days),
    - then 8 weeks of projects the students choose: Project 1 (2 weeks), Project 2 (2 weeks), Final project (4 weeks).
      Each project uses what was learned: a structure is Civil, moving parts are Mechanical, a circuit is Electrical, and so on.
    - 85 days = 17 weeks. Grading: 30% coursework, 25% exams, 25% projects (12.5% each), 20% final project.
@@ -2181,13 +2181,13 @@ window.ADVTRANSFORM = function (code) {
 
   // ---- Lesson 1.1: welcome, objective, grading section and grading questions ----
   rep('Welcome to Basic Engineering! This course is hands-on: you will build prototypes and run experiments, some of which involve launching or throwing objects like bottle rockets.',
-      'Welcome to Advanced Engineering! In 9 weeks you go deeper into every major field of engineering, from Civil to Nuclear, with more math. Then you spend 8 weeks designing and building three projects of your own.');
+      'Welcome to Advanced Engineering! In 8 weeks you go deeper into every major field of engineering, from Civil to Software, with more math. Then you spend 8 weeks designing and building three projects of your own.');
   rep('<li>Describe how your grade is made: classwork, tests and the final project</li>',
       '<li>Describe how your grade is made: coursework, exams, projects and the final project</li>');
   repRe(/(<h3>📊 How your grade works<\/h3><p>[^\n]*\n)<table class="rub gsum"><tbody><tr><td><b>📘 Classwork<\/b><\/td><td>40%<\/td>[^\n]*\n\$\{box\('📘 Classwork \(40%\)'[\s\S]*?\$\{box\('Grading scale'/,
     '<table class="rub gsum"><tbody><tr><td><b>📘 Coursework</b></td><td>30%</td><td>This website: every lesson, section review, study day and test day</td></tr><tr><td><b>📝 Exams</b></td><td>25%</td><td>2 exams on paper</td></tr><tr><td><b>🛠️ Projects</b></td><td>25%</td><td>2 two-week projects you choose (12.5% each)</td></tr><tr><td><b>🏆 Final project</b></td><td>20%</td><td>Your own four-week final project</td></tr></tbody></table>\n' +
-    "${box('📘 Coursework (30%)','<ul><li><b>Daily work:</b> every lesson, section review, study day and test day is worth <b>1 point</b>. Finish it and screenshot its card.</li><li><b>Work on your own:</b> read the lesson, work the examples on paper, then answer the questions. That is your daily task.</li><li><b>Turn in every Friday:</b> put the week’s screenshots in a Google Doc or straight into Canvas and submit them.</li><li><b>Late work:</b> −1 point for each day late. 5 of 5, one day late, is 4.</li><li><b>Exceptions</b> must be talked about with your teacher <b>before</b> the due date. Excused absences can get an extension.</li></ul>')}\n" +
-    "${box('📝 Exams (25%)','<ul><li><b>2 exams on paper:</b> Exam 1 (Intro, Civil and Mechanical) and Exam 2 (Electrical, Aerospace, Chemical and Nuclear).</li><li>Each exam gets a <b>full study week</b>: flashcards and matching, formula practice, 2 practice exams, then the test day.</li></ul>')}\n" +
+    "${box('📘 Coursework (30%)','<ul><li><b>Daily work:</b> every lesson, section review, study day and test day is worth <b>1 point</b>. Finish it and screenshot its card.</li><li><b>Work on your own:</b> read the lesson, work the examples on paper, then answer the questions. That is your daily task.</li><li><b>Turn in every Friday:</b> put the week’s screenshots in a Google Doc or straight into Canvas and submit them.</li><li><b>Late work:</b> −1 point (one day’s work) for each day late, off what you would have earned when you turned it in. 5 of 5, one day late, is 4. 4 of 5, one day late, is 3.</li><li><b>Never turn in less to beat the deadline:</b> 3 of 5 on time is 3, but all 5 one day late is 4. Unfinished days add up fast: one unfinished day every week, not done in class and not finished at home, drops your classwork to about 80% (B−).</li><li><b>Extensions are given for excused absences only.</b> If you know you will be absent, or plan to be, tell your teacher in advance whenever you can. All the course material is on this website, so you can do the work from home.</li></ul>')}\n" +
+    "${box('📝 Exams (25%)','<ul><li><b>2 exams on paper:</b> Exam 1 (Intro, Civil, Mechanical and Electrical) and Exam 2 (Aerospace, Chemical, Nuclear and Software).</li><li>Each exam gets a <b>4-day study week</b>: words and formulas, 2 practice exams, then the test on day 4.</li></ul>')}\n" +
     "${box('🛠️ Projects (25%) and 🏆 Final project (20%)','<ul><li>The last <b>8 weeks</b> are projects, and <b>you choose them</b>. Your teacher approves each proposal before you build.</li><li><b>Project 1 and Project 2:</b> two weeks each, 12.5% each.</li><li><b>Final project:</b> four weeks, 20%. It combines at least two fields of engineering.</li><li>Every project uses what you learned. A structure is Civil engineering, moving parts are Mechanical, a circuit is Electrical, and so on, so you use those formulas in your design.</li></ul>')}\n" +
     "${box('Grading scale'", true);
   repRe(/mq\('What part of your grade is classwork \(daily work and project weeks\)\?'[\s\S]*?mq\('How many tests on paper are there\?',\['1','2','3','6'\],2,'Look at Tests\.','There are 3 tests on paper\.'\)/,
@@ -2199,7 +2199,7 @@ window.ADVTRANSFORM = function (code) {
     "  mq('What is the penalty for late work?',['No penalty','−1 point for each day late','A zero','−5 points total'],1,'Look at Late work.','You lose 1 point for each day late.'),\n" +
     "  mq('How long is the final project?',['1 week','2 weeks','4 weeks','8 weeks'],2,'Look at Projects.','Project 1 and Project 2 are two weeks each, and the final project is four weeks.'),\n" +
     "  mq('Who picks your project topics?',['The teacher assigns them','You do, and your teacher approves your proposal','Your group votes','They are random'],1,'Look at Projects.','You choose each topic, and your teacher approves the proposal before you start.'),\n" +
-    "  mq('How many exams on paper are there?',['1','2','3','6'],1,'Look at Exams.','There are 2 exams: one after Mechanical and one after Nuclear.')");
+    "  mq('How many exams on paper are there?',['1','2','3','6'],1,'Look at Exams.','There are 2 exams: one after Electrical and one after Software.')");
   code = code.split('Basic Engineering').join('Advanced Engineering');
 
   var MARK = '// every question the page can show, after all the course changes above';
@@ -2289,8 +2289,15 @@ function ADVPATCH() {
     SEC.push({ n: name, ids: [wk], color: c.color });
   });
 
-  // ---- 3. two exams, each with a full study week: 4 study days, then the test on paper ----
-  var EXAMS = [{ n: 1, wk: 191, after: 'Mechanical', cover: ['Intro', 'Civil', 'Mechanical'] }, { n: 2, wk: 192, after: 'Nuclear', cover: ['Electrical', 'Aerospace', 'Chemical', 'Nuclear'] }];
+  // ---- 2b. Software Engineering (block coding), right after Nuclear ----
+  (function () { var su = UNITS.find(function (u) { return u.wk === 71; }), sc = window.SOFTSEC; if (!su || !sc) return;
+    NEW.push(su); SEC.push(sc);
+    var sp = su.days.map(function (d, k) { return su.qs.filter(function (q) { return q.d === k + 1 && !d.um; }); }).filter(function (a) { return a.length; });
+    CH.push({ n: 'Software', ch: SEC.length, c: { n: 'Software', color: sc.color }, pools: sp, wk: 71, L: [{ v: (su.vocab || []).filter(Array.isArray), f: [] }] });
+  })();
+
+  // ---- 3. two exams, each with a full study week: 3 study days, then the test on paper ----
+  var EXAMS = [{ n: 1, wk: 191, after: 'Electrical', cover: ['Intro', 'Civil', 'Mechanical', 'Electrical'] }, { n: 2, wk: 192, after: 'Software', cover: ['Aerospace', 'Chemical', 'Nuclear', 'Software'] }];
   var regen = function (q, seed) { var z = clone(q); if (q.g) { var y = q.g(mkR(seed)); z.p = ADVT(y[0]); z.a = y[1]; z.u = y[2] || ''; z.h = y[3]; z.s = y[4] ? ADVT(y[4]) : y[4]; } return z; };
   var shuf = function (a, seed) { a = a.slice(); var s = seed >>> 0; for (var j = a.length - 1; j > 0; j--) { s = (s * 1103515245 + 12345) >>> 0; var k = s % (j + 1); var t = a[j]; a[j] = a[k]; a[k] = t; } return a; };
   EXAMS.forEach(function (X) {
@@ -2326,12 +2333,12 @@ function ADVPATCH() {
       { t: 'Practice exam 2', sh: 'Practice exam 2', qt: 'Exam ' + X.n + ' practice exam 2', lm: 'Instructions', lq: 'Questions', ls: 'Start practice exam 2 →', html: eb(4, label + ' · Practice exam 2') + '<p class="bigidea">Look at what you missed on practice exam 1 and review it, then take practice exam 2. It has different questions and new numbers. Aim for 80% or more. Tomorrow is the test.</p><div class="example"><span class="eyebrow">Tomorrow is test day</span><p>Bring a pencil, an eraser and a scientific calculator. Get some sleep.</p></div><h3>Formulas to know</h3>' + ftab }];
     var TL = ['Flashcards and matching', 'Formula practice', 'Practice exam 1', 'Practice exam 2', 'The lessons and my notes'];
     var k = 'ex' + X.n, sel = function (id, l, o) { return '<label class="pjfld"><span>' + l + '</span><select data-pjk="' + k + '_' + id + '"><option value="">Choose…</option>' + o.map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></label>'; };
-    days.push({ t: 'Test day', sh: 'Test day', html: '<span class="eyebrow">Exam ' + X.n + ' study week · Test day</span><h2>Test day: ' + label + '</h2><p class="bigidea">Today you take Exam ' + X.n + ' on paper in class. Afterward, tell us how you studied and what helped. Fill in every box, then screenshot your feedback card for Canvas.</p>' +
+    days.push({ t: 'Test day', sh: 'Test day', html: '<span class="eyebrow">Exam ' + X.n + ' study week · Test day</span><h2>Test day: ' + label + '</h2><p class="bigidea">Today you take Exam ' + X.n + ' on paper in class. After the exam, take 2 minutes to answer the 4 questions below, then screenshot your feedback card for Canvas.</p>' +
       '<div class="example"><span class="eyebrow">Bring</span><ul><li>A pencil and an eraser</li><li>A scientific calculator</li><li>Your teacher will tell you whether you can use a formula sheet.</li></ul></div>' +
-      '<section class="pjf exfb"><h3>📝 Exam feedback</h3><div class="pjgrid">' + sel('used', 'The tool I used the most', TL) + sel('best', 'The tool that helped me the most', TL) + sel('least', 'The tool that helped me the least', TL) + sel('min', 'Time I studied outside class', ['None', 'Under 30 minutes', '30 to 60 minutes', '1 to 2 hours', 'Over 2 hours']) + sel('conf', 'How ready I felt for the exam', ['1 · Not ready', '2', '3 · OK', '4', '5 · Very ready']) + '<label class="pjfld wide"><span>One topic I still want help with</span><input type="text" data-pjk="' + k + '_help" autocomplete="off"></label></div></section>' +
+      '<section class="pjf exfb"><h3>📝 Exam feedback</h3><div class="pjgrid">' + '<label class="pjfld wide exck"><input type="checkbox" data-pjk="' + k + '_took"> <span><b>I took the exam</b></span></label><label class="pjfld wide"><span>What I struggled with most</span><textarea data-pjk="' + k + '_hard" rows="2" autocomplete="off"></textarea></label>' + sel('best', 'What helped me the most', TL.concat(['In-class review'])) + '<label class="pjfld wide"><span>What would help before the next exam, or anything that was not covered well enough</span><textarea data-pjk="' + k + '_fix" rows="2" autocomplete="off"></textarea></label></div></section>' +
       '<div data-excard="' + X.n + '" data-exwk="' + wk + '"></div>' });
     var LAB = ['Study 1', 'Study 2', 'Practice 1', 'Practice 2', 'Test day'];
-    NEW.push({ id: 'w' + wk, wk: wk, fig: null, name: 'Exam ' + X.n, dn: function (k) { return LAB[k - 1]; }, named: true, sub: 'Study week: 4 study days, then Exam ' + X.n + ' on paper', title: 'Exam ' + X.n, color: after ? after.color : '--u-sum',
+    NEW.push({ id: 'w' + wk, wk: wk, fig: null, name: 'Exam ' + X.n, dn: function (k) { return (days.length === 4 ? ['Study', 'Practice 1', 'Practice 2', 'Test day'] : LAB)[k - 1]; }, named: true, sub: 'Study week: 3 study days, then Exam ' + X.n + ' on paper', title: 'Exam ' + X.n, color: after ? after.color : '--u-sum',
       days: days, qs: Q, rules: [], vocab: V, G: null, rvPairs: V, rvFixed: {}, noRev: true, keepAll: true, rt: true, afterDay: 99, after: function () { return ''; }, score: [3, 4], exk: { prac: [3, 4], test: [] } });
     prac.push('w' + wk + 'd3', 'w' + wk + 'd4');
     if (after) after.ids.push(wk);
@@ -2344,7 +2351,8 @@ function ADVPATCH() {
     ['Electrical', 'A circuit: lights, a sensor, a motor, an alarm or anything with a battery.', 'Ohm’s law, series and parallel, Kirchhoff’s laws, power'],
     ['Aerospace', 'Something that flies or falls: a glider, parachute, rocket or wing.', 'The lift equation, drag, lift-to-drag ratio, the rocket equation'],
     ['Chemical', 'Mixing, reacting, filtering or cleaning: a filter, a reaction, a solution.', 'Moles, molarity, yield, pH'],
-    ['Nuclear', 'Radiation, decay or energy: a half-life model, shielding test or reactor model.', 'Half-life and activity, dose and shielding, fission energy']];
+    ['Nuclear', 'Radiation, decay or energy: a half-life model, shielding test or reactor model.', 'Half-life and activity, dose and shielding, fission energy'],
+    ['Software', 'Code: a robot, a game, an app or anything that follows a program.', 'Algorithms, loops, conditionals and variables']];
   var fieldMap = '<p class="cap">Your project is graded on how well it uses what you learned. Find every row that fits your idea. Each one is a field your project uses, and its formulas go in your design math.</p><table class="rub"><thead><tr><th scope="col">If your project has…</th><th scope="col">it uses</th><th scope="col">so your math includes</th></tr></thead><tbody>' + FIELDS.map(function (f) { return '<tr><td>' + f[1] + '</td><td><b>' + f[0] + '</b></td><td>' + f[2] + '</td></tr>'; }).join('') + '</tbody></table>';
   var RUB_MINOR = [['Proposal', 'A clear problem, criteria and constraints, and the fields it uses', 20], ['Design and math', 'Sketches, plus calculations that use the formulas from each field', 25], ['Build and testing', 'A working build, a fair test with data, one improvement', 30], ['Presentation', '3 to 5 slides: goal, design and math, data, what you learned', 25]];
   var RUB_FINAL = [['Proposal', 'Combines at least two fields; clear criteria and constraints', 10], ['Research and design', 'Sketches or CAD, and calculations from every field it uses', 20], ['Build', 'A working, well-made build', 30], ['Testing and improvement', 'Fair tests with data, at least one redesign', 15], ['Documentation', 'Engineering notes: daily log, decisions, photos', 10], ['Presentation', '6 slides plus a demo', 15]];
@@ -2438,9 +2446,10 @@ function ADVPATCH() {
   if (intro) intro.after = function () { return ''; };
   if (!UNITS.some(function (u) { return u.id === S.tab; })) { S.tab = UNITS[0].id; S.day = 1; }
   if (typeof FX === 'object' && FX) FX.decorate = function (r) { if (r && r.dataset) r.dataset.fed = '1'; };
-  if (typeof exCardHTML === 'function') { var _exc = exCardHTML; exCardHTML = function (n, wk) { return String(_exc(n, wk)).split('Test-week feedback').join('Exam feedback'); }; }
-  window.ADV_TESTDAYS = true; /* test days count as days here (85 days in all) */
+  if (typeof exCardHTML === 'function') { var _exc = exCardHTML; exCardHTML = function (n, wk) { return String(_exc(n, wk)).split('Exam feedback').join('Exam feedback'); }; }
+  window.ADV_TESTDAYS = true; /* test days count as days here (80 days in all) */
   if (typeof window.EDTABSBUILD === 'function') window.EDTABSBUILD(); /* one tab per release link */
+  if (window.COURSE_V2 && window.V2APPLY) window.V2APPLY(); /* four sections: Exam 1, Exam 2, Projects 1 and 2, Final project */
 
   // ---- 6. rubric page and grade calculator: 30% coursework, 25% exams, 25% projects, 20% final project ----
   var cwDays = function () { return UNITS.filter(function (u) { return !u.pw; }).reduce(function (a, u) { return a + u.days.length; }, 0); };
@@ -2460,10 +2469,10 @@ function ADVPATCH() {
     var inp = function (k, l, u, ph) { return '<label class="pjfld"><span>' + l + '</span><span class="pjin"><input type="text" inputmode="decimal" data-gr="' + k + '" value="' + esc(grT(k)) + '" placeholder="' + (ph || '') + '" autocomplete="off"><em>' + u + '</em></span></label>'; };
     var tm = grT('tm') || 'all', mode = '<div class="sxchips gmode" role="radiogroup">' + [['all', 'Average %'], ['each', 'Each exam']].map(function (x) { return '<button type="button" class="sxchip" data-grm="tm" data-v="' + x[0] + '" aria-pressed="' + (tm === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
     var gl = function (a) { return '<ul class="gbul">' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; };
-    sheet.innerHTML = '<section class="lesson"><span class="eyebrow">Advanced Engineering</span><h2>Course rubric</h2><p class="bigidea">9 weeks of lessons and exams, then 8 weeks of projects you choose. Your class grade has four parts.</p>' +
+    sheet.innerHTML = '<section class="lesson"><span class="eyebrow">Advanced Engineering</span><h2>Course rubric</h2><p class="bigidea">8 weeks of lessons and exams, then 8 weeks of projects you choose. Your class grade has four parts.</p>' +
       '<table class="rub gsum"><tbody><tr><td><b>📘 Coursework</b></td><td>30%</td><td>This website: every lesson, section review, study day and test day</td></tr><tr><td><b>📝 Exams</b></td><td>25%</td><td>2 exams on paper</td></tr><tr><td><b>🛠️ Projects</b></td><td>25%</td><td>Project 1 and Project 2, two weeks each (12.5% each)</td></tr><tr><td><b>🏆 Final project</b></td><td>20%</td><td>Your own four-week final project</td></tr></tbody></table>' +
-      '<h2 class="gsec">📘 Coursework · 30%</h2>' + gl(['<b>Daily work:</b> every lesson, section review, study day and test day is worth 1 point. There are <b>' + cwDays() + '</b> points in all.', '<b>Work on your own:</b> read the lesson, work the examples on paper, then answer the questions. You need 100% to finish a lesson, with one free miss per attempt.', '<b>Turn in every Friday:</b> put the week’s screenshots in a Google Doc or straight into Canvas and submit them.', '<b>⏰ Late:</b> −1 point for each day late, off what you earned.', '<b>Exceptions</b> must be talked about with your teacher <b>before</b> the due date. Excused absences can get an extension.']) +
-      '<h2 class="gsec">📝 Exams · 25%</h2>' + gl(['<b>2 exams</b> on paper, half of this part each: Exam 1 (Intro, Civil and Mechanical) and Exam 2 (Electrical, Aerospace, Chemical and Nuclear).', 'Each exam has a full study week: words, formula practice, 2 practice exams, then the test day. Those days count as daily work.']) +
+      '<h2 class="gsec">📘 Coursework · 30%</h2>' + gl(['<b>Daily work:</b> every lesson, section review, study day and test day is worth 1 point. There are <b>' + cwDays() + '</b> points in all.', '<b>Work on your own:</b> read the lesson, work the examples on paper, then answer the questions. You need 100% to finish a lesson, with one free miss per attempt.', '<b>Turn in every Friday:</b> put the week’s screenshots in a Google Doc or straight into Canvas and submit them.', '<b>⏰ Late:</b> −1 point (one day’s work) for each day late, taken off what you would have earned when you turned it in. 5 of 5, one day late = 4. 4 of 5, one day late = 3.', '<b>Never turn in less to beat the deadline.</b> Your points come from the work you finish, so late work still counts: 3 of 5 on time = 3, but all 5 one day late = 4. Finish everything, even if it is late.', '<b>Extensions are given for excused absences only.</b> If you know you will be absent, or plan to be, tell your teacher in advance whenever you can. All the course material is on this website, so you can do the work from home.']) +
+      '<h2 class="gsec">📝 Exams · 25%</h2>' + gl(['<b>2 exams</b> on paper, half of this part each: Exam 1 (Intro, Civil, Mechanical and Electrical) and Exam 2 (Aerospace, Chemical, Nuclear and Software).', 'Each exam has a 4-day study week: words and formulas, 2 practice exams, then the test on day 4. Those days count as daily work.']) +
       '<h2 class="gsec">🛠️ Projects · 25%</h2>' + gl(['The last 8 weeks are projects, and <b>you choose them</b>. Your teacher approves each proposal before you build.', '<b>Project 1 and Project 2:</b> two weeks each, <b>12.5% each</b>. Each uses at least one field you learned: a structure is Civil, moving parts are Mechanical, a circuit is Electrical, and so on.', 'Each is scored out of 100: proposal 20, design and math 25, build and testing 30, presentation 25.']) +
       '<h2 class="gsec">🏆 Final project · 20%</h2>' + gl(['Four weeks, your choice, and it must <b>combine at least two fields</b> of engineering.', 'Scored out of 100: proposal 10, research and design 20, build 30, testing and improvement 15, documentation 10, presentation 15.']) +
       '<h3>Grading scale</h3><table class="rub gscale"><tbody><tr><td><b>A+</b> 97 · <b>A</b> 93 · A− 90</td><td><b>B+</b> 87 · <b>B</b> 83 · B− 80</td><td><b>C+</b> 77 · <b>C</b> 73 · C− 70</td><td><b>D+</b> 67 · <b>D</b> 63 · D− 60</td><td><b>F</b> below 60</td></tr></tbody></table><p class="cap">Each number is the lowest % for that grade.</p>' +
@@ -2540,7 +2549,7 @@ window.AEROBUILD = function (raw) {
     79: A, 80: A, 82: A,
     83: function (b, a) {
       a = sub(a, '3 projects (the payload parachute, the paper airplane and the water bottle rocket), <b>pass or fail</b>, done as a group, <b>5 points each</b>.', '3 projects (the payload parachute, the paper airplane and the water bottle rocket), <b>pass or fail</b>, done as a group, <b>5 points each</b>.');
-      a = sub(a, 'Failing projects adds up: 1 failed project = 94% (A), 2 failed = 88% (B+) and 3 failed = 82% (B−) in classwork, even with all your daily work done.', 'Failing projects adds up: each failed project costs 5 classwork points, even with all your daily work done.');
+      a = sub(a, 'Failing projects adds up: 1 failed project = 94% (A), 2 failed = 88% (B+) and 3 failed = 82% (B−) in classwork, even with all your daily work done.', 'Projects are <b>pass or fail</b>: pass and the group gets all 5 points, fail and it gets 0. With every daily point earned, 1 failed project = 93.3% (A), 2 = 86.7% (B) and 3 = 80% (B−) in classwork.');
       return sub(a, 'Exam 1 (Intro through Nuclear), Exam 2 (Forces and Airplanes), Exam 3 (Helicopters, Rockets and Orbits).', '<span class="examcov0"></span>');
     },
     84: A,
@@ -2866,7 +2875,7 @@ function ELEPATCH() {
     var d = u.days[0]; d.t = 'Review + practice exam';
     var pd = Object.getOwnPropertyDescriptor(d, 'html'), fix = function (h) { return typeof h !== 'string' ? h : h.replace(/Test prep 2/g, 'Review day').replace(/test week/g, 'exam days').replace(/Practice exam 1/g, 'Practice exam'); };
     if (pd && pd.get) { var g0 = pd.get; Object.defineProperty(d, 'html', { get: function () { return fix(g0.call(this)); }, configurable: true, enumerable: true }); } else d.html = fix(d.html);
-    var t = u.days[1], pt = Object.getOwnPropertyDescriptor(t, 'html'), fixT = function (h) { return typeof h !== 'string' ? h : h.replace(/test week/g, 'exam days').replace(/Test-week feedback/g, 'Exam feedback').replace(/You used every study tool this week\./g, 'You reviewed and took the practice exam.').replace(/<option[^>]*>(Practice exam 2|Matching|Fill in the blank)<\/option>/g, '').replace(/Practice exam 1/g, 'Practice exam'); };
+    var t = u.days[1], pt = Object.getOwnPropertyDescriptor(t, 'html'), fixT = function (h) { return typeof h !== 'string' ? h : h.replace(/test week/g, 'exam days').replace(/Exam feedback/g, 'Exam feedback').replace(/You used every study tool this week\./g, 'You reviewed and took the practice exam.').replace(/<option[^>]*>(Practice exam 2|Matching|Fill in the blank)<\/option>/g, '').replace(/Practice exam 1/g, 'Practice exam'); };
     if (pt && pt.get) { var g1 = pt.get; Object.defineProperty(t, 'html', { get: function () { return fixT(g1.call(this)); }, configurable: true, enumerable: true }); } else t.html = fixT(t.html);
     u.score = [1];
   });
@@ -3093,13 +3102,13 @@ function HONPATCH() {
       '<h3>Formulas to know</h3><div class="tblwrap"><table class="ftab"><tbody>' + F.map(function (f) { return '<tr><th scope="row">' + f[0] + '</th><td>' + f[1] + '</td></tr>'; }).join('') + '</tbody></table></div>';
     var TL = ['The field review days', 'The practice exam', 'Flashcards and matching', 'The lessons and my notes', 'The formula sheet'];
     var k = 'ex' + X.n, sel = function (id, l, o) { return '<label class="pjfld"><span>' + l + '</span><select data-pjk="' + k + '_' + id + '"><option value="">Choose…</option>' + o.map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></label>'; };
-    var test = '<span class="eyebrow">Exam ' + X.n + ' · Test day</span><h2>Test day: ' + label + '</h2><p class="bigidea">Today you take Exam ' + X.n + ' on paper in class. Afterward, tell us how you studied and what helped. Fill in every box, then screenshot your feedback card for Canvas.</p>' +
+    var test = '<span class="eyebrow">Exam ' + X.n + ' · Test day</span><h2>Test day: ' + label + '</h2><p class="bigidea">Today you take Exam ' + X.n + ' on paper in class. After the exam, take 2 minutes to answer the 4 questions below, then screenshot your feedback card for Canvas.</p>' +
       '<div class="example"><span class="eyebrow">Bring</span><ul><li>A pencil and an eraser</li><li>A scientific calculator</li><li>Your teacher will tell you whether you can use a formula sheet.</li></ul></div>' +
-      '<section class="pjf exfb"><h3>📝 Exam feedback</h3><div class="pjgrid">' + sel('used', 'The tool I used the most', TL) + sel('best', 'The tool that helped me the most', TL) + sel('least', 'The tool that helped me the least', TL) + sel('min', 'Time I studied outside class', ['None', 'Under 30 minutes', '30 to 60 minutes', '1 to 2 hours', 'Over 2 hours']) + sel('conf', 'How ready I felt for the exam', ['1 · Not ready', '2', '3 · OK', '4', '5 · Very ready']) + '<label class="pjfld wide"><span>One topic I still want help with</span><input type="text" data-pjk="' + k + '_help" autocomplete="off"></label></div></section>' +
+      '<section class="pjf exfb"><h3>📝 Exam feedback</h3><div class="pjgrid">' + '<label class="pjfld wide exck"><input type="checkbox" data-pjk="' + k + '_took"> <span><b>I took the exam</b></span></label><label class="pjfld wide"><span>What I struggled with most</span><textarea data-pjk="' + k + '_hard" rows="2" autocomplete="off"></textarea></label>' + sel('best', 'What helped me the most', TL.concat(['In-class review'])) + '<label class="pjfld wide"><span>What would help before the next exam, or anything that was not covered well enough</span><textarea data-pjk="' + k + '_fix" rows="2" autocomplete="off"></textarea></label></div></section>' +
       '<div data-excard="' + X.n + '" data-exwk="' + wk + '"></div>';
     Q.forEach(function (q, j) { q.d = 1; q.n = j + 1; q.id = 'w' + wk + 'd1q' + (j + 1); });
     var LAB = ['Day 1', 'Day 2'];
-    NEW.push({ id: 'w' + wk, wk: wk, fig: null, name: 'Exam ' + X.n, dn: function (k) { return LAB[k - 1]; }, named: true, sub: 'Review day with a practice exam, then Exam ' + X.n + ' on paper', title: 'Exam ' + X.n, color: after ? after.color : '--u-sum',
+    NEW.push({ id: 'w' + wk, wk: wk, fig: null, name: 'Exam ' + X.n, dn: function (k) { return (days.length === 4 ? ['Study', 'Practice 1', 'Practice 2', 'Test day'] : LAB)[k - 1]; }, named: true, sub: 'Review day with a practice exam, then Exam ' + X.n + ' on paper', title: 'Exam ' + X.n, color: after ? after.color : '--u-sum',
       days: [{ t: 'Review + practice exam', qt: 'Exam ' + X.n + ' practice exam', lm: 'Instructions', lq: 'Questions', ls: 'Start the practice exam →', html: guide }, { t: 'Test day', html: test }],
       qs: Q, rules: [], vocab: [], G: null, rvPairs: [], rvFixed: {}, noRev: true, keepAll: true, rt: true, afterDay: 99, after: function () { return ''; }, score: [1], exk: { prac: [1], test: [] } });
     prac.push('w' + wk + 'd1');
@@ -3119,7 +3128,7 @@ function HONPATCH() {
   // Basic’s formula slider widget labels symbols from Basic’s own lessons (it would call T “flight time” in T = 2πr ÷ v), so Honors leaves it off; tap-to-solve stays
   if (typeof FX === 'object' && FX) FX.decorate = function (r) { if (r && r.dataset) r.dataset.fed = '1'; };
   // the exam feedback card: Honors has one review day, not a test week of three prep days
-  if (typeof exCardHTML === 'function') { var _exc = exCardHTML; exCardHTML = function (n, wk) { return String(_exc(n, wk)).split('Test-week feedback').join('Exam feedback').split('Finish all three prep days').join('Finish the review day'); }; }
+  if (typeof exCardHTML === 'function') { var _exc = exCardHTML; exCardHTML = function (n, wk) { return String(_exc(n, wk)).split('Exam feedback').join('Exam feedback').split('Finish all three prep days').join('Finish the review day'); }; }
 
   // ---- course rubric and grade calculator: 40% coursework, 40% exams, 20% capstone proposal ----
   var cwDays = function () { return UNITS.reduce(function (a, u) { return a + u.days.length; }, 0); };
@@ -3140,7 +3149,7 @@ function HONPATCH() {
     var gl = function (a) { return '<ul class="gbul">' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; };
     sheet.innerHTML = '<section class="lesson"><span class="eyebrow">Honors Engineering · Semester 1</span><h2>Course rubric</h2><p class="bigidea">Semester 1 is advanced study of every field of engineering and getting ready for your capstone. Your semester grade has three parts.</p>' +
       '<table class="rub gsum"><tbody><tr><td><b>📘 Coursework</b></td><td>40%</td><td>This website: every lesson, field review and exam review day</td></tr><tr><td><b>📝 Exams</b></td><td>40%</td><td>3 exams on paper</td></tr><tr><td><b>🧭 Capstone proposal</b></td><td>20%</td><td>Your written proposal and pitch at the end of Capstone prep</td></tr></tbody></table>' +
-      '<h2 class="gsec">📘 Coursework · 40%</h2>' + gl(['<b>Daily work:</b> every lesson, field review and exam day is worth 1 point. There are <b>' + cwDays() + '</b> points in all.', '<b>Independent study:</b> this course moves fast and expects you to work on your own. Read the lesson, work the examples on paper, then answer the questions. You need 100% to finish a lesson, with one free miss per attempt.', '<b>Turn in every Friday:</b> put the week’s completion cards in a Google Doc or straight into Canvas.', '<b>⏰ Late:</b> −1 point for each day late, off what you earned.', '<b>Exceptions</b> must be talked about with your teacher <b>before</b> the due date.']) +
+      '<h2 class="gsec">📘 Coursework · 40%</h2>' + gl(['<b>Daily work:</b> every lesson, field review and exam day is worth 1 point. There are <b>' + cwDays() + '</b> points in all.', '<b>Independent study:</b> this course moves fast and expects you to work on your own. Read the lesson, work the examples on paper, then answer the questions. You need 100% to finish a lesson, with one free miss per attempt.', '<b>Turn in every Friday:</b> put the week’s completion cards in a Google Doc or straight into Canvas.', '<b>⏰ Late:</b> −1 point (one day’s work) for each day late, taken off what you would have earned when you turned it in. 5 of 5, one day late = 4. 4 of 5, one day late = 3.', '<b>Never turn in less to beat the deadline.</b> Your points come from the work you finish, so late work still counts: 3 of 5 on time = 3, but all 5 one day late = 4. Finish everything, even if it is late.', '<b>Exceptions</b> must be talked about with your teacher <b>before</b> the due date.']) +
       '<h2 class="gsec">📝 Exams · 40%</h2>' + gl(['<b>3 exams</b> on paper, a third of this part each: Exam 1 (Intro, Civil and Mechanical), Exam 2 (Electrical and Aerospace), Exam 3 (Chemical and Nuclear).', 'Each exam has a review day with a 20-question practice exam, then the test day. Expect multi-step math: show the formula, the numbers with units, and the answer with its unit.']) +
       '<h2 class="gsec">🧭 Capstone proposal · 20%</h2>' + gl(['Capstone prep ends the semester. You choose a real problem, then write and pitch a proposal for the capstone project you build in semester 2.', 'Scored out of 100: problem and stakeholders 10, requirements 15, research 15, concepts and decision matrix 15, analysis 10, budget and schedule 15, risk and test plan 10, pitch 10.']) +
       '<h3>Grading scale</h3><table class="rub gscale"><tbody><tr><td><b>A+</b> 97 · <b>A</b> 93 · A− 90</td><td><b>B+</b> 87 · <b>B</b> 83 · B− 80</td><td><b>C+</b> 77 · <b>C</b> 73 · C− 70</td><td><b>D+</b> 67 · <b>D</b> 63 · D− 60</td><td><b>F</b> below 60</td></tr></tbody></table><p class="cap">Each number is the lowest % for that grade.</p>' +
@@ -8828,8 +8837,8 @@ function PJF(id,title,intro,fields,outs){PJS[id]={title,fields,outs};
  return `<section class="pjf" data-pjf="${id}"><h3>${title}</h3>${intro?`<p class="cap">${intro}</p>`:''}${fields.length?`<div class="pjgrid">${fields.map(f=>`<label class="pjfld${f.wide?' wide':''}"><span>${f.l}</span>${f.t==='sel'?`<select data-pjk="${f.k}"><option value="">Choose…</option>${f.o.map(o=>`<option>${o}</option>`).join('')}</select>`:f.t==='txt'?`<input type="text" data-pjk="${f.k}" autocomplete="off">`:`<span class="pjin"><input type="text" inputmode="decimal" data-pjk="${f.k}" autocomplete="off">${f.u?`<em>${f.u}</em>`:''}</span>`}</label>`).join('')}</div>`:''}${outs.length?`<div class="pjout" aria-live="polite"></div>`:''}</section>`;}
 function pjOutHTML(id){return PJS[id].outs.map(o=>{let v=null;try{v=o.f();}catch(e){v=null;}return `<div class="pjrow"><span>${o.l}</span><b>${v==null||v===''?'<i>fill in the boxes above</i>':v}</b></div>`;}).join('');}
 function pjRefresh(){document.querySelectorAll('#sheet [data-pjf]').forEach(el=>{const o=el.querySelector('.pjout');if(o)o.innerHTML=pjOutHTML(el.dataset.pjf);});document.querySelectorAll('#sheet [data-pjsum]').forEach(el=>{el.innerHTML=pjSummary(el.dataset.pjsum);});}
-function initPJ(){document.querySelectorAll('#sheet [data-pjk]').forEach(i=>{const v=S.pj&&S.pj[i.dataset.pjk];if(v!=null)i.value=v;});pjRefresh();}
-document.addEventListener('input',e=>{const i=e.target.closest&&e.target.closest('[data-pjk]');if(!i)return;S.pj=S.pj||{};S.pj[i.dataset.pjk]=i.value;save();pjRefresh();});
+function initPJ(){document.querySelectorAll('#sheet [data-pjk]').forEach(i=>{const v=S.pj&&S.pj[i.dataset.pjk];if(i.type==='checkbox'){i.checked=!!String(v||'').trim();return;}if(v!=null)i.value=v;});pjRefresh();}
+document.addEventListener('input',e=>{const i=e.target.closest&&e.target.closest('[data-pjk]');if(!i)return;S.pj=S.pj||{};S.pj[i.dataset.pjk]=i.type==='checkbox'?(i.checked?'Yes':''):i.value;save();pjRefresh();});
 document.addEventListener('change',e=>{const i=e.target.closest&&e.target.closest('select[data-pjk]');if(!i)return;S.pj=S.pj||{};S.pj[i.dataset.pjk]=i.value;save();pjRefresh();});
 const PJGROUP={};
 function pjSummary(g){const ids=PJGROUP[g]||[];return ids.map(id=>{const s=PJS[id];const rows=[...s.fields.map(f=>[f.l,pjTxt(f.k)?(f.t==='sel'||f.t==='txt'?esc(pjTxt(f.k)):`${pjTxt(f.k)}${f.u?' '+f.u:''}`):'—']),...s.outs.map(o=>{let v=null;try{v=o.f();}catch(e){}return [o.l,v==null||v===''?'—':v];})];
@@ -9984,9 +9993,9 @@ const LAYCUT={2:[[1],[2],[3,4],['um']],3:[[1],[2,3,4],['um']],5:[[1],[2,3,4],['u
 const LAYCUT={};globalThis.LAYOLD={};globalThis.LAYNEW={};
 //@@ED-END
 
-// ---- Software Engineering: a one-week section of block coding (Basic: last section before the final project; Aerospace: right after Nuclear) ----
-(function softUnit(){if(window.ED!=='basic'&&window.ED!=='aero')return;if(UNITS.some(u=>u.wk===71))return;
- const WK=71,sec={n:'Software',ids:[WK],color:'--u-e'};
+// ---- Software Engineering: a one-week section of block coding (Basic: last section before the final project; Aerospace and Advanced: right after Nuclear) ----
+(function softUnit(){if(window.ED!=='basic'&&window.ED!=='aero'&&window.ED!=='adv')return;if(UNITS.some(u=>u.wk===71))return;
+ const WK=71,sec={n:'Software',ids:[WK],color:'--u-e'};window.SOFTSEC=sec; /* Advanced rebuilds its sections later and puts this one right after Nuclear */
  const at=window.ED==='aero'?SECT.findIndex(x=>x.n==='Nuclear')+1:SECT.findIndex(x=>x.n==='Final project');
  SECT.splice(at<0?SECT.length:at,0,sec);
  const D=k=>NUM(WK,k),ci=()=>SECT.indexOf(sec)+1;
@@ -10120,6 +10129,9 @@ const LAYCUT={};globalThis.LAYOLD={};globalThis.LAYNEW={};
   mech:['unit','Mechanical Engineering',[5,6,7,22]],lego:['project','LEGO clock',[24]],elec:['unit','Electrical Engineering',[8]],tkc:['project','Tinkercad circuits',[25]],
   aero:['unit','Aerospace Engineering',[51,52,9,53,54,10,56]],rocket:['project','Bottle rocket',[26]],chem:['unit','Chemical Engineering',[11]],nuc:['unit','Nuclear Engineering',[12]],soft:['unit','Software Engineering',[71]],
   ex1:['exam','Exam 1',[41]],ex2:['exam','Exam 2',[42]],ex3:['exam','Exam 3',[43]],
+  aintro:['unit','Intro to Engineering',[21]],acivil:['unit','Civil Engineering',[111]],amech:['unit','Mechanical Engineering',[121]],aelec:['unit','Electrical Engineering',[131]],
+  aaero:['unit','Aerospace Engineering',[141]],achem:['unit','Chemical Engineering',[151]],anuc:['unit','Nuclear Engineering',[161]],aex1:['exam','Exam 1',[191]],aex2:['exam','Exam 2',[192]],
+  p1:['project','Project 1',[61]],p2:['project','Project 2',[62]],
   afrc:['unit','Aerospace: forces',[51,52]],chute:['project','Payload parachute',[61]],aflt:['unit','Aerospace: flight',[9,54,53]],plane:['project','Paper airplane',[62]],arkt:['unit','Aerospace: rockets and orbits',[10,56]]};
  const GROUPS={
   basic:[{t:'Intro, Civil and Mechanical',ic:['intro','civil','mech'],b:['intro','tk3','civ','balsa','mech','lego','ex1']},
@@ -10129,9 +10141,16 @@ const LAYCUT={};globalThis.LAYOLD={};globalThis.LAYNEW={};
   aero:[{t:'Engineering crash course: Intro, Civil, Mechanical and Electrical',ic:['civil','mech','elec'],b:['intro','tk3','civ','mech','elec','ex1']},
    {t:'Chemical, Nuclear and Software',ic:['chem','nuc','soft'],b:['chem','nuc','soft','ex2']},
    {t:'Aerospace: forces, flight, rockets and orbits',ic:['plane','aero','orbit'],b:['afrc','chute','aflt','plane','arkt','rocket','ex3']},
-   {t:'Final project',ic:['wrocket'],b:[['final','3D-printed water rocket',[27]]],fin:1}]};
+   {t:'Final project',ic:['wrocket'],b:[['final','3D-printed water rocket',[27]]],fin:1}],
+  // Advanced: two exams, then the projects the students choose
+  adv:[{t:'Intro, Civil, Mechanical and Electrical',ic:['civil','mech','elec'],b:['aintro','acivil','amech','aelec','aex1']},
+   {t:'Aerospace, Chemical, Nuclear and Software',ic:['aero','chem','nuc','soft'],b:['aaero','achem','anuc','soft','aex2']},
+   {t:'Project 1 and Project 2',ic:['tools','tools2'],ex:'2 projects',b:['p1','p2']},
+   {t:'Final project',ic:['trophy'],b:[['final','Final project',[63]]],fin:1}]};
  // two lessons merged into one day each (Part 1 and Part 2), so the course is 85 days: [unit, first of the two days]
- const MERGE={basic:[[21,1],[28,3],[24,4],[25,2],[71,4]],aero:[[21,1],[28,3],[2,1],[7,1],[71,4]]};
+ // Basic: the LEGO clock keeps all 5 days; Gears and Gear math share a day instead.
+ // Advanced: every unit is 4 days (the refresher joins the first lesson) and every exam week is 4 days (words + formulas on day 1, test on day 4).
+ const MERGE={adv:[[21,1],[111,1],[121,1],[131,1],[141,1],[151,1],[161,1],[71,4],[191,1],[192,1]],basic:[[21,1],[28,3],[7,1],[25,2],[71,4]],aero:[[21,1],[28,3],[2,1],[7,1],[71,4]]};
  window.V2PLAN=ed=>{const G=GROUPS[ed];if(!G)return null;const out=[];window.V2G=G.map((g,gi)=>({...g,names:[]}));
   G.forEach((g,gi)=>g.b.forEach(k=>{const e=Array.isArray(k)?k:B[k];out.push(e);window.V2G[gi].names.push(e[1]);}));return out;};
  // ---- little pictures for the section buttons ----
@@ -10145,7 +10164,10 @@ const LAYCUT={};globalThis.LAYOLD={};globalThis.LAYNEW={};
   chem:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" fill="#fff" stroke="#475569" stroke-width="1.3"/><path d="M6.8 15h10.4l1.6 3a1.2 1.2 0 0 1-1 1.8H6.2a1.2 1.2 0 0 1-1-1.8z" fill="#22C55E"/><circle cx="11" cy="12" r="1" fill="#22C55E"/>',
   nuc:'<circle cx="12" cy="12" r="2.2" fill="#EF4444"/><ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="#7C3AED" stroke-width="1.3"/><ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="#7C3AED" stroke-width="1.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="#7C3AED" stroke-width="1.3" transform="rotate(120 12 12)"/>',
   soft:'<rect x="2" y="4" width="20" height="15" rx="2.5" fill="#1E293B"/><path d="M8.5 9l-3 3 3 3M15.5 9l3 3-3 3M13 8l-2 8" stroke="#4ADE80" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-  robot:'<rect x="5" y="8" width="14" height="10" rx="3" fill="#38BDF8" stroke="#0369A1" stroke-width="1.2"/><circle cx="9.5" cy="13" r="1.6" fill="#fff"/><circle cx="14.5" cy="13" r="1.6" fill="#fff"/><path d="M12 8V5" stroke="#0369A1" stroke-width="1.4"/><circle cx="12" cy="4" r="1.4" fill="#F59E0B"/><circle cx="7" cy="20" r="1.8" fill="#334155"/><circle cx="17" cy="20" r="1.8" fill="#334155"/>',
+  tools:'<path d="M14.5 3.5a4.5 4.5 0 0 0-4.3 5.8L3.6 15.9a1.9 1.9 0 0 0 2.7 2.7l6.6-6.6a4.5 4.5 0 0 0 5.8-4.3l-2.6 2.6-2.4-.6-.6-2.4z" fill="#94A3B8" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>',
+  tools2:'<rect x="3" y="12" width="18" height="8" rx="2" fill="#F97316" stroke="#9A3412" stroke-width="1.2"/><path d="M8 12V9a4 4 0 0 1 8 0v3" fill="none" stroke="#9A3412" stroke-width="1.6"/><path d="M3 15.5h18" stroke="#9A3412" stroke-width="1.2"/>',
+  trophy:'<path d="M7 3h10v6a5 5 0 0 1-10 0z" fill="#F4B92A" stroke="#92400E" stroke-width="1.2"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" fill="none" stroke="#92400E" stroke-width="1.3"/><path d="M12 14v3M8 21h8l-1-4H9z" fill="#F4B92A" stroke="#92400E" stroke-width="1.2" stroke-linejoin="round"/>',
+ robot:'<rect x="5" y="8" width="14" height="10" rx="3" fill="#38BDF8" stroke="#0369A1" stroke-width="1.2"/><circle cx="9.5" cy="13" r="1.6" fill="#fff"/><circle cx="14.5" cy="13" r="1.6" fill="#fff"/><path d="M12 8V5" stroke="#0369A1" stroke-width="1.4"/><circle cx="12" cy="4" r="1.4" fill="#F59E0B"/><circle cx="7" cy="20" r="1.8" fill="#334155"/><circle cx="17" cy="20" r="1.8" fill="#334155"/>',
   wrocket:'<path d="M12 2c2.6 2.4 3.4 6 2.6 10.5H9.4C8.6 8 9.4 4.4 12 2z" fill="#38BDF8" stroke="#0369A1" stroke-width="1.2"/><path d="M9.4 12.5l-2.6 4h2.6M14.6 12.5l2.6 4h-2.6" fill="#F97316"/><path d="M10 14.5q2 6 4 0" fill="#BAE6FD"/><circle cx="8" cy="20" r="1" fill="#7DD3FC"/><circle cx="16" cy="20.5" r="1.2" fill="#7DD3FC"/>'};
  const ico=(k,sz)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true">${IC[k]||''}</svg>`;
  window.V2APPLY=function(){if(!window.COURSE_V2||!window.V2G||!window.EDTABS)return;const ED=window.ED,T=window.EDTABS,G=window.V2G,U=w=>UNITS.find(u=>u.wk===w);
@@ -10174,6 +10196,8 @@ const LAYCUT={};globalThis.LAYOLD={};globalThis.LAYNEW={};
    ['score','keepDays'].forEach(k=>{if(Array.isArray(u[k]))u[k]=u[k].map(sh);});if(u.exk)['prac','test'].forEach(k=>{if(Array.isArray(u.exk[k]))u.exk[k]=u.exk[k].map(sh);});
    // project days are numbered Day 1, Day 2…: the ones after the merge move up one
    if(pw)u.days.forEach((d,k)=>{if(k<a)return;const f=htmlOf(d);setHtml(d,()=>f().replace(/<h2>Day \d+ ·/,`<h2>Day ${k+1} ·`));});
+   // practice-exam and test keys (w<wk>d<day>) follow their day
+   if(typeof EXK!=='undefined')['prac','test'].forEach(k=>{const X=EXK[k];if(!X||!X.forEach)return;const L=[];X.forEach(v=>L.push(v));L.forEach(v=>{const m=/^w(\d+)d(\d+)$/.exec(v);if(!m||+m[1]!==wk)return;const d=+m[2];if(d===a+1)X.delete(v);else if(d>a+1){X.delete(v);X.add(`w${wk}d${d-1}`);}});});
    fold.push([wk,a+1]);
    // a project that lost a day: its title, its pages and its banner say 4 days now
    if(pw){const four=h=>typeof h==='string'?h.replace(/\b(in|for|over|takes) 5 days\b/g,'$1 4 days').replace(/\b5-day\b/g,'4-day').replace(/\bDay 5\b/g,'Day 4'):h;
@@ -10220,7 +10244,7 @@ const LAYCUT={};globalThis.LAYOLD={};globalThis.LAYNEW={};
 #v2secs .fin .v2pic{background:linear-gradient(135deg,color-mix(in srgb,#F4B92A 35%,transparent),color-mix(in srgb,#F97316 18%,transparent))}
 @media (max-width:760px){#v2secs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 hr.v2hr{border:0;border-top:3px dashed color-mix(in srgb,var(--accent,#7C3AED) 35%,transparent);margin:28px 0 18px}h2.v2p2{margin-top:0}`;document.head.appendChild(css);
-  const exOf=gi=>{const t=T.filter(t=>t.g===gi&&t.k==='exam')[0];return t?t.n:(G[gi].fin?'Final project':'');};
+  const exOf=gi=>{const t=T.filter(t=>t.g===gi&&t.k==='exam')[0];return t?t.n:(G[gi].ex||(G[gi].fin?'Final project':''));};
   const lastIn={};
   const base=window.renderTabs;
   window.renderTabs=function(){const r=base.apply(this,arguments);const sc=document.getElementById('secs');if(!sc)return r;
@@ -10275,7 +10299,7 @@ Object.keys(LAYCUT).forEach(k=>{LAYOLD[k]=LAY[k];LAY[k]=LAYCUT[k];});
  if(window.COURSE_V2&&window.ED==='basic'){set(0,['Intro','Civil','Mechanical'],[1,2,2]);set(1,['Electrical','Aerospace'],[2,3]);set(2,['Chemical','Nuclear'].concat(SW),[1,1].concat(W1));}
  else if(window.COURSE_V2&&window.ED==='aero'){set(0,['Intro','Civil','Mechanical','Electrical'],[1,2,2,2]);set(1,['Chemical','Nuclear'].concat(SW),[1,1].concat(W1));set(2,['Aerospace'],[1]);}
  else if(sw&&(window.ED==='basic'||window.ED==='aero')&&TESTS[2]&&!TESTS[2].cis.includes(ix('Software'))){TESTS[2].cis=TESTS[2].cis.concat(ix('Software'));TESTS[2].w=TESTS[2].w.concat(1);}
- var TL=function(){if(window.ED==='adv')return [['Intro','Civil','Mechanical'],['Electrical','Aerospace','Chemical','Nuclear']];return TESTS.map(function(t){return t.cis.map(function(c){return SECT[c]&&SECT[c].n}).filter(Boolean)})},AND=function(a){return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:(a[0]||'')};
+ var TL=function(){if(window.ED==='adv')return [['Intro','Civil','Mechanical','Electrical'],['Aerospace','Chemical','Nuclear','Software']];return TESTS.map(function(t){return t.cis.map(function(c){return SECT[c]&&SECT[c].n}).filter(Boolean)})},AND=function(a){return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:(a[0]||'')};
  window.EXAMTL=TL;window.EXAMCHS=function(){return TL().map(function(ns,i){return [41+i,ns.map(function(n){return ((SECT.find(function(s){return s.n===n})||{ids:[]}).ids).filter(function(w){var u=UNITS.find(function(x){return x.wk===w});return u&&!u.pw&&!u.named})}).filter(function(a){return a.length})]})};
  window.EXAMCOV=function(m){var L=TL();if(m)return L.map(function(ns,k){return (k===L.length-1&&L.length>1?'and ':'')+'Exam '+(k+1)+' ('+AND(ns)+') at the end of '+ns[ns.length-1]}).join(', ')+'.';return L.map(function(ns,k){return 'Exam '+(k+1)+' ('+AND(ns)+')'}).join(', ')+'.'};
  window.EXAMSENT=function(ci){var me=SECT[ci]&&SECT[ci].n,L=TL(),k=L.findIndex(function(ns){return ns.indexOf(me)>=0});if(k<0)return '';var ns=L[k],o=ns.filter(function(n){return n!==me});return me+' is on Exam '+(k+1)+', on paper'+(o.length?', with '+AND(o)+', at the end of '+ns[ns.length-1]:'')+'.'};})();
@@ -10284,7 +10308,7 @@ Object.keys(LAYCUT).forEach(k=>{LAYOLD[k]=LAY[k];LAY[k]=LAYCUT[k];});
  if(window.COURSE_V2&&window.ED==='basic'){set(0,['Intro','Civil','Mechanical'],[1,2,2]);set(1,['Electrical','Aerospace'],[2,3]);set(2,['Chemical','Nuclear'].concat(SW),[1,1].concat(W1));}
  else if(window.COURSE_V2&&window.ED==='aero'){set(0,['Intro','Civil','Mechanical','Electrical'],[1,2,2,2]);set(1,['Chemical','Nuclear'].concat(SW),[1,1].concat(W1));set(2,['Aerospace'],[1]);}
  else if(sw&&(window.ED==='basic'||window.ED==='aero')&&TESTS[2]&&!TESTS[2].cis.includes(ix('Software'))){TESTS[2].cis=TESTS[2].cis.concat(ix('Software'));TESTS[2].w=TESTS[2].w.concat(1);}
- var TL=function(){if(window.ED==='adv')return [['Intro','Civil','Mechanical'],['Electrical','Aerospace','Chemical','Nuclear']];return TESTS.map(function(t){return t.cis.map(function(c){return SECT[c]&&SECT[c].n}).filter(Boolean)})},AND=function(a){return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:(a[0]||'')};
+ var TL=function(){if(window.ED==='adv')return [['Intro','Civil','Mechanical','Electrical'],['Aerospace','Chemical','Nuclear','Software']];return TESTS.map(function(t){return t.cis.map(function(c){return SECT[c]&&SECT[c].n}).filter(Boolean)})},AND=function(a){return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:(a[0]||'')};
  window.EXAMTL=TL;window.EXAMCHS=function(){return TL().map(function(ns,i){return [41+i,ns.map(function(n){return ((SECT.find(function(s){return s.n===n})||{ids:[]}).ids).filter(function(w){var u=UNITS.find(function(x){return x.wk===w});return u&&!u.pw&&!u.named})}).filter(function(a){return a.length})]})};
  window.EXAMCOV=function(m){var L=TL();if(m)return L.map(function(ns,k){return (k===L.length-1&&L.length>1?'and ':'')+'Exam '+(k+1)+' ('+AND(ns)+') at the end of '+ns[ns.length-1]}).join(', ')+'.';return L.map(function(ns,k){return 'Exam '+(k+1)+' ('+AND(ns)+')'}).join(', ')+'.'};
  window.EXAMSENT=function(ci){var me=SECT[ci]&&SECT[ci].n,L=TL(),k=L.findIndex(function(ns){return ns.indexOf(me)>=0});if(k<0)return '';var ns=L[k],o=ns.filter(function(n){return n!==me});return me+' is on Exam '+(k+1)+', on paper'+(o.length?', with '+AND(o)+', at the end of '+ns[ns.length-1]:'')+'.'};})();
@@ -10371,9 +10395,9 @@ Object.keys(LAYCUT).forEach(k=>{LAYOLD[k]=LAY[k];LAY[k]=LAYCUT[k];});
     <div class="example"><span class="eyebrow">Before you start</span><ol><li>List every question you missed on practice exam 1 and its chapter.</li><li>Go back to those lessons, or replay the flashcards and games.</li><li>Then take practice exam 2. Aim for 80% or more.</li></ol></div>
     <div class="example"><span class="eyebrow">Tomorrow is test day</span><p>Bring a pencil, an eraser and a calculator. Get some sleep.</p></div><h3>Formulas to know</h3>${FTABLE(rl)}`;}));
    days.push(lazy({t:'Feedback'},()=>{const k=`ex${T.n}`,TL=['Flashcards','Matching','Fill in the blank','Practice exam 1','Practice exam 2','The lessons and my notes'],sel=(f,l,o)=>`<label class="pjfld"><span>${l}</span><select data-pjk="${k}_${f}"><option value="">Choose…</option>${o.map(x=>`<option>${x}</option>`).join('')}</select></label>`;
-    return `<span class="eyebrow">Exam ${T.n} test week · Test day</span><h2>Test day: ${examName(T)}</h2><p class="bigidea">Today you take Exam ${T.n} on paper in class. You used every study tool this week. Now tell us which ones you used most and which helped. Fill in every box, then screenshot your feedback card for Canvas. It counts toward participation.</p>
+    return `<span class="eyebrow">Exam ${T.n} test week · Test day</span><h2>Test day: ${examName(T)}</h2><p class="bigidea">Today you take Exam ${T.n} on paper in class. After the test, take 2 minutes to answer the 4 questions below, then screenshot your feedback card for Canvas. It counts toward participation.</p>
     <div class="example"><span class="eyebrow">Bring</span><ul><li>A pencil and an eraser</li><li>A calculator</li><li>Your teacher will tell you whether you can use a formula sheet.</li></ul></div>
-    <section class="pjf exfb"><h3>📝 Test-week feedback</h3><div class="pjgrid">${sel('used','The tool I used the most',TL)}${sel('best','The tool that helped me the most',TL)}${sel('least','The tool that helped me the least',TL)}${sel('min','Time I studied outside class',['None','Under 15 minutes','15 to 30 minutes','30 to 60 minutes','Over an hour'])}${sel('conf','How ready I felt for the test',['1 · Not ready','2','3 · OK','4','5 · Very ready'])}<label class="pjfld wide"><span>One topic I still want help with</span><input type="text" data-pjk="${k}_help" autocomplete="off"></label></div></section>
+    <section class="pjf exfb"><h3>📝 Exam feedback</h3><div class="pjgrid"><label class="pjfld wide exck"><input type="checkbox" data-pjk="${k}_took"> <span><b>I took the exam</b></span></label><label class="pjfld wide"><span>What I struggled with most</span><textarea data-pjk="${k}_hard" rows="2" autocomplete="off"></textarea></label>${sel('best','What helped me the most',TL.concat(['Review games','In-class review']))}<label class="pjfld wide"><span>What would help before the next test, or anything that was not covered well enough</span><textarea data-pjk="${k}_fix" rows="2" autocomplete="off"></textarea></label></div></section>
     <div data-excard="${T.n}" data-exwk="${wk}"></div>`;}));}
   [[1,wk*37+19],[2,wk*37+23],[3,wk*37+3],[4,wk*37+11]].forEach(([d,sd])=>mixQs(T,sd,20).forEach((q,k)=>{q.d=d;q.n=k+1;q.id=`w${wk}d${d}q${k+1}`;Q.push(q);}));
   return {id:'w'+wk,wk,fig:null,name:`Exam ${T.n}`,dn:k=>LAB[k-1],named:true,sub:`Test week: 4 prep days, then Exam ${T.n}`,title:`Exam ${T.n}`,color:sc.color,days,qs:Q,rules:[],noRev:true,keepAll:true,rt:true,afterDay:99,after:()=>'',score:[3,4],exk:{prac:[3,4],test:[]}};};
@@ -10739,10 +10763,10 @@ intro.days[4]={...intro.days[4],t:'Section mastery: Intro',qt:`${intro.dn(5)} ·
   if(pd&&pd.get){const g=pd.get;Object.defineProperty(d,'html',{get(){const h0=g.call(this);return fix(DEFN[n]?addDefs(h0,DEFN[n]):h0,lab,L[0],L[1]);},configurable:true,enumerable:true});}
   else d.html=fix(DEFN[n]?addDefs(d.html,DEFN[n]):d.html,lab,L[0],L[1]);});});
 })();
-function exCardHTML(n,wk){const u=UNITS.find(x=>x.wk===wk);if(!u)return '';const k='ex'+n,v=f=>pjTxt(k+'_'+f),F=[['used','Used the most'],['best','Helped the most'],['least','Helped the least'],['min','Studied outside class'],['conf','How ready I felt'],['help','Still want help with']];
+function exCardHTML(n,wk){const u=UNITS.find(x=>x.wk===wk);if(!u)return '';const k='ex'+n,v=f=>pjTxt(k+'_'+f),F=[['took','I took the exam'],['hard','Struggled with most'],['best','Helped the most'],['fix','What would help next time']];
  const prep=u.days.map((_,i)=>i+1).filter(d=>u.qs.some(q=>q.d===d)).map(d=>{const dq=u.qs.filter(q=>q.d===d),dn=dq.filter(q=>S.q[q.id]&&S.q[q.id].done).length,b=bestOf(u,d);return {d,lab:u.dn(d)+' · '+u.days[d-1].t,ok:dn===dq.length&&dq.length>0,txt:dq.length?(scoreDay(u,d)?(b!=null?b+'%':dn===dq.length?dayPct(u,d)+'%':`${dn} of ${dq.length}`):(dn===dq.length?'✓ 100%':`${dn} of ${dq.length}`)):'—'};});
  const filled=F.every(f=>v(f[0])),all=filled&&prep.every(p=>p.ok),code=hash4(JSON.stringify([S.name,n,F.map(f=>v(f[0])),prep.map(p=>p.txt)]));
- return `<section class="sub-card" id="excard-${n}" aria-label="Exam ${n} feedback card"><div class="sc-head"><h3>Exam ${n} · Test-week feedback</h3>${all?'<span class="stamp">COMPLETE!</span>':''}<span>${u.title} · participation</span></div><div class="sc-body">
+ return `<section class="sub-card" id="excard-${n}" aria-label="Exam ${n} feedback card"><div class="sc-head"><h3>Exam ${n} · Exam feedback</h3>${all?'<span class="stamp">COMPLETE!</span>':''}<span>${u.title} · participation</span></div><div class="sc-body">
   <div class="sc-row"><div class="sc-field"><label for="nameIn-ex${n}">Name</label><input type="text" id="nameIn-ex${n}" class="nameIn" placeholder="Type your name" value="${esc(S.name)}" autocomplete="name"></div><div class="sc-field"><span class="lbl">Date and time</span><span class="val clock">${stampTime()}</span></div><div class="sc-field"><span class="lbl">Code</span><span class="code">${code}-${n}${prep.filter(p=>p.ok).length}</span></div></div>
   <div class="sc-row">${prep.map(p=>`<div class="sc-field"><span class="lbl">${p.lab}</span><span class="val"><b>${p.txt}</b></span></div>`).join('')}</div>
   <div class="exfg">${F.map(f=>`<div><span class="lbl">${f[1]}</span><b>${v(f[0])?esc(v(f[0])):'<i class="pjc-empty">not filled in</i>'}</b></div>`).join('')}</div>
@@ -14226,7 +14250,7 @@ SX.def('orbit',{t:'Gravity and Orbits Lab: launch satellites and probes',tag:'OR
    const M=MS[st.mi];$('[data-gn]').textContent=M.n;$('[data-gt]').innerHTML=M.txt;$('[data-sbx]').hidden=st.mi!==4;
    if(M.spawn){const u=SP,r=Math.hypot(u[0],u[1]),vc=Math.sqrt(MUE/r);$('[data-ref]').innerHTML=sxRead([['Circular speed here',sxN(vc,2)+' km/s'],['Escape speed here',sxN(vc*Math.SQRT2,2)+' km/s']]);if(st.mi===0){st.spd=+(vc*0.92).toFixed(2);st.ang=0;}else{st.spd=+(st.mi===1?vc*1.38:vc*1.395).toFixed(2);st.ang=0;}sxSet(root,'spd',st.spd,x=>sxN(x,2)+' km/s');sxSet(root,'ang',st.ang,x=>x+'°');}
    else $('[data-ref]').innerHTML='';
-   kepler();msg(M.spawn?'Press and drag from the orange launch point (or use the sliders), then let go to launch.':'Press anywhere and drag to throw something. The arrow sets its speed and direction.');predict();}
+   kepler();msg(M.spawn?'Drag sideways from anywhere on the picture, then let go to launch: the longer the drag, the faster. Or set the sliders and press 🚀 Launch.':'Press anywhere and drag to throw something. The arrow sets its speed and direction.');predict();}
   // ---- physics ----
   function acc(x,y,skip){let ax=0,ay=0;for(const b of B){if(b===skip)continue;const dx=b.x-x,dy=b.y-y,r2=dx*dx+dy*dy,r=Math.sqrt(r2);if(r<1)continue;const k=b.mu/(r2*r);ax+=k*dx;ay+=k*dy;}return [ax,ay];}
   function hstep(){let h=Infinity;for(const p of P)if(p.alive)for(const b of B){const r=Math.hypot(p.x-b.x,p.y-b.y);h=Math.min(h,0.01*Math.sqrt(r*r*r/b.mu));}for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const r=Math.hypot(B[i].x-B[j].x,B[i].y-B[j].y);h=Math.min(h,0.005*Math.sqrt(r*r*r/(B[i].mu+B[j].mu)));}return h;}
@@ -14269,7 +14293,7 @@ SX.def('orbit',{t:'Gravity and Orbits Lab: launch satellites and probes',tag:'OR
    k.innerHTML=`<h4>Kepler’s third law</h4><table class="sxtable"><tr><th>Planet</th><th>a (AU)</th><th>T (days)</th><th>T² ÷ a³</th></tr>${B.filter(b=>b.a).map(b=>{const Td=2*Math.PI*Math.sqrt(Math.pow(b.a*AU,3)/1.327e11)/86400;return `<tr><td>${b.n}</td><td><b>${sxN(b.a,3)}</b></td><td><b>${sxN(Td,0)}</b></td><td><b>${sxN(Td*Td/Math.pow(b.a,3),0)}</b></td></tr>`;}).join('')}</table><p><small>T² ÷ a³ comes out the same (about 133,000 day²/AU³) for every planet: Kepler’s third law.</small></p>`;}
   // ---- drawing ----
   const cam={R:null,x:0,y:0,auto:true};
-  function view(){const Wd=v.W,Hd=v.H,sc=Math.min(Wd,Hd)*0.46/(cam.R||pre().view),cx=Wd/2-cam.x*sc,cy=Hd/2+cam.y*sc;return {Wd,Hd,sc,cx,cy,S:(x,y)=>[cx+x*sc,cy-y*sc],W:(X,Y)=>[(X-cx)/sc,(cy-Y)/sc]};}
+  function view(){const Wd=v.W,Hd=v.H,sc=Math.min(Wd,Hd)*0.46/(cam.R||pre().view),cx=Wd/2-cam.x*sc,cy=Hd*(MS[st.mi].spawn&&pre().unit!=='AU'&&Hd<600?0.38:0.5)+cam.y*sc;return {Wd,Hd,sc,cx,cy,S:(x,y)=>[cx+x*sc,cy-y*sc],W:(X,Y)=>[(X-cx)/sc,(cy-Y)/sc]};}
   function autoCam(dt){if(!cam.auto)return;const Q=pre();let R,x=0,y=0;
    if(Q.unit==='AU')R=Q.view;
    else{const E=B[0];R=Math.max(Math.hypot(SP[0],SP[1])*1.7,RE*2.4);if(sel&&sel.alive)R=Math.max(R,Math.hypot(sel.x-E.x,sel.y-E.y)*1.3);
@@ -14330,16 +14354,16 @@ SX.def('orbit',{t:'Gravity and Orbits Lab: launch satellites and probes',tag:'OR
    bx.querySelector('[data-zin]').onclick=()=>zoomAt(v.W/2,v.H/2,0.7);bx.querySelector('[data-zout]').onclick=()=>zoomAt(v.W/2,v.H/2,1.45);bx.querySelector('[data-cauto]').onclick=()=>{cam.auto=true;camBtns();};
    if(!document.getElementById('orbcss')){const s2=document.createElement('style');s2.id='orbcss';s2.textContent='.orbcam{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:5}.orbcam button{min-width:46px;min-height:44px;border-radius:12px;border:1px solid rgba(148,163,184,.45);background:rgba(15,23,42,.85);color:#E2E8F0;font:700 1.05rem system-ui;cursor:pointer}.orbcam button[data-cauto]{font-size:.78rem}.orbcam button[aria-pressed="true"]{background:#0EA5E9;color:#04121F}.sx3d-on .orbcam{display:none}';document.head.appendChild(s2);}}
   cv.addEventListener('pointerdown',e=>{if(PT.size>1||e.button===2||e.button===1)return;const pt=sxPt(v,e),V=view(),M=MS[st.mi];cv.setPointerCapture(e.pointerId);
-   if(M.spawn){drag={spawn:true};aimTo(pt);}else{const w=V.W(pt.x,pt.y);drag={x:w[0],y:w[1],X0:pt.x,Y0:pt.y};aim={state:[w[0],w[1],0,0],X:pt.x,Y:pt.y,spd:0};}});
-  cv.addEventListener('pointermove',e=>{if(!drag||pinch)return;const pt=sxPt(v,e);if(drag.spawn)aimTo(pt);else{const k=pre().unit==='AU'?0.12:0.05,dx=(pt.x-drag.X0)*k,dy=-(pt.y-drag.Y0)*k,base=nearestV(drag.x,drag.y);aim={state:[drag.x,drag.y,base[0]+dx,base[1]+dy],X:pt.x,Y:pt.y,spd:Math.hypot(dx,dy)};st.spd=clamp(Math.hypot(dx,dy),0,40);sxSet(root,'spd',+st.spd.toFixed(2),x=>sxN(x,2)+' km/s');predict();}});
-  const up=e=>{if(!drag)return;const d=drag;drag=null;if(d.spawn)launch();else if(aim){if(aim.spd>0.05)launch(aim.state);else{aim=null;pred=null;}}};
+   if(M.spawn){const V0=view(),s0=V0.S(SP[0],SP[1]),near=Math.hypot(pt.x-s0[0],pt.y-s0[1])<36;drag={spawn:true,X0:near?s0[0]:pt.x,Y0:near?s0[1]:pt.y,moved:false};if(near)aimTo(pt);}else{const w=V.W(pt.x,pt.y);drag={x:w[0],y:w[1],X0:pt.x,Y0:pt.y};aim={state:[w[0],w[1],0,0],X:pt.x,Y:pt.y,spd:0};}});
+  cv.addEventListener('pointermove',e=>{if(!drag||pinch)return;const pt=sxPt(v,e);if(drag.spawn){if(Math.hypot(pt.x-drag.X0,pt.y-drag.Y0)>10)drag.moved=true;if(drag.moved)aimTo(pt);}else{let nb=null,nd=1e99;for(const b of B){const d=Math.hypot(drag.x-b.x,drag.y-b.y)/Math.max(1,Math.sqrt(b.mu));if(d<nd){nd=d;nb=b;}}const rr=nb?Math.max(nb.R*1.2,Math.hypot(drag.x-nb.x,drag.y-nb.y)):1,vcir=nb?Math.sqrt(nb.mu/rr):1,k=vcir/Math.max(90,0.35*Math.min(cv.clientWidth||400,cv.clientHeight||400)),dx=(pt.x-drag.X0)*k,dy=-(pt.y-drag.Y0)*k,base=nearestV(drag.x,drag.y);aim={state:[drag.x,drag.y,base[0]+dx,base[1]+dy],X:pt.x,Y:pt.y,spd:Math.hypot(dx,dy)};st.spd=clamp(Math.hypot(dx,dy),0,40);sxSet(root,'spd',+st.spd.toFixed(2),x=>sxN(x,2)+' km/s');predict();}});
+  const up=e=>{if(!drag)return;const d=drag;drag=null;if(d.spawn){if(d.moved&&st.spd>=0.3)launch();else msg('👉 <b>Drag sideways</b> from anywhere on the picture, then let go to launch: the longer the drag, the faster. A tap alone does not launch.');}else if(aim){if(aim.spd>0.05)launch(aim.state);else{aim=null;pred=null;}}};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{drag=null;aim=null;pred=null;});
   function nearestV(x,y){let best=null,bd=Infinity;for(const b of B){const d=Math.hypot(x-b.x,y-b.y)/Math.max(1,Math.sqrt(b.mu));if(d<bd){bd=d;best=b;}}return best?[best.vx,best.vy]:[0,0];}
   // aim: drag length sets the speed and its direction sets the angle. Close to "straight sideways", circular-orbit speed or escape speed,
   // the aim snaps to the exact value, so a small wobble of a finger doesn't ruin the orbit
   let snapTxt='';
   function snapAim(){snapTxt='';}
-  function aimTo(pt){const V=view(),s=V.S(SP[0],SP[1]),dx=pt.x-s[0],dy=-(pt.y-s[1]),sp=clamp(Math.hypot(dx,dy)/28,0,20);st.spd=+sp.toFixed(2);st.ang=Math.round(((Math.atan2(dy,dx)*180/Math.PI)+360)%360);snapAim();setAim();}
+  function aimTo(pt){const V=view(),s=(drag&&drag.spawn&&drag.X0!=null)?[drag.X0,drag.Y0]:V.S(SP[0],SP[1]),dx=pt.x-s[0],dy=-(pt.y-s[1]),vc=Math.sqrt(MUE/Math.hypot(SP[0],SP[1])),pxv=Math.max(90,0.35*Math.min(cv.clientWidth||400,cv.clientHeight||400));let sp=clamp(Math.hypot(dx,dy)/pxv*vc,0,20),ang=((Math.atan2(dy,dx)*180/Math.PI)+360)%360;snapAim();const side=Math.min(ang,Math.abs(ang-180),360-ang),dir=ang>90&&ang<270?180:0;if(side<8&&st.mi===0&&Math.abs(sp-vc)<0.06*vc){sp=vc;ang=dir;snapTxt='c';}else if(side<8&&st.mi===1&&Math.abs(sp-vc*Math.SQRT2)<0.04*vc*Math.SQRT2){sp=vc*Math.SQRT2*1.01;ang=dir;snapTxt='e';}st.spd=+sp.toFixed(2);st.ang=Math.round(ang)%360;setAim();if(!snapTxt&&drag&&drag.spawn)msg(`Aim: <b>${sxN(sp,2)} km/s</b> at <b>${Math.round(ang)%360}°</b>. Circular speed here is ${sxN(vc,2)} km/s. Let go to launch.`);if(snapTxt)msg(snapTxt==='c'?`🎯 Snapped to <b>circular-orbit speed</b> (${sxN(vc,2)} km/s, straight sideways). Let go to launch.`:`🎯 Snapped just past <b>escape speed</b> (${sxN(vc*Math.SQRT2,2)} km/s). Let go to launch.`);}
   function setAim(){sxSet(root,'spd',st.spd,x=>sxN(x,2)+' km/s');sxSet(root,'ang',st.ang,x=>x+'°');predict();}
   function nudge(da,ds){st.ang=(st.ang+da+360)%360;st.spd=clamp(+(st.spd+ds).toFixed(2),0,40);snapTxt='';setAim();
    msg(`Aim: <b>${sxN(st.spd,2)} km/s</b> at <b>${st.ang}°</b>. Press <b>🚀 Launch</b> when the dashed path looks right.`);}
@@ -14382,7 +14406,7 @@ SX.def('orbit',{t:'Gravity and Orbits Lab: launch satellites and probes',tag:'OR
     O3.launch.visible=!!MS[st.mi].spawn;if(O3.launch.visible){const [x,z]=M3(SP[0],SP[1]);O3.launch.position.set(x,0,z);O3.launch.scale.setScalar(5*px);}}});
   reset();const loop=sxLoop(frame);
   return {start:()=>{v.fit();loop.start();},stop:loop.stop,key};}});
-function initGG(){document.querySelectorAll('#sheet [data-gg]').forEach(el=>{try{({btc:ggBTC,forces:ixForces,drop:ixDrop,chuted:ixChuteD,axes:ixAxes,paper:ixPaper,heli:ixHeli,quad:ixQuad,stage:ixStage,cannon:ixCannon,kepler:ixKepler,chutet:ixChuteT,plog:ixPlog,gear:ggGear,circ:ggCirc,rocket:ggRocket,jep:ggJep,bridge:ixBridge,frames:ixFrames,footing:ixFooting,race:ixRace,lever:ixLever,clock:ixClock,bulbs:ixBulbs,bill:ixBill,wing:ixWing,cg:ixCG,dilute:ixDilute,decay:ixDecay,conv:ixConv,sampler:ixSampler,edp:ixEDP,slab:ixSlab,which:ixWhich,ramp:ixRamp,truss:ixTruss,test:ixTest,slopef:ixSlopeF,matchg:ixMatchG,pulley:ixPulley,leverlv:ixLeverLv,winch:ixWinch,motor:ixMotor,stepper:ixStepper,ohm:ixOhm,batt:ixBatt,wingd:ixWingD,glider:ixGlider,ph:ixPH,filter:ixFilter,dose:ixDose,shield:ixShield,square:ixSquare,bscore:ixBScore,fail:ixFail,timer:ixTimer,gsize:ixGSize,fit:ixFit,ledr:ixLEDR,logic:ixLogic,pct:ixPct,flight:ixFlight,quest:ggQuest,dino:ggDino,warm:ggWarm,balance:gBalance,tc:gTC,markov:gMarkov,column:gColumn,runner:gRunner,fault:gFault,grid:gGrid,fly:gFly,eq:gEq,reactor:gReactor,bike:gBike,beamr:ixBeamR,who:ixWho,edp2:edpGame,cvwho:civWho,rlog:ixLog,gear2:ggGear,circ2:ggCirc,cg2:ixCG})[el.dataset.gg]?.(el);}catch(e){el.innerHTML='';console.error(e);}});}
+function initGG(){document.querySelectorAll('#sheet [data-gg]').forEach(el=>{try{({btc:ggBTC,forces:ixForces,drop:ixDrop,chuted:ixChuteD,axes:ixAxes,paper:ixPaper,heli:ixHeli,quad:ixQuad,stage:ixStage,cannon:ixCannon,kepler:ixKepler,chutet:ixChuteT,plog:ixPlog,gear:ggGear,circ:ggCirc,rocket:ggRocket,jep:ggJep,bridge:ixBridge,frames:ixFrames,footing:ixFooting,race:ixRace,lever:ixLever,clock:ixClock,bulbs:ixBulbs,bill:ixBill,wing:ixWing,cg:ixCG,dilute:ixDilute,decay:ixDecay,conv:ixConv,sampler:ixSampler,edp:ixEDP,slab:ixSlab,which:ixWhich,ramp:ixRamp,truss:ixTruss,test:ixTest,slopef:ixSlopeF,matchg:ixMatchG,pulley:ixPulley,leverlv:ixLeverLv,winch:ixWinch,motor:ixMotor,stepper:ixStepper,ohm:ixOhm,batt:ixBatt,wingd:ixWingD,glider:ixGlider,ph:ixPH,filter:ixFilter,dose:ixDose,shield:ixShield,square:ixSquare,bscore:ixBScore,fail:ixFail,timer:ixTimer,gsize:ixGSize,fit:ixFit,ledr:ixLEDR,logic:ixLogic,pct:ixPct,flight:ixFlight,quest:ggQuest,dino:el=>(window.ggReview?ggReview(el):ggDino(el)),warm:ggWarm,balance:gBalance,tc:gTC,markov:gMarkov,column:gColumn,runner:gRunner,fault:gFault,grid:gGrid,fly:gFly,eq:gEq,reactor:gReactor,bike:gBike,beamr:ixBeamR,who:ixWho,edp2:edpGame,cvwho:civWho,rlog:ixLog,gear2:ggGear,circ2:ggCirc,cg2:ixCG})[el.dataset.gg]?.(el);}catch(e){el.innerHTML='';console.error(e);}});}
 // ---- tablet-friendly touches shared by the new simulators: bigger sliders and buttons, no accidental zoom or text selection ----
 (()=>{if(document.getElementById('sx-tablet-css'))return;const el=document.createElement('style');el.id='sx-tablet-css';el.textContent=`
 .sx button,.sx .sxchip,.sx summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -18384,7 +18408,7 @@ function ckDay(u,d){if(!u||u.qs.some(q=>q.d===d))return null;
  if(PJDAY[u.wk]&&PJLAX.includes(u.wk)){const ck=((PJDAY[u.wk][d-1])||{ck:[]}).ck;if(!ck.length)return null;return {n:ck.filter(z=>S.chk&&S.chk[z[0]]).length,of:ck.length,at:(S.ckAt||{})[`w${u.wk}d${d}`]};}
  if(PJDAY[u.wk]&&PJDAY[u.wk][d-1]){const ck=PJDAY[u.wk][d-1].ck,nb=((S.notes&&S.notes[`p${u.wk}-nb${d}-0`])||'').trim()?1:0; /* final project: every box checked and the day's notebook response written */
   return {n:ck.filter(z=>S.chk&&S.chk[z[0]]).length+nb,of:ck.length+1};}
- if(u.named&&u.days[d-1]&&(u.days[d-1].t==='Test day'||u.days[d-1].t==='Feedback')){const m=/Exam (\d+)/.exec(u.title||'');if(!m)return null;const F=['used','best','least','min','conf','help']; /* exam test day: counts when its feedback form is filled in */
+ if(u.named&&u.days[d-1]&&(u.days[d-1].t==='Test day'||u.days[d-1].t==='Feedback')){const m=/Exam (\d+)/.exec(u.title||'');if(!m)return null;const F=['took','hard','best','fix']; /* exam test day: counts when its feedback form is filled in */
   return {n:F.filter(f=>String((S.pj&&S.pj[`ex${m[1]}_${f}`])||'').trim()).length,of:F.length};}
  let L=null;try{L=tckItems(u,d);}catch(e){}if(L){const r=(S.tck||{})[`tc${u.wk}d${d}`]||{c:[]};return {n:L.filter((_,i)=>r.c[i]).length,of:L.length,at:r.e};}
  return null;}
@@ -18656,16 +18680,19 @@ function renderGrading(){const sheet=document.getElementById('sheet'),cr=documen
  <h2 class="gsec">📘 Classwork · 40%</h2>
  <table class="rub"><thead><tr><th scope="col">What</th><th scope="col">How you earn it</th><th scope="col">Points</th></tr></thead><tbody>
  <tr><td><b>Daily work</b></td><td>Every lesson, Tinkercad-week, test-prep and test day: finish it and screenshot it. 1 point a day.</td><td><b>${DW}</b></td></tr>
- <tr><td><b>Project weeks</b></td><td>${NP} projects, <b>pass or fail</b>, done as a group, 5 points each. Pass = every day’s check-in card complete and the project turned in.</td><td><b>${5*NP}</b></td></tr>
+ <tr><td><b>Project weeks</b></td><td>${NP} projects, done as a group. Each one is <b>pass or fail: all 5 points or 0</b>. Pass = every day’s check-in card complete and the project turned in.</td><td><b>${5*NP}</b></td></tr>
  <tr><td colspan="2"><b>Total</b></td><td><b>${CW}</b></td></tr></tbody></table>
 //@@ED-B
  <ul class="gbul"><li><b>Every day ends with a card to screenshot:</b> a completion card on lesson and test-prep days, a check-in card on project days, and a feedback card on test day.</li><li><b>Turn in every Friday:</b> put the week’s 5 screenshots in a Google Doc or straight into Canvas and submit them.</li><li><b>Tinkercad weeks</b> (Intro and Electrical) are regular participation weeks, not group projects. Make all 5 designs every day, and submit all 25 screenshots at the end of the week.</li>
 //@@ED-A
  <ul class="gbul"><li><b>Every day ends with a card to screenshot:</b> a completion card on lesson and test-prep days, a check-in card on project days, and a feedback card on test day.</li><li><b>Turn in every Friday:</b> put the week’s 5 screenshots in a Google Doc or straight into Canvas and submit them.</li><li><b>The Tinkercad week</b> (the second week of Intro) is a regular participation week, not a group project. Make all 5 designs every day, and submit all 25 screenshots at the end of the week.</li>
 //@@ED-END
- <li><b>⏰ Late:</b> −1 point for each day late, off what you earned. 5 of 5, one day late = 4. 4 of 5, one day late = 3.</li>
- <li><b>Exceptions</b> must be talked about with your teacher <b>before</b> the due date. Excused absences can get an extension.</li></ul>
- <div class="gwarn" role="note">⚠️ <b>Failing projects adds up.</b> Even with all your daily work done: ${Array.from({length:NP},(_,k)=>{const n=k+1,pc=(CW-5*n)/CW*100;return `${n} failed = <b>${pc.toFixed(0)}% ${gL(pc)}</b>`;}).join(' · ')} in classwork.</div>
+ <li><b>⏰ Late:</b> −1 point (one day’s work) for each day late, taken off what you would have earned when you turned it in. 5 of 5, one day late = 4. 4 of 5, one day late = 3.</li>
+ <li><b>Never turn in less to beat the deadline.</b> Your points come from the work you finish, so late work still counts: 3 of 5 on time = 3, but all 5 one day late = 4. Finish everything, even if it is late.</li>
+ <li><b>Extensions are given for excused absences only.</b> If you know you will be absent, or plan to be, tell your teacher in advance whenever you can. All the course material is on this website, so you can do the work from home.</li></ul>
+ <div class="gwarn" role="note">⚠️ <b>Projects are pass or fail, so a failed project costs all 5 points.</b> Even with all your daily work done: ${Array.from({length:NP},(_,k)=>{const n=k+1,pc=(CW-5*n)/CW*100;return `${n} failed = <b>${pc.toFixed(1)}% ${gL(pc)}</b>`;}).join(' · ')} in classwork.</div>
+ <h3>How missed work adds up</h3><p class="cap">Classwork is ${CW} points over ${wk} weekly turn-ins, so every point is about ${(100/CW).toFixed(1)}% of it. A day not finished in class and not finished at home is a lost point, and it adds up quickly.</p>
+ <table class="rub gmiss"><thead><tr><th scope="col">If you…</th><th scope="col">Points lost</th><th scope="col">Classwork</th></tr></thead><tbody>${[['Finish everything and turn it in on time',0],['Leave 1 day unfinished every other week',Math.ceil(wk/2)],['Fail 1 project',5],['Turn in every week one day late',wk],['Leave 1 day unfinished every week',wk],['Leave 1 day unfinished every week and fail 1 project',wk+5],['Leave 2 days unfinished every week',2*wk]].map(([t,x])=>{const pc=(CW-x)/CW*100;return `<tr><td>${t}</td><td>${x?'−'+x:'0'}</td><td><b>${pc.toFixed(1)}% ${gL(pc)}</b></td></tr>`;}).join('')}</tbody></table>
 
  <h2 class="gsec">📝 Tests · 40%</h2>
 //@@ED-B
@@ -20033,12 +20060,12 @@ ${box('Why safety comes first','<p>Our classroom is a <b>shared workshop</b> tha
 <h3>📊 How your grade works</h3><p>Everything below is in the ${R}. Tap it to see the full rubric, the grading scale and a grade calculator.</p>
 //@@ED-B
 <table class="rub gsum"><tbody><tr><td><b>📘 Classwork</b></td><td>40%</td><td>This website: daily work and project weeks</td></tr><tr><td><b>📝 Tests</b></td><td>40%</td><td>3 tests on paper</td></tr><tr><td><b>🤖 Final project</b></td><td>20%</td><td>A build, a presentation and documentation</td></tr></tbody></table>
-${box('📘 Classwork (40%)','<ul><li><b>Daily work:</b> every lesson, Tinkercad, test-prep and test day is worth <b>1 point</b>. Finish it and screenshot its card.</li><li><b>Project weeks:</b> 3 projects (the balsa bridge, the LEGO clock and the water bottle rocket), <b>pass or fail</b>, done as a group, <b>5 points each</b>.</li><li><b>Turn in every Friday:</b> put the week’s screenshots in a Google Doc or straight into Canvas and submit them.</li><li><b>Late work:</b> −1 point for each day late. 5 of 5, one day late, is 4.</li><li><b>Exceptions</b> must be talked about with your teacher <b>before</b> the due date. Excused absences can get an extension.</li></ul>')}
-${box('👥 Group work','<ul><li>All classwork points are <b>individual</b>. If you forget to turn in your weekly classwork, that is on you, not your group.</li><li>Only the project weeks and the final project are graded as a group.</li><li>Failing projects adds up: each failed project costs 5 classwork points, even with all your daily work done.</li></ul>')}
+${box('📘 Classwork (40%)','<ul><li><b>Daily work:</b> every lesson, Tinkercad, test-prep and test day is worth <b>1 point</b>. Finish it and screenshot its card.</li><li><b>Project weeks:</b> 3 projects (the balsa bridge, the LEGO clock and the water bottle rocket), <b>pass or fail</b>, done as a group, <b>5 points each</b>.</li><li><b>Turn in every Friday:</b> put the week’s screenshots in a Google Doc or straight into Canvas and submit them.</li><li><b>Late work:</b> −1 point (one day’s work) for each day late, off what you would have earned when you turned it in. 5 of 5, one day late, is 4. 4 of 5, one day late, is 3.</li><li><b>Never turn in less to beat the deadline:</b> 3 of 5 on time is 3, but all 5 one day late is 4. Unfinished days add up fast: one unfinished day every week, not done in class and not finished at home, drops your classwork to about 80% (B−).</li><li><b>Extensions are given for excused absences only.</b> If you know you will be absent, or plan to be, tell your teacher in advance whenever you can. All the course material is on this website, so you can do the work from home.</li></ul>')}
+${box('👥 Group work','<ul><li>All classwork points are <b>individual</b>. If you forget to turn in your weekly classwork, that is on you, not your group.</li><li>Only the project weeks and the final project are graded as a group.</li><li>Projects are <b>pass or fail</b>: pass and the group gets all 5 points, fail and it gets 0. With every daily point earned, 1 failed project = 93.3% (A), 2 = 86.7% (B) and 3 = 80% (B−) in classwork.</li></ul>')}
 ${box('📝 Tests (40%) and 🤖 Final project (20%)','<ul><li><b>3 tests on paper</b>, 30 to 40 questions each: <span class="examcov0"></span></li><li>A <b>test week</b> comes before each test, with flashcards, games and 2 practice exams.</li><li>The <b>final project</b> is a 3D-printed tricycle robot. It is not pass or fail: it is graded on the build, a presentation, a cardboard prototype and a Tinkercad model.</li></ul>')}
 //@@ED-A
 <table class="rub gsum"><tbody><tr><td><b>📘 Classwork</b></td><td>40%</td><td>This website: daily work and project weeks</td></tr><tr><td><b>📝 Tests</b></td><td>40%</td><td>3 tests on paper</td></tr><tr><td><b>🚀 Final project</b></td><td>20%</td><td>A build, a presentation and documentation</td></tr></tbody></table>
-${box('📘 Classwork (40%)','<ul><li><b>Daily work:</b> every lesson, Tinkercad, test-prep and test day is worth <b>1 point</b>. Finish it and screenshot its card.</li><li><b>Project weeks:</b> 3 projects (the payload parachute, the paper airplane and the water bottle rocket), <b>pass or fail</b>, done as a group, <b>5 points each</b>.</li><li><b>Turn in every Friday:</b> put the week’s screenshots in a Google Doc or straight into Canvas and submit them.</li><li><b>Late work:</b> −1 point for each day late. 5 of 5, one day late, is 4.</li><li><b>Exceptions</b> must be talked about with your teacher <b>before</b> the due date. Excused absences can get an extension.</li></ul>')}
+${box('📘 Classwork (40%)','<ul><li><b>Daily work:</b> every lesson, Tinkercad, test-prep and test day is worth <b>1 point</b>. Finish it and screenshot its card.</li><li><b>Project weeks:</b> 3 projects (the payload parachute, the paper airplane and the water bottle rocket), <b>pass or fail</b>, done as a group, <b>5 points each</b>.</li><li><b>Turn in every Friday:</b> put the week’s screenshots in a Google Doc or straight into Canvas and submit them.</li><li><b>Late work:</b> −1 point (one day’s work) for each day late, off what you would have earned when you turned it in. 5 of 5, one day late, is 4. 4 of 5, one day late, is 3.</li><li><b>Never turn in less to beat the deadline:</b> 3 of 5 on time is 3, but all 5 one day late is 4. Unfinished days add up fast: one unfinished day every week, not done in class and not finished at home, drops your classwork to about 80% (B−).</li><li><b>Extensions are given for excused absences only.</b> If you know you will be absent, or plan to be, tell your teacher in advance whenever you can. All the course material is on this website, so you can do the work from home.</li></ul>')}
 ${box('👥 Group work','<ul><li>All classwork points are <b>individual</b>. If you forget to turn in your weekly classwork, that is on you, not your group.</li><li>Only the project weeks and the final project are graded as a group.</li><li>Failing projects adds up: 1 failed project = 94% (A), 2 failed = 88% (B+) and 3 failed = 82% (B−) in classwork, even with all your daily work done.</li></ul>')}
 ${box('📝 Tests (40%) and 🚀 Final project (20%)','<ul><li><b>3 tests on paper</b>, 30 to 40 questions each: Exam 1 (Intro through Nuclear), Exam 2 (Forces and Airplanes), Exam 3 (Helicopters, Rockets and Orbits).</li><li>A <b>test week</b> comes before each test, with flashcards, games and 2 practice exams.</li><li>The <b>final project</b> is a 3D-printed water rocket. It is not pass or fail: it is graded on the build, a presentation and documentation.</li></ul>')}
 //@@ED-END
@@ -21118,7 +21145,7 @@ if(window.ED==='basic'||window.ED==='aero')window.EDTABSBUILD();
  u.qs=u.qs.filter(q=>q.d>=4).concat(Q(1,q1),Q(2,q2),Q(3,q3));
 })();
 // ---- course layout V2: four sections (runs last, after every lesson is built) ----
-if(window.COURSE_V2&&window.V2APPLY)window.V2APPLY();
+if(window.COURSE_V2&&window.V2APPLY&&window.ED!=='adv')window.V2APPLY(); /* Advanced runs it at the end of its own build (ADVPATCH) */
 // ---- Touch layout (phones and tablets): compact one-row menus, jump straight to the lesson, and a bottom bar while reading ----
 (function touchUI(){if(window.EDEXT)return;const D=document,R=D.documentElement;
  const coarse=()=>{try{return matchMedia('(pointer:coarse)').matches;}catch(e){return false;}};
@@ -21372,7 +21399,7 @@ header .hbtns #gradeBtn{display:none!important}
  const weekOf=(id,d)=>{const W=weeks();return Math.max(0,W.findIndex(w=>w.some(x=>x.u.id===id&&x.d===d)));};
  const course=()=>{const h=D.querySelector('.wrap > header h1');return clean(h?h.textContent:D.title||'Engineering');};
  const fmtWhen=t=>t?new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
- const SEL={used:'The tool I used the most',best:'The tool that helped me the most',least:'The tool that helped me the least',min:'Time I studied outside class',conf:'How ready I felt for the test',help:'One topic I still want help with'};
+ const SEL={took:'I took the exam',hard:'What I struggled with most',best:'What helped me the most',fix:'What would help next time'};
 
  /* ---------- what each day's card shows (the same fields as the card on screen) ---------- */
  function dayInfo(u,d){const x=u.days[d-1]||{},k=`w${u.wk}d${d}`,dq=(u.qs||[]).filter(q=>q.d===d);
@@ -21395,7 +21422,7 @@ header .hbtns #gradeBtn{display:none!important}
   let cy=null;try{cy=ckDay(u,d);}catch(e){}
   if(cy){R.done=cy.n===cy.of;R.status=R.done?'Complete':cy.n?`${cy.n} of ${cy.of}`:'Not started';
    const ex=/^Exam (\d)/.exec(u.title||'');
-   if(ex&&/Test day|Feedback/.test(x.t||'')){const nA=Object.keys(SEL).filter(f=>String((S.pj&&S.pj[`ex${ex[1]}_${f}`])||'').trim()).length;R.done=nA===6;R.status=R.done?'Complete':nA?`${nA} of 6`:'Not started';R.fields.push(['Answered',`${nA} of 6`]);Object.keys(SEL).forEach(f=>{const v=S.pj&&S.pj[`ex${ex[1]}_${f}`];R.lines.push([SEL[f],v||'—']);});R.cap=R.done?'':'Not complete yet: fill in every box.';return R;}
+   if(ex&&/Test day|Feedback/.test(x.t||'')){const nA=Object.keys(SEL).filter(f=>String((S.pj&&S.pj[`ex${ex[1]}_${f}`])||'').trim()).length;const nS=Object.keys(SEL).length;R.done=nA===nS;R.status=R.done?'Complete':nA?`${nA} of ${nS}`:'Not started';R.fields.push(['Answered',`${nA} of ${nS}`]);Object.keys(SEL).forEach(f=>{const v=S.pj&&S.pj[`ex${ex[1]}_${f}`];R.lines.push([SEL[f],v||'—']);});R.cap=R.done?'':'Not complete yet: fill in every box.';return R;}
    const day=(typeof PJDAY!=='undefined'&&PJDAY[u.wk]&&PJDAY[u.wk][d-1])||null;
    if(day&&day.ck){const c=day.ck.filter(z=>S.chk&&S.chk[z[0]]).length,nb=((S.notes&&S.notes[`p${u.wk}-nb${d}-0`])||'').trim();
     R.head=`Day ${d} · ${clean(x.t||'')}`;R.fields.push(['Steps done',`${c} of ${day.ck.length}`]);
@@ -22252,6 +22279,315 @@ html .sxov .sx:not(.sxsheet)>.sxgrab{display:none}
  const frames=()=>D.querySelectorAll('body>.aeroov:not(.sxov) iframe').forEach(intoFrame);
  new MutationObserver(frames).observe(D.body,{childList:true});frames();
 })();
+// ================= Robo Climb: the review game, a climb-up-forever platformer powered by answers =================
+// Like Gimkit's "Don't Look Down": every jump costs ⚡ energy, and you earn energy by answering review questions
+// (faster answers give more). Climb a tower of girders through four zones into space. Falling drops you onto lower
+// platforms; a checkpoint flag every 100 m catches you. Moving girders, crumbling platforms and springs appear higher up.
+// Bolts buy power-ups: double jump, parachute, rocket boost. Medals by height; skins unlock with your best climb.
+// Same question pool and slot as Robo Dash (data-gg="dino"); a button switches back to the classic runner.
+function ggClimb(el){
+ let S0,POOL;if(el.dataset.d){const u=UNITS.find(x=>x.wk===+el.dataset.wk),pd=+el.dataset.d;if(!u){el.innerHTML='';return;}POOL=u.qs.filter(q=>el.dataset.all?q.d<=pd:q.d===pd);S0={key:'wu'+u.wk+'_'+pd,tq:(typeof rvTermQs==='function'?rvTermQs(u,pd,!!el.dataset.all):[])};}
+ else{S0=rqStages(el);if(!S0||!S0.st.length){el.innerHTML='';return;}POOL=S0.st.flatMap(x=>x.qs);}
+ POOL=POOL.filter(q=>q&&q.p&&(q.t==='mc'?Array.isArray(q.o):q.a!=null));if(!POOL.length){el.innerHTML='';return;}
+ const st=ggSt('climb_'+S0.key,{best:0,runs:0,right:0,asked:0}),cfg=ggSt('robo_cfg',{skin:0,sound:1,top:0});if(cfg.topm==null)cfg.topm=0;
+ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,LITE=()=>document.documentElement.classList.contains('edlite');
+ const shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+ const TQ=S0.tq||[];const mix=()=>{const a=shuf(TQ),b=shuf(POOL),o=[];while(a.length||b.length){if(a.length)o.push(a.shift());if(b.length)o.push(b.shift());}return o;};let deck=mix(),di=0;const nextQ=()=>{if(di>=deck.length){deck=mix();di=0;}return deck[di++];};
+ // ---------- tuning (world units: the tower is 400 wide; 40 units = 1 metre) ----------
+ const WW=400,PXM=40,GRAV=2300,JV=-860,JV2=-720,RUN=250,ACC=2200,AIRC=0.65,COY=.1,BUF=.13,CUT=.45,ECAP=20,EMAX=5,START_E=4,ZONEM=100;
+ const ZONES=[{n:'Construction Yard',sky:['#FFB37E','#FFE6BC'],far:'#E9A57A',mid:'#C98257',beam:'#E08B2E',rim:'#F4B92A'},
+  {n:'Gear Factory',sky:['#5BB2C6','#D3F1F5'],far:'#86B9C4',mid:'#4C8796',beam:'#5A7A90',rim:'#9BE7F2'},
+  {n:'Power Plant',sky:['#5B3E92','#E7A7CB'],far:'#7A5AA6',mid:'#523A7E',beam:'#7C5FB8',rim:'#FFD84D'},
+  {n:'Launch Pad',sky:['#0C1838','#34468A'],far:'#22335F',mid:'#18244A',beam:'#475A8C',rim:'#FF7A45'},
+  {n:'Orbit',sky:['#03040C','#141A3A'],far:'#10162E',mid:'#0B1024',beam:'#8B5CF6',rim:'#F4B92A',space:1}];
+ const MEDALS=[[200,'🥇','Gold'],[100,'🥈','Silver'],[40,'🥉','Bronze']],SKINS=ROBO&&ROBO.skins?ROBO.skins:[{n:'Classic',b:null,need:0}];
+ const SHOP={dbl:{i:'🦘',n:'Double jump',c:10,d:'jump again in mid-air for 25 s'},chute:{i:'🪂',n:'Parachute',c:8,d:'floats you down safely once'},boost:{i:'🚀',n:'Rocket boost',c:12,d:'blasts you up about 6 m'}};
+ const eFor=secs=>Math.max(1,Math.min(EMAX,Math.round(EMAX-(secs-2)*0.45)));
+ // ---------- markup ----------
+ el.innerHTML=`<div class="rcl" tabindex="0" aria-label="Robo Climb review game. Answer questions for energy, then climb.">
+  <div class="rcl-bar"><b class="rcl-t">🧗 Robo Climb</b><span class="rcl-sub">${esc(el.dataset.all?'review':'warm-up')} · not graded</span><span class="rcl-sp"></span>
+   <button type="button" class="rcl-chip" data-rsnd aria-label="Sound on or off">${cfg.sound?'🔊':'🔇'}</button><button type="button" class="rcl-chip" data-rfin hidden>🏁 Finish</button></div>
+  <div class="rcl-stage"><canvas aria-hidden="true"></canvas>
+   <div class="rcl-hud" aria-hidden="true"></div>
+   <div class="rcl-touch" hidden><div class="rcl-pad"><button type="button" data-rl aria-label="Move left">◀</button><button type="button" data-rr aria-label="Move right">▶</button></div>
+    <button type="button" class="rcl-q" data-rq>⚡ <span>Recharge</span></button><button type="button" class="rcl-jump" data-rj aria-label="Jump">⤒<small>JUMP</small></button></div>
+   <div class="rcl-over" data-rover></div><div class="rcl-toast" aria-hidden="true"></div></div>
+  <div class="rcl-qp" data-rqp role="dialog" aria-label="Recharge: answer questions for energy"></div>
+  <p class="rcl-live" aria-live="polite" data-rlive></p></div>`;
+ const $=s=>el.querySelector(s),wrap=$('.rcl'),stage=$('.rcl-stage'),cv=$('canvas'),ctx=cv.getContext('2d'),hud=$('.rcl-hud'),over=$('[data-rover]'),qp=$('[data-rqp]'),touch=$('.rcl-touch');
+ const say=t=>{const l=$('[data-rlive]');if(l)l.textContent=t;};
+ // ---------- sound ----------
+ const SFX=(()=>{const tone=(f,d,type='square',v=.06,f2)=>{const a=roboAudio(cfg.sound);if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02);};
+  return {jump:()=>tone(420,.12,'square',.05,760),land:()=>tone(160,.07,'triangle',.07,90),bolt:()=>{tone(990,.06,'square',.04);setTimeout(()=>tone(1320,.08,'square',.04),50);},spring:()=>tone(300,.25,'sine',.08,1200),
+   right:()=>{tone(660,.08,'square',.05);setTimeout(()=>tone(990,.12,'square',.05),80);},wrong:()=>tone(200,.25,'sawtooth',.04,110),flag:()=>{[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.14,'square',.05),i*90));},
+   fall:()=>tone(700,.6,'sine',.05,120),buy:()=>tone(880,.15,'triangle',.06,1400),empty:()=>tone(140,.12,'square',.05)};})();
+ // ---------- state ----------
+ let W=360,H=520,sc=1,dpr=1,state='menu',raf=0,last=0;
+ const P={x:WW/2,y:-20,vx:0,vy:0,w:26,h:34,on:null,coy:0,buf:0,face:1,air:0,dj:0,used2:false,squash:0,blink:0};
+ const G={e:START_E,bolts:0,plats:[],top:0,cam:0,camT:0,cp:null,best:0,maxm:0,right:0,asked:0,streak:0,dbl:0,chute:0,parts:[],pops:[],shake:0,t:0,zoneShown:0,qStart:0,q:null,answered:false,sess:0};
+ const keys={l:0,r:0,j:0};
+ // ---------- tower ----------
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ function addPlat(p){G.plats.push(p);return p;}
+ function gen(){// build rows upward until well above the camera
+  while(G.top>G.cam-900){const m=-G.top/PXM,z=Math.min(4,Math.floor(m/ZONEM)),diff=Math.min(1,m/350);
+   const flagNext=Math.floor((-G.top+130)/(ZONEM*PXM))>Math.floor(-G.top/(ZONEM*PXM));
+   const gap=flagNext?104:rnd(84,106)+diff*14,y=G.top-gap,prev=G.last||{x:WW/2,w:120};
+   if(flagNext){const p=addPlat({prev,x:WW/2-90,y,w:180,type:'flag',z:Math.min(4,z+1)});G.last=p;G.top=y;continue;}
+   const w=Math.max(54,rnd(96,128)-diff*46);let cx=prev.x+prev.w/2+rnd(-1,1)*(95+diff*45);cx=Math.max(w/2+6,Math.min(WW-w/2-6,cx));
+   let type='n';const r=Math.random();if(m>15&&r<.07+diff*.05)type='spring';else if(m>25&&r<.2+diff*.2)type='move';else if(m>45&&r<.32+diff*.22)type='crumble';
+   const p=addPlat({prev,x:cx-w/2,y,w,type,z,x0:cx-w/2,rng:rnd(40,90),sp:rnd(.6,1.1)*(Math.random()<.5?-1:1),ph:Math.random()*6});
+   if(Math.random()<.42)p.bolt={dx:rnd(10,w-10),got:false};
+   // sometimes a side ledge with extra bolts, so there is a choice of routes
+   if(m>8&&Math.random()<.22){const sw=rnd(50,70),gapx=rnd(40,85),sx=cx<WW/2?cx+w/2+gapx:cx-w/2-gapx-sw;if(sx>=6&&sx+sw<=WW-6)addPlat({x:sx,y:y-rnd(-14,14),w:sw,type:'n',z,bolt:{dx:sw/2,got:false},side:1});}
+   G.last=p;G.top=y;}
+  // forget platforms far below the checkpoint
+  const floor=(G.cp?G.cp.y:0)+700;G.plats=G.plats.filter(p=>p.y<floor||p.type==='ground');}
+ function reset(){G.plats=[];G.top=0;G.last=null;addPlat({x:-20,y:0,w:WW+40,type:'ground',z:0});G.cp=G.plats[0];
+  Object.assign(P,{x:WW/2-13,y:-P.h,vx:0,vy:0,on:G.plats[0],air:0,used2:false});Object.assign(G,{e:START_E,bolts:0,cam:-H/sc+80,camT:-H/sc+80,maxm:0,right:0,asked:0,streak:0,dbl:0,chute:0,parts:[],pops:[],shake:0,zoneShown:0,sess:0});gen();}
+ const meters=()=>Math.max(0,Math.round(-(P.y+P.h)/PXM));
+ const zoneOf=m=>ZONES[Math.min(4,Math.floor(m/ZONEM))];
+ // ---------- effects ----------
+ const burst=(x,y,n,c,v=160,life=.6)=>{if(RM)return;n=LITE()?Math.ceil(n/2):n;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=Math.random()*v;G.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,t:life,l:life,c:c[i%c.length],r:rnd(2,4)});}};
+ const pop=(x,y,txt,c='#fff')=>G.pops.push({x,y,txt,c,t:1.1});
+ const toast=(html,ok=true,ms=1800)=>{const t=$('.rcl-toast');t.className='rcl-toast on '+(ok?'ok':'bad');t.innerHTML=html;clearTimeout(G.tt);G.tt=setTimeout(()=>t.className='rcl-toast',ms);};
+ // ---------- physics ----------
+ function tryJump(){if(state!=='play')return;const grounded=P.on||P.coy>0;
+  if(grounded){if(G.e<=0){SFX.empty();pop(P.x+P.w/2,P.y-10,'No energy! ⚡','#FF6B5A');toast('⚡ <b>Out of energy.</b> Answer questions to recharge.',false,2200);openQ(true);return;}
+   G.e--;P.vy=JV;P.on=null;P.coy=0;P.buf=0;P.used2=false;P.squash=-.25;SFX.jump();burst(P.x+P.w/2,P.y+P.h,6,['#fff','#F4B92A']);return;}
+  if(G.dbl>0&&!P.used2){if(G.e<=0){SFX.empty();pop(P.x+P.w/2,P.y-10,'No energy! ⚡','#FF6B5A');return;}G.e--;P.used2=true;P.vy=JV2;SFX.jump();burst(P.x+P.w/2,P.y+P.h,10,['#A7F3D0','#fff']);return;}
+  P.buf=BUF;}
+ function step(dt){G.t+=dt;if(G.dbl>0)G.dbl=Math.max(0,G.dbl-dt);
+  // moving and crumbling platforms
+  for(const p of G.plats){if(p.type==='move'){const nx=p.x0+Math.sin(G.t*p.sp+p.ph)*p.rng;p.dx=nx-p.x;p.x=Math.max(2,Math.min(WW-p.w-2,nx));}
+   if(p.type==='crumble'&&p.crT!=null){p.crT-=dt;if(p.crT<=0&&!p.gone){p.gone=true;burst(p.x+p.w/2,p.y,12,['#8C7B6B','#5B4B3E'],140,.8);if(P.on===p)P.on=null;}}}
+  // run
+  const dir=(keys.r?1:0)-(keys.l?1:0);if(dir)P.face=dir;const target=dir*RUN,a=ACC*(P.on?1:AIRC);
+  if(P.vx<target)P.vx=Math.min(target,P.vx+a*dt);else if(P.vx>target)P.vx=Math.max(target,P.vx-a*dt);
+  // gravity, variable jump height, parachute
+  const chuting=G.chute>0&&P.vy>360&&!P.on;P.vy+=GRAV*dt*(P.vy<0&&!keys.j?1/CUT:1);if(chuting){P.vy=Math.min(P.vy,140);}
+  P.vy=Math.min(P.vy,1500);
+  const ox=P.x,oy=P.y;if(P.on&&P.on.dx)P.x+=P.on.dx;P.x+=P.vx*dt;P.y+=P.vy*dt;P.x=Math.max(0,Math.min(WW-P.w,P.x));
+  // land on top of platforms only (you can jump up through them)
+  const was=P.on;P.on=null;if(P.vy>=0){for(const p of G.plats){if(p.gone)continue;const top=p.y;if(oy+P.h<=top+2&&P.y+P.h>=top&&P.x+P.w>p.x+4&&P.x<p.x+p.w-4){P.y=top-P.h;P.vy=0;P.on=p;break;}}}
+  if(P.on){if(!was){P.squash=.22;if(P.air>.25)SFX.land();P.air=0;P.used2=false;if(G.chute>0&&chutingUsed){G.chute=0;chutingUsed=false;toast('🪂 Parachute used.',true);}}
+   const p=P.on;if(p.type==='spring'){P.vy=JV*1.55;P.on=null;SFX.spring();burst(P.x+P.w/2,P.y+P.h,14,['#5DE38E','#fff']);pop(P.x+P.w/2,P.y-6,'Boing! free jump','#5DE38E');}
+   else{if(p.type==='crumble'&&p.crT==null)p.crT=.7;if(p.type==='flag'&&G.cp!==p){G.cp=p;SFX.flag();burst(P.x+P.w/2,P.y,30,['#F4B92A','#8B5CF6','#fff'],260,1.1);const z=ZONES[Math.min(4,p.z)];toast(`🚩 <b>Checkpoint ${Math.round(-p.y/PXM)} m!</b> Welcome to the ${z.n}.`,true,2600);say(`Checkpoint reached at ${Math.round(-p.y/PXM)} metres: ${z.n}.`);}
+    if(P.buf>0){P.buf=0;tryJump();}}
+   P.coy=COY;}else{P.air+=dt;P.coy=Math.max(0,P.coy-dt);if(P.buf>0)P.buf-=dt;}
+  if(chuting)chutingUsed=true;
+  // bolts
+  for(const p of G.plats){const b=p.bolt;if(!b||b.got||p.gone)continue;const bx=p.x+b.dx,by=p.y-16;if(Math.abs(bx-(P.x+P.w/2))<20&&Math.abs(by-(P.y+P.h/2))<26){b.got=true;G.bolts++;SFX.bolt();pop(bx,by-8,'+1 ⚙','#FFD84D');burst(bx,by,6,['#FFD84D','#fff'],90,.4);}}
+  // fell below the checkpoint: caught there
+  if(G.cp&&P.y>G.cp.y+260){const m0=meters();Object.assign(P,{x:G.cp.x+G.cp.w/2-P.w/2,y:G.cp.y-P.h,vx:0,vy:0,on:G.cp});G.camT=P.y-H/sc*.6;G.shake=RM?0:.35;SFX.fall();toast(`😵 <b>Fell!</b> Caught at the checkpoint (${Math.round(-G.cp.y/PXM)} m).`,false,2200);say('You fell and were caught at the checkpoint.');}
+  // camera: keeps the robot a bit below the middle; looks down when you fall
+  const want=P.y-H/sc*.58;G.camT=want;G.cam+=(G.camT-G.cam)*Math.min(1,dt*(P.vy>500?7:4));
+  gen();
+  const m=meters();if(m>G.maxm){G.maxm=m;const zi=Math.min(4,Math.floor(m/ZONEM));if(zi>G.zoneShown){G.zoneShown=zi;}
+   for(const [h,ic,n] of MEDALS)if(m===h){toast(`${ic} <b>${n} medal!</b> ${h} m high.`,true,2600);say(`${n} medal: ${h} metres.`);SFX.flag();}}
+  // particles
+  for(const q of G.parts){q.t-=dt;q.vy+=500*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;}G.parts=G.parts.filter(q=>q.t>0);
+  for(const q of G.pops){q.t-=dt;q.y-=40*dt;}G.pops=G.pops.filter(q=>q.t>0);
+  if(G.shake>0)G.shake-=dt;P.squash*=Math.pow(.0005,dt);}
+ let chutingUsed=false;
+ // ---------- drawing ----------
+ const mixC=(a,b,t)=>{const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+ const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();};
+ const stars=[...Array(70)].map(()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.3}));
+ function draw(){const VW=WW,VH=H/sc;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const m=Math.max(0,-(G.cam+VH*.5)/PXM),zf=Math.min(3.999,m/ZONEM),zi=Math.floor(zf),zt=Math.min(1,Math.max(0,(zf-zi-.8)/.2)),A=ZONES[zi],B=ZONES[Math.min(4,zi+1)];
+  const sky0=mixC(A.sky[0],B.sky[0],zt),sky1=mixC(A.sky[1],B.sky[1],zt),g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,sky0);g.addColorStop(1,sky1);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // stars fade in high up
+  const night=Math.min(1,Math.max(0,(m-260)/120));if(night>0){ctx.globalAlpha=night;ctx.fillStyle='#fff';for(const s of stars){ctx.beginPath();ctx.arc(s.x*W,((s.y*H+G.cam*.05*sc)%H+H)%H,s.r,0,7);ctx.fill();}ctx.globalAlpha=1;}
+  // parallax skyline: the city sinks away as you climb; clouds drift past higher up
+  const far=mixC(A.far,B.far,zt),mid=mixC(A.mid,B.mid,zt),rise=(-G.cam-VH*.42)*sc;
+  [[far,.25,70,.62],[mid,.5,48,.78]].forEach(([c,k,bw,base])=>{const y0=H*base+rise*k;if(y0>H)return;ctx.fillStyle=c;for(let i=0;i<Math.ceil(W/bw)+1;i++){const hh=((i*97)%5+2)*H*.07;ctx.fillRect(i*bw,y0-hh,bw-6,H);}});
+  if(night<1){ctx.globalAlpha=(1-night)*.55;ctx.fillStyle='#fff';for(let i=0;i<6;i++){const y=(((i*173)+(-G.cam*sc*.35))%(H+160)+H+160)%(H+160)-80,x=((i*97)%100)/100*W;ctx.beginPath();ctx.ellipse(x,y,46,14,0,0,7);ctx.ellipse(x+30,y-6,30,12,0,0,7);ctx.fill();}ctx.globalAlpha=1;}
+  ctx.save();const sh=G.shake>0?(Math.random()-.5)*10*G.shake:0;ctx.translate(sh,0);ctx.scale(sc,sc);ctx.translate(0,-G.cam);
+  // tower rails on both sides
+  ctx.fillStyle='rgba(20,10,35,.18)';ctx.fillRect(0,G.cam,4,VH);ctx.fillRect(VW-4,G.cam,4,VH);
+  // height marks every 10 m
+  ctx.font='700 11px system-ui';ctx.textAlign='right';for(let k=Math.ceil(-(G.cam+VH)/PXM/10)*10;k<=-(G.cam)/PXM;k+=10){if(k<=0)continue;const y=-k*PXM;ctx.fillStyle='rgba(255,255,255,.45)';ctx.fillRect(VW-16,y,12,2);ctx.fillText(k+' m',VW-20,y+4);}
+  // platforms
+  for(const p of G.plats){if(p.y<G.cam-40||p.y>G.cam+VH+40)continue;const z=ZONES[Math.min(4,p.z||0)];
+   if(p.type==='ground'){ctx.fillStyle='#3B2A1E';ctx.fillRect(p.x,p.y,p.w,400);ctx.fillStyle='#6B4A2E';ctx.fillRect(p.x,p.y,p.w,10);continue;}
+   if(p.gone)continue;let ox=0;if(p.type==='crumble'&&p.crT!=null)ox=(Math.random()-.5)*4;
+   const beam=p.type==='flag'?'#F4B92A':p.type==='spring'?'#16A34A':p.type==='crumble'?'#8C7B6B':z.beam;
+   ctx.fillStyle='rgba(0,0,0,.22)';rr(p.x+ox+3,p.y+5,p.w,12,4);ctx.fill();ctx.fillStyle=beam;rr(p.x+ox,p.y,p.w,12,4);ctx.fill();
+   ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(p.x+ox+4,p.y+2,p.w-8,2);
+   if(p.type!=='crumble'){ctx.fillStyle='rgba(0,0,0,.25)';for(let k=p.x+10;k<p.x+p.w-6;k+=18){ctx.beginPath();ctx.arc(k+ox,p.y+7,1.6,0,7);ctx.fill();}}
+   else{ctx.strokeStyle='rgba(40,25,15,.7)';ctx.lineWidth=1.2;ctx.beginPath();for(let k=p.x+12;k<p.x+p.w-8;k+=20){ctx.moveTo(k+ox,p.y+1);ctx.lineTo(k+ox+5,p.y+6);ctx.lineTo(k+ox+1,p.y+11);}ctx.stroke();}
+   if(p.type==='move'){ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='700 10px system-ui';ctx.textAlign='center';ctx.fillText('◀ ▶',p.x+p.w/2,p.y+10);}
+   if(p.type==='spring'){ctx.strokeStyle='#A7F3D0';ctx.lineWidth=2.5;ctx.beginPath();const cx=p.x+p.w/2;for(let k=0;k<4;k++){ctx.moveTo(cx-10,p.y-2-k*4);ctx.lineTo(cx+10,p.y-4-k*4);}ctx.stroke();ctx.fillStyle='#5DE38E';rr(cx-14,p.y-20,28,5,2);ctx.fill();}
+   if(p.type==='flag'){const fx=p.x+p.w-26;ctx.fillStyle='#E2E8F0';ctx.fillRect(fx,p.y-58,4,58);ctx.fillStyle=G.cp===p?'#22C55E':'#EF4444';ctx.beginPath();ctx.moveTo(fx+4,p.y-58);ctx.lineTo(fx+34,p.y-50+Math.sin(G.t*6)*2);ctx.lineTo(fx+4,p.y-40);ctx.fill();
+    ctx.fillStyle='rgba(27,15,43,.85)';rr(p.x+8,p.y-30,96,22,8);ctx.fill();ctx.fillStyle='#FDE68A';ctx.font='800 12px system-ui';ctx.textAlign='left';ctx.fillText(`🚩 ${Math.round(-p.y/PXM)} m`,p.x+16,p.y-14);}
+   if(p.bolt&&!p.bolt.got){const bx=p.x+p.bolt.dx,by=p.y-16+Math.sin(G.t*4+p.x)*2;ctx.save();ctx.translate(bx,by);ctx.rotate(G.t*1.5);ctx.fillStyle='#FFD84D';ctx.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3;ctx.lineTo(Math.cos(a)*7,Math.sin(a)*7);}ctx.closePath();ctx.fill();ctx.fillStyle='#8A6408';ctx.beginPath();ctx.arc(0,0,2.6,0,7);ctx.fill();ctx.restore();}}
+  // the robot
+  const skin=(SKINS[cfg.skin]||SKINS[0]).b||'#6D28D9',x=P.x,y=P.y,sq=P.squash,w=P.w*(1+sq*.5),h=P.h*(1-sq*.5),bx=x+(P.w-w)/2,by=y+(P.h-h);
+  if(G.chute>0&&P.vy>200&&!P.on){ctx.fillStyle='#F97316';ctx.beginPath();ctx.arc(x+P.w/2,y-30,30,Math.PI,0);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.moveTo(x+P.w/2-28,y-30);ctx.lineTo(x+4,y+6);ctx.moveTo(x+P.w/2+28,y-30);ctx.lineTo(x+P.w-4,y+6);ctx.stroke();}
+  if(G.dbl>0){ctx.globalAlpha=.35+.25*Math.sin(G.t*8);ctx.fillStyle='#A7F3D0';ctx.beginPath();ctx.ellipse(x+P.w/2,y+P.h+2,18,5,0,0,7);ctx.fill();ctx.globalAlpha=1;}
+  ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(x+P.w/2,y+P.h+2,P.w*.55,3,0,0,7);ctx.fill();
+  const leg=P.on&&Math.abs(P.vx)>20?Math.sin(G.t*18)*4:0;ctx.fillStyle='#2A1B42';ctx.fillRect(bx+5,by+h-8+Math.max(0,leg),6,8);ctx.fillRect(bx+w-11,by+h-8+Math.max(0,-leg),6,8);
+  ctx.fillStyle=skin;rr(bx,by+6,w,h-12,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.18)';rr(bx+3,by+8,w-6,5,3);ctx.fill();
+  ctx.fillStyle='#1B0F2B';rr(bx+4,by+11,w-8,10,4);ctx.fill();const ex=P.face>0?3:-3;ctx.fillStyle='#F4B92A';const bl=(Math.floor(G.t*1.3)%5===0&&G.t%1<.12)?1:4;ctx.fillRect(bx+w/2-7+ex,by+14,4,bl);ctx.fillRect(bx+w/2+3+ex,by+14,4,bl);
+  ctx.strokeStyle='#2A1B42';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(bx+w/2,by+6);ctx.lineTo(bx+w/2,by-2);ctx.stroke();ctx.fillStyle=G.e>0?'#22C55E':'#EF4444';ctx.beginPath();ctx.arc(bx+w/2,by-3,3,0,7);ctx.fill();
+  // particles and pop-up text
+  for(const q of G.parts){ctx.globalAlpha=Math.max(0,q.t/q.l);ctx.fillStyle=q.c;ctx.fillRect(q.x,q.y,q.r,q.r);}ctx.globalAlpha=1;
+  ctx.textAlign='center';ctx.font='800 13px system-ui';for(const q of G.pops){ctx.globalAlpha=Math.min(1,q.t*1.5);ctx.fillStyle='rgba(27,15,43,.6)';ctx.fillText(q.txt,q.x+1,q.y+1);ctx.fillStyle=q.c;ctx.fillText(q.txt,q.x,q.y);}ctx.globalAlpha=1;
+  ctx.restore();
+  // "don't look down": a red glow at the bottom while falling fast
+  if(P.vy>700&&!P.on){const gg=ctx.createLinearGradient(0,H*.75,0,H);gg.addColorStop(0,'rgba(239,68,68,0)');gg.addColorStop(1,'rgba(239,68,68,.35)');ctx.fillStyle=gg;ctx.fillRect(0,H*.75,W,H*.25);}}
+ let hudKey='';function paintHud(){const m=meters(),z=zoneOf(m),k=[G.e,m,G.bolts,G.dbl>0?Math.ceil(G.dbl):0,G.chute,st.best,z.n].join('|');if(k===hudKey)return;hudKey=k;
+  const cells=[...Array(10)].map((_,i)=>`<i class="${i<Math.ceil(G.e/2)?(G.e<=2?'lo':'on'):''}"></i>`).join('');
+  hud.innerHTML=`<div class="rcl-e ${G.e===0?'empty':''}"><span>⚡</span><b>${G.e}</b><span class="rcl-cells">${cells}</span></div>
+   <div class="rcl-h"><b>${m} m</b><small>${esc(z.n)} · best ${Math.max(st.best,G.maxm)} m</small></div>
+   <div class="rcl-pu">${G.bolts?`<span>⚙ ${G.bolts}</span>`:''}${G.dbl>0?`<span>🦘 ${Math.ceil(G.dbl)}s</span>`:''}${G.chute>0?'<span>🪂 ready</span>':''}</div>`;
+  const qb=$('[data-rq]');qb.classList.toggle('urgent',G.e<=1);qb.querySelector('span').textContent=G.e<=1?'Recharge!':'Recharge';}
+ // ---------- loop ----------
+ const vis={on:true};try{new IntersectionObserver(es=>{vis.on=es[es.length-1].isIntersecting;},{threshold:.05}).observe(stage);}catch(e){}
+ function frame(t){raf=0;if(!ggAlive(el)){stop();return;}const dt=Math.min(1/30,(t-last)/1000||0);last=t;
+  if(state==='play'&&vis.on&&!document.hidden)step(dt);if(vis.on)draw();paintHud();raf=requestAnimationFrame(frame);}
+ const go=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(frame);}};const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0;removeEventListener('resize',fit);};
+ function fit(){const r=stage.getBoundingClientRect();W=Math.max(260,r.width);H=Math.round(Math.min(620,Math.max(400,innerHeight*.62)));stage.style.height=H+'px';
+  dpr=Math.min(window.SX3DQ?SX3DQ.dpr2d():1.5,window.devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';sc=W/WW;}
+ addEventListener('resize',fit);
+ // ---------- input ----------
+ const isTouch=matchMedia('(pointer:coarse)').matches;touch.hidden=false;
+ const hold=(btn,k)=>{const on=e=>{e.preventDefault();keys[k]=1;btn.classList.add('down');if(k==='j')tryJump();},off=()=>{keys[k]=0;btn.classList.remove('down');};
+  btn.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(ev=>btn.addEventListener(ev,off));btn.addEventListener('contextmenu',e=>e.preventDefault());};
+ hold($('[data-rl]'),'l');hold($('[data-rr]'),'r');hold($('[data-rj]'),'j');
+ $('[data-rq]').onclick=()=>openQ(false);
+ const KEYMAP={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'j',w:'j',W:'j',' ':'j'};
+ wrap.addEventListener('keydown',e=>{if(qp.classList.contains('on'))return;if(e.target.closest&&e.target.closest('.rcl-bar,.rcl-over,.rcl-qp,.rcl-q'))return;const k=KEYMAP[e.key];
+  if(k){e.preventDefault();if(state!=='play')return;if(!keys[k]&&k==='j')tryJump();keys[k]=1;return;}
+  if((e.key==='q'||e.key==='Q'||e.key==='e'||e.key==='E')&&state==='play'){e.preventDefault();openQ(false);}});
+ wrap.addEventListener('keyup',e=>{const k=KEYMAP[e.key];if(k)keys[k]=0;});
+ wrap.addEventListener('blur',()=>{keys.l=keys.r=keys.j=0;});
+ $('[data-rsnd]').onclick=e=>{cfg.sound=cfg.sound?0:1;e.currentTarget.textContent=cfg.sound?'🔊':'🔇';save();};
+ $('[data-rfin]').onclick=()=>finish();
+ // ---------- questions: recharge ----------
+ function openQ(empty){if(state!=='play')return;state='q';keys.l=keys.r=keys.j=0;G.sess=0;qp.classList.add('on');stage.classList.add('dim');askNext(empty);try{qp.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});}catch(e){}}
+ function closeQ(){if(state!=='q')return;clearInterval(G.wt);qp.classList.remove('on');stage.classList.remove('dim');state='play';if(G.sess)toast(`⚡ <b>+${G.sess} energy.</b> Climb!`,true);setTimeout(()=>{if(state!=='q')qp.innerHTML='';},300);try{wrap.focus({preventScroll:true});}catch(e){}}
+ function shopHTML(){return Object.entries(SHOP).map(([k,s])=>`<button type="button" class="rcl-buy" data-buy="${k}" ${G.bolts<s.c?'disabled':''} title="${s.d}"><span>${s.i}</span><b>${s.n}</b><small>${s.c} ⚙</small></button>`).join('');}
+ function askNext(empty,lastMsg,lastOk){if(state!=='q')return;const q=nextQ(),ord=q.t==='mc'?shuf(q.o.map((_,k)=>k)):[];G.q=q;G.answered=false;G.qStart=performance.now();
+  qp.innerHTML=`<div class="rcl-qhead"><span class="rcl-qe">⚡ <b>${G.e}</b>/${ECAP}${G.sess?` <em>+${G.sess}</em>`:''}</span><span class="rcl-worth" data-worth>this one: <b data-wn>${EMAX}</b> ⚡</span><span class="rcl-sp"></span>
+    ${q.h?'<button type="button" class="ggchip rcl-hint" data-rh>💡 Hint</button>':''}<button type="button" class="btn rcl-back" data-rback>🧗 Climb</button></div>
+   ${empty&&!G.sess?'<p class="rcl-why">⚡ Out of energy! Each correct answer gives energy for jumps. Answer fast for more.</p>':''}
+   ${lastMsg?`<div class="rcl-last ${lastOk?'ok':'bad'}">${lastMsg}</div>`:''}
+   <div class="ggq">${q.p}</div>
+   ${q.t==='mc'?`<div class="rqopts rcl-opts">${ord.map((k,i)=>`<button type="button" class="ggchip rqopt rcl-opt" data-ro="${k}"><kbd>${i+1}</kbd><span>${q.o[k]}</span></button>`).join('')}</div>`
+    :`<div class="ggin"><input type="text" inputmode="decimal" autocomplete="off" data-rin aria-label="Your answer"><span>${q.u||''}</span><button type="button" class="btn" data-rok>Enter</button></div>`}
+   ${G.bolts>=Math.min(...Object.values(SHOP).map(s=>s.c))?`<div class="rcl-shop"><span class="eyebrow">Spend bolts · you have ⚙ ${G.bolts}</span><div>${shopHTML()}</div></div>`:''}`;
+  qp.querySelectorAll('[data-ro]').forEach(b=>b.onclick=()=>res(+b.dataset.ro===q.a,q,b));
+  qp.querySelector('[data-rback]').onclick=closeQ;
+  const hb=qp.querySelector('[data-rh]');if(hb)hb.onclick=()=>{hb.remove();qp.querySelector('.ggq').insertAdjacentHTML('afterend',`<p class="rbhinttxt">💡 ${q.h}</p>`);};
+  qp.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy));
+  const inp=qp.querySelector('[data-rin]');if(inp){const go=()=>{if(inp.value.trim())res(ggOk(inp.value,q.a),q);};qp.querySelector('[data-rok]').onclick=go;inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')go();if(e.key==='Escape')closeQ();};try{inp.focus({preventScroll:true});}catch(e){}}
+  else{try{qp.querySelector('.rcl-opt').focus({preventScroll:true});}catch(e){}}
+  qp.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();closeQ();return;}const n=parseInt(e.key,10);if(n>=1&&n<=9&&e.target.tagName!=='INPUT'){const b=qp.querySelectorAll('[data-ro]')[n-1];if(b){e.preventDefault();b.click();}}e.stopPropagation();};
+  clearInterval(G.wt);const tick=()=>{const wn=qp.querySelector('[data-wn]');if(!wn||G.answered){clearInterval(G.wt);return;}wn.textContent=eFor((performance.now()-G.qStart)/1000/(q.t==='mc'?1:2));};tick();G.wt=setInterval(tick,250);}
+ function res(ok,q,btn){if(state!=='q'||G.answered)return;G.answered=true;clearInterval(G.wt);const secs=(performance.now()-G.qStart)/1000;let msg,gain=0;G.asked++;st.asked=(st.asked||0)+1;
+  qp.querySelectorAll('[data-ro]').forEach(b=>{b.disabled=true;if(+b.dataset.ro===q.a)b.classList.add('rbright');});if(btn&&!ok)btn.classList.add('rbwrong');const inp=qp.querySelector('[data-rin]');if(inp)inp.disabled=true;
+  if(ok){G.right++;st.right=(st.right||0)+1;G.streak++;gain=Math.min(eFor(secs/(q.t==='mc'?1:2)),ECAP-G.e);G.e+=gain;G.sess+=gain;SFX.right();
+   let bonus='';if(G.streak%4===0){G.bolts+=3;bonus=' · 🔥 4 in a row: +3 ⚙';}
+   msg=`✓ <b>${gain?`+${gain} energy`:`Correct · energy full (${ECAP})`}</b> · ${secs.toFixed(1)} s${bonus}`;}
+  else{G.streak=0;SFX.wrong();msg=`✗ <b>Not quite.</b>${q.s?` Answer: ${q.s}`:''}`;}
+  say((ok?`Correct, plus ${gain} energy. `:'Not quite. '+(q.s?'Answer: '+String(q.s).replace(/<[^>]*>/g,'')+'. ':''))+`Energy ${G.e}.`);save();
+  setTimeout(()=>{if(state!=='q')return;if(G.e>=ECAP){closeQ();toast(`🔋 <b>Energy full!</b> Climb!`,true);return;}askNext(false,msg,ok);},ok?500:1300);}
+ function buy(k){const s=SHOP[k];if(G.bolts<s.c)return;G.bolts-=s.c;SFX.buy();if(k==='dbl')G.dbl=25;if(k==='chute')G.chute=1;
+  if(k==='boost'){closeQ();P.vy=-1500;P.on=null;burst(P.x+P.w/2,P.y+P.h,24,['#F97316','#FFD84D','#fff'],220,.9);toast('🚀 <b>Rocket boost!</b>',true);return;}
+  toast(`${s.i} <b>${s.n}</b>: ${s.d}.`,true,2400);qp.querySelectorAll('[data-buy]').forEach(b=>b.disabled=G.bolts<SHOP[b.dataset.buy].c);}
+ // ---------- menus ----------
+ const medalFor=m=>MEDALS.find(([h])=>m>=h);
+ function menu(){state='menu';$('[data-rfin]').hidden=true;const best=st.best||0,md=medalFor(best);
+  const skins=SKINS.map((s,i)=>{const need=Math.round((s.need||0)/10),open=(cfg.topm||0)>=need;return `<button type="button" class="rcl-skin ${cfg.skin===i?'on':''}" data-skin="${i}" ${open?'':'disabled'} title="${open?s.n:`Climb ${need} m to unlock`}"><i style="background:${s.b||'#6D28D9'}"></i>${open?esc(s.n):'🔒 '+need+' m'}</button>`;}).join('');
+  over.innerHTML=`<div class="rcl-card"><div class="rcl-big">🧗</div><h3>Robo Climb</h3>
+   <ol class="rcl-how"><li><b>Jumps cost ⚡ energy.</b> Walking is free.</li><li><b>Answer questions to recharge.</b> Faster answers give more energy.</li><li><b>Climb!</b> Don't look down: a 🚩 checkpoint every 100 m catches falls. Grab ⚙ bolts for power-ups.</li></ol>
+   <div class="rcl-keys">${isTouch?'◀ ▶ to move · big button to jump':'← → or A D to move · ↑ W or Space to jump · Q to recharge'}</div>
+   ${best?`<p class="rcl-best">Best here: <b>${best} m</b> ${md?md[1]:''} · ${st.runs||0} climb${st.runs===1?'':'s'}</p>`:''}
+   <div class="rcl-go"><button type="button" class="btn" data-rstart>▶ Start climbing</button></div>
+   <div class="rcl-skins" aria-label="Robot colour">${skins}</div>
+   <button type="button" class="rcl-link" data-rclassic>Prefer the old runner? Play Robo Dash</button></div>`;
+  over.classList.add('on');
+  over.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{cfg.skin=+b.dataset.skin;save();over.querySelectorAll('[data-skin]').forEach(x=>x.classList.toggle('on',x===b));});
+  over.querySelector('[data-rstart]').onclick=start;
+  over.querySelector('[data-rclassic]').onclick=()=>{cfg.mode='run';save();stop();window.ggReview(el);};}
+ function start(){reset();state='play';over.classList.remove('on');over.innerHTML='';$('[data-rfin]').hidden=false;st.runs=(st.runs||0)+1;save();roboAudio(cfg.sound);
+  toast('⚡ You have <b>4 energy</b>: 4 jumps. Recharge any time with ⚡.',true,2600);try{wrap.focus({preventScroll:true});}catch(e){}}
+ function finish(){if(state==='q')closeQ();state='over';const m=G.maxm,nb=m>(st.best||0);if(nb)st.best=m;cfg.topm=Math.max(cfg.topm||0,m);save();const md=medalFor(m);
+  over.innerHTML=`<div class="rcl-card"><div class="rcl-big">${md?md[1]:'🧗'}</div><h3>${nb&&m>0?'New best climb!':'Climb finished'}</h3>
+   <div class="rcl-stats"><div><b>${m} m</b><small>highest</small></div><div><b>${G.right}/${G.asked}</b><small>answers right</small></div><div><b>${st.best||0} m</b><small>best here</small></div></div>
+   ${md?`<p class="rcl-best">${md[1]} <b>${md[2]} medal</b> (${md[0]} m+)</p>`:`<p class="rcl-best">Reach <b>40 m</b> for a bronze medal.</p>`}
+   <div class="rcl-go"><button type="button" class="btn" data-rstart>🧗 Climb again</button><button type="button" class="btn ghost" data-rmenu>Menu</button></div></div>`;
+  over.classList.add('on');$('[data-rfin]').hidden=true;over.querySelector('[data-rstart]').onclick=start;over.querySelector('[data-rmenu]').onclick=menu;say(`Climb finished at ${m} metres. ${G.right} of ${G.asked} answers right.`);}
+ el.__rcl={G,P,keys,step,tryJump,start,meters};
+ fit();reset();menu();go();
+}
+
+/* the review slot opens Robo Climb, unless the student chose the classic runner; Robo Dash gets a button back */
+(function(){const css=document.createElement('style');css.textContent=`
+.rcl{position:relative;outline:none;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--paper);box-shadow:0 10px 30px -18px rgba(27,10,50,.5);margin:12px 0}
+.rcl:focus-visible{box-shadow:0 0 0 3px var(--mv1)}
+.rcl-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--paper);border-bottom:1px solid var(--line);position:relative}
+.rcl-bar::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--mvt,linear-gradient(90deg,#6D28D9,#B8860B))}
+.rcl-t{font-family:var(--f-display);font-weight:800;color:var(--ink)}.rcl-sub{font-size:.78rem;color:var(--muted)}.rcl-sp{flex:1}
+.rcl-chip{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;min-height:34px;padding:4px 12px;font-weight:700;cursor:pointer}
+.rcl-stage{position:relative;height:520px;touch-action:none;-webkit-user-select:none;user-select:none;transition:filter .25s}
+.rcl-stage canvas{display:block}
+.rcl-stage.dim canvas{filter:saturate(.6) brightness(.75)}
+.rcl-hud{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+.rcl-e,.rcl-h,.rcl-pu span{background:rgba(27,15,43,.78);color:#FBF6FF;border:1px solid rgba(244,185,42,.45);border-radius:12px;padding:6px 10px;font:700 .8rem system-ui;display:flex;align-items:center;gap:6px}
+.rcl-e b{font-size:1.1rem;color:#FDE68A}.rcl-e.empty{border-color:#EF4444;animation:rclp 1s ease-in-out infinite}.rcl-e.empty b{color:#FCA5A5}
+@keyframes rclp{50%{box-shadow:0 0 0 4px rgba(239,68,68,.35)}}
+.rcl-cells{display:flex;gap:2px}.rcl-cells i{width:6px;height:12px;border-radius:2px;background:rgba(255,255,255,.18)}.rcl-cells i.on{background:#5DE38E}.rcl-cells i.lo{background:#FFC23A}
+.rcl-h{margin-left:auto;flex-direction:column;align-items:flex-end;gap:0}.rcl-h b{font-size:1.15rem;color:#fff}.rcl-h small{font-weight:600;color:#D9CCEF;font-size:.68rem}
+.rcl-pu{display:flex;flex-direction:column;gap:4px;position:absolute;left:0;top:44px}
+.rcl-touch{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;gap:10px;padding:10px;pointer-events:none}
+.rcl-touch button{pointer-events:auto;touch-action:none;border:1.5px solid rgba(244,185,42,.6);background:rgba(27,15,43,.72);color:#fff;font:800 1.3rem system-ui;border-radius:16px;min-width:62px;min-height:58px;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.rcl-touch button.down{background:#F4B92A;color:#1B0F2B;transform:scale(.96)}
+.rcl-pad{display:flex;gap:8px;pointer-events:none}
+.rcl-touch .rcl-q{margin-left:auto;font-size:.95rem;min-width:0;padding:0 14px;background:rgba(109,40,217,.85)}
+.rcl-touch .rcl-q.urgent{background:#F4B92A;color:#1B0F2B;animation:rclp 1s ease-in-out infinite}
+.rcl-touch .rcl-jump{min-width:84px;min-height:84px;border-radius:50%;display:grid;place-items:center;line-height:1;font-size:1.6rem;background:rgba(244,185,42,.85);color:#1B0F2B}
+.rcl-touch .rcl-jump small{font-size:.6rem;letter-spacing:.1em}
+@media (hover:hover) and (pointer:fine){.rcl-touch .rcl-pad,.rcl-touch .rcl-jump{opacity:.55}.rcl-touch .rcl-pad:hover,.rcl-touch .rcl-jump:hover{opacity:1}}
+.rcl-over{position:absolute;inset:0;display:none;place-items:center;background:rgba(18,8,32,.55);padding:14px;overflow:auto}
+.rcl-over.on{display:grid}
+.rcl-card{background:var(--paper);color:var(--ink);border-radius:20px;border:2px solid var(--mv1);padding:16px 18px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 40px -18px rgba(0,0,0,.6)}
+.rcl-card h3{margin:2px 0 8px;font-family:var(--f-display)}.rcl-big{font-size:2.6rem;line-height:1}
+.rcl-how{text-align:left;margin:6px 0 8px;padding-left:20px;font-size:.92rem}.rcl-how li{margin:4px 0}
+.rcl-keys{font-size:.78rem;color:var(--muted);margin-bottom:8px}.rcl-best{margin:6px 0;font-size:.92rem}
+.rcl-skins{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.rcl-skin{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:4px 10px 4px 5px;font-size:.78rem;font-weight:700;cursor:pointer}
+.rcl-skin i{width:18px;height:18px;border-radius:6px;display:block;border:1px solid rgba(0,0,0,.2)}.rcl-skin.on{border-color:var(--mv1);box-shadow:0 0 0 2px var(--mv1)}.rcl-skin:disabled{opacity:.55;cursor:default}
+.rcl-go{display:flex;gap:8px;justify-content:center;margin:10px 0 6px;flex-wrap:wrap}
+.rcl-link{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:.78rem;cursor:pointer;margin-top:4px}
+.rcl-stats{display:flex;gap:8px;justify-content:center;margin:8px 0}.rcl-stats div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column}.rcl-stats b{font-size:1.2rem}.rcl-stats small{color:var(--muted)}
+.rcl-toast{position:absolute;left:50%;top:64px;transform:translate(-50%,-8px);opacity:0;pointer-events:none;background:var(--paper);color:var(--ink);border:2px solid var(--mv1);border-radius:14px;padding:8px 12px;font-size:.88rem;max-width:calc(100% - 24px);text-align:center;transition:opacity .2s,transform .25s;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.rcl-toast.on{opacity:1;transform:translate(-50%,0)}.rcl-toast.bad{border-color:#EF4444}
+.rcl-qp{display:none;padding:12px 14px;border-top:1px solid var(--line);background:var(--paper)}
+.rcl-qp.on{display:block;animation:rclin .28s ease-out}@keyframes rclin{from{opacity:0;transform:translateY(12px)}}
+.rcl-qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.rcl-qe{background:rgba(27,15,43,.9);color:#FDE68A;border-radius:999px;padding:4px 10px;font-weight:800}.rcl-qe em{color:#5DE38E;font-style:normal}
+.rcl-worth{font-size:.8rem;color:var(--muted)}.rcl-worth b{color:var(--mv1);font-size:1rem}
+.rcl-why{margin:4px 0 8px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,#F59E0B 14%,var(--paper));border:1px solid #F59E0B;font-size:.9rem}
+.rcl-last{margin:4px 0 8px;padding:6px 10px;border-radius:12px;font-size:.88rem}.rcl-last.ok{background:color-mix(in srgb,#22C55E 13%,var(--paper));border:1px solid #22C55E}.rcl-last.bad{background:color-mix(in srgb,#EF4444 12%,var(--paper));border:1px solid #EF4444}
+.rcl-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.rcl-opt{display:flex;align-items:center;gap:10px;text-align:left}.rcl-opt kbd{flex:0 0 auto;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:color-mix(in srgb,var(--mv1) 14%,var(--paper));border:1px solid var(--line);font:800 .75rem var(--f-mono,monospace);color:var(--mv1)}
+.rcl-shop{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.rcl-shop>div{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.rcl-buy{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:6px 10px;cursor:pointer;font-size:.82rem}.rcl-buy:disabled{opacity:.45;cursor:default}.rcl-buy small{color:var(--muted)}
+.rcl-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rcl-swap{display:block;margin:6px auto 0;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
+@media (max-width:520px){.rcl-card{padding:12px 12px 10px;border-radius:16px}.rcl-card h3{margin:0 0 4px}.rcl-big{font-size:2rem}.rcl-how{font-size:.84rem;margin:4px 0 6px}.rcl-how li{margin:2px 0}.rcl-skin{font-size:.72rem;padding:3px 8px 3px 4px}.rcl-over{place-items:start center}
+ .rcl-touch button{min-width:56px;min-height:56px}.rcl-touch .rcl-jump{min-width:78px;min-height:78px}.rcl-sub{display:none}}
+`;document.head.appendChild(css);})();
+
+/* which game the review slot shows: Robo Climb, or the classic Robo Dash if the student picked it */
+window.ggClimb=ggClimb;
+window.ggReview=function(el){const c=ggSt('robo_cfg',{skin:0,sound:1,top:0});if(c.mode==='run'){ggDino(el);
+  if(el.firstElementChild&&!el.querySelector('.rcl-swap')){const b=document.createElement('button');b.type='button';b.className='rcl-swap';b.textContent='🧗 Switch to Robo Climb (the new climbing game)';
+   b.onclick=()=>{c.mode='climb';save();el.innerHTML='';ggClimb(el);};el.appendChild(b);}return;}
+ ggClimb(el);};
 // every question the page can show, after all the course changes above
 ALL.length=0;UNITS.forEach(u=>ALL.push(...u.qs));
 render();
@@ -22499,7 +22835,7 @@ html,body{overflow-x:clip}
 </style>
 <script id="teacher-notes">/* TEACHER NOTES: a button beside Progress/Info that opens this semester's Canvas links and a teacher mode switch. Only in the master file. */
 (function(){
-var N=window.EDNOTES={"master": "https://marsh-engineering.github.io/teacher-asd123.html", "classes": [{"n": "Basic Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/basic.html?release=1-intro-4kcm9"], ["Tinkercad 3D modeling", "https://marsh-engineering.github.io/basic.html?release=2-tinkercad-dk7fg"], ["Civil Engineering", "https://marsh-engineering.github.io/basic.html?release=3-civil-ds7c6"], ["Balsa bridge", "https://marsh-engineering.github.io/basic.html?release=4-balsa-bridge-e4ghf"], ["Exam 1", "https://marsh-engineering.github.io/basic.html?release=5-exam-1-8bxpj"], ["Mechanical Engineering", "https://marsh-engineering.github.io/basic.html?release=6-mechanical-6jd8r"], ["LEGO clock", "https://marsh-engineering.github.io/basic.html?release=7-lego-clock-zbrk8"], ["Electrical Engineering", "https://marsh-engineering.github.io/basic.html?release=8-electrical-u2kev"], ["Tinkercad circuits", "https://marsh-engineering.github.io/basic.html?release=9-circuits-5pkvg"], ["Exam 2", "https://marsh-engineering.github.io/basic.html?release=10-exam-2-6ygce"], ["Aerospace Engineering", "https://marsh-engineering.github.io/basic.html?release=11-aerospace-2dtk3"], ["Bottle rocket", "https://marsh-engineering.github.io/basic.html?release=12-bottle-rocket-f2b7s"], ["Chemical Engineering", "https://marsh-engineering.github.io/basic.html?release=13-chemical-mvkp7"], ["Nuclear Engineering", "https://marsh-engineering.github.io/basic.html?release=14-nuclear-kj8my"], ["Software Engineering", "https://marsh-engineering.github.io/basic.html?release=software-q4w8n"], ["Exam 3", "https://marsh-engineering.github.io/basic.html?release=15-exam-3-782hy"], ["3D-printed robot (final project)", "https://marsh-engineering.github.io/basic.html?release=16-final-robot-96jqv"]]}, {"n": "Aerospace Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/aerospace.html?release=1-intro-q77fp"], ["Tinkercad 3D modeling", "https://marsh-engineering.github.io/aerospace.html?release=2-tinkercad-w8x2k"], ["Civil Engineering", "https://marsh-engineering.github.io/aerospace.html?release=3-civil-kxje6"], ["Exam 1", "https://marsh-engineering.github.io/aerospace.html?release=4-exam-1-fhte8"], ["Mechanical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=5-mechanical-f7y8d"], ["Electrical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=6-electrical-cyfry"], ["Exam 2", "https://marsh-engineering.github.io/aerospace.html?release=7-exam-2-xbm9f"], ["Chemical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=8-chemical-n8675"], ["Nuclear Engineering", "https://marsh-engineering.github.io/aerospace.html?release=9-nuclear-f6mrq"], ["Software Engineering", "https://marsh-engineering.github.io/aerospace.html?release=software-t7k2m"], ["Aerospace: forces", "https://marsh-engineering.github.io/aerospace.html?release=10-forces-mxy9f"], ["Payload parachute", "https://marsh-engineering.github.io/aerospace.html?release=11-parachute-kfh7s"], ["Aerospace: flight", "https://marsh-engineering.github.io/aerospace.html?release=12-flight-zbj34"], ["Paper airplane", "https://marsh-engineering.github.io/aerospace.html?release=13-paper-airplane-ky8rn"], ["Aerospace: rockets and orbits", "https://marsh-engineering.github.io/aerospace.html?release=14-rockets-r6b3u"], ["Bottle rocket", "https://marsh-engineering.github.io/aerospace.html?release=15-bottle-rocket-ebajz"], ["Exam 3", "https://marsh-engineering.github.io/aerospace.html?release=16-exam-3-hhcnq"], ["3D-printed water rocket (final project)", "https://marsh-engineering.github.io/aerospace.html?release=17-final-rocket-xkh8q"]]}, {"n": "Advanced Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/advanced.html?release=1-intro-pbpcb"], ["Civil Engineering", "https://marsh-engineering.github.io/advanced.html?release=2-civil-khrb9"], ["Mechanical Engineering", "https://marsh-engineering.github.io/advanced.html?release=3-mechanical-yhgs4"], ["Exam 1", "https://marsh-engineering.github.io/advanced.html?release=4-exam-1-43q7d"], ["Electrical Engineering", "https://marsh-engineering.github.io/advanced.html?release=5-electrical-qj3ju"], ["Aerospace Engineering", "https://marsh-engineering.github.io/advanced.html?release=6-aerospace-4x8bc"], ["Chemical Engineering", "https://marsh-engineering.github.io/advanced.html?release=7-chemical-hdg6s"], ["Nuclear Engineering", "https://marsh-engineering.github.io/advanced.html?release=8-nuclear-842gt"], ["Exam 2", "https://marsh-engineering.github.io/advanced.html?release=9-exam-2-7trbu"], ["Project 1", "https://marsh-engineering.github.io/advanced.html?release=10-project-1-amudr"], ["Project 2", "https://marsh-engineering.github.io/advanced.html?release=11-project-2-7bup8"], ["Final project", "https://marsh-engineering.github.io/advanced.html?release=12-final-project-un7b6"]]}, {"n": "FTC Robotics", "note": "Fully open. Post this one link once.", "links": [["Whole course", "https://marsh-engineering.github.io/ftc.html"]]}]},D=document;
+var N=window.EDNOTES={"master": "https://marsh-engineering.github.io/teacher-asd123.html", "classes": [{"n": "Basic Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/basic.html?release=1-intro-4kcm9"], ["Tinkercad 3D modeling", "https://marsh-engineering.github.io/basic.html?release=2-tinkercad-dk7fg"], ["Civil Engineering", "https://marsh-engineering.github.io/basic.html?release=3-civil-ds7c6"], ["Balsa bridge", "https://marsh-engineering.github.io/basic.html?release=4-balsa-bridge-e4ghf"], ["Exam 1", "https://marsh-engineering.github.io/basic.html?release=5-exam-1-8bxpj"], ["Mechanical Engineering", "https://marsh-engineering.github.io/basic.html?release=6-mechanical-6jd8r"], ["LEGO clock", "https://marsh-engineering.github.io/basic.html?release=7-lego-clock-zbrk8"], ["Electrical Engineering", "https://marsh-engineering.github.io/basic.html?release=8-electrical-u2kev"], ["Tinkercad circuits", "https://marsh-engineering.github.io/basic.html?release=9-circuits-5pkvg"], ["Exam 2", "https://marsh-engineering.github.io/basic.html?release=10-exam-2-6ygce"], ["Aerospace Engineering", "https://marsh-engineering.github.io/basic.html?release=11-aerospace-2dtk3"], ["Bottle rocket", "https://marsh-engineering.github.io/basic.html?release=12-bottle-rocket-f2b7s"], ["Chemical Engineering", "https://marsh-engineering.github.io/basic.html?release=13-chemical-mvkp7"], ["Nuclear Engineering", "https://marsh-engineering.github.io/basic.html?release=14-nuclear-kj8my"], ["Software Engineering", "https://marsh-engineering.github.io/basic.html?release=software-q4w8n"], ["Exam 3", "https://marsh-engineering.github.io/basic.html?release=15-exam-3-782hy"], ["3D-printed robot (final project)", "https://marsh-engineering.github.io/basic.html?release=16-final-robot-96jqv"]]}, {"n": "Aerospace Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/aerospace.html?release=1-intro-q77fp"], ["Tinkercad 3D modeling", "https://marsh-engineering.github.io/aerospace.html?release=2-tinkercad-w8x2k"], ["Civil Engineering", "https://marsh-engineering.github.io/aerospace.html?release=3-civil-kxje6"], ["Exam 1", "https://marsh-engineering.github.io/aerospace.html?release=4-exam-1-fhte8"], ["Mechanical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=5-mechanical-f7y8d"], ["Electrical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=6-electrical-cyfry"], ["Exam 2", "https://marsh-engineering.github.io/aerospace.html?release=7-exam-2-xbm9f"], ["Chemical Engineering", "https://marsh-engineering.github.io/aerospace.html?release=8-chemical-n8675"], ["Nuclear Engineering", "https://marsh-engineering.github.io/aerospace.html?release=9-nuclear-f6mrq"], ["Software Engineering", "https://marsh-engineering.github.io/aerospace.html?release=software-t7k2m"], ["Aerospace: forces", "https://marsh-engineering.github.io/aerospace.html?release=10-forces-mxy9f"], ["Payload parachute", "https://marsh-engineering.github.io/aerospace.html?release=11-parachute-kfh7s"], ["Aerospace: flight", "https://marsh-engineering.github.io/aerospace.html?release=12-flight-zbj34"], ["Paper airplane", "https://marsh-engineering.github.io/aerospace.html?release=13-paper-airplane-ky8rn"], ["Aerospace: rockets and orbits", "https://marsh-engineering.github.io/aerospace.html?release=14-rockets-r6b3u"], ["Bottle rocket", "https://marsh-engineering.github.io/aerospace.html?release=15-bottle-rocket-ebajz"], ["Exam 3", "https://marsh-engineering.github.io/aerospace.html?release=16-exam-3-hhcnq"], ["3D-printed water rocket (final project)", "https://marsh-engineering.github.io/aerospace.html?release=17-final-rocket-xkh8q"]]}, {"n": "Advanced Engineering", "note": "One link per tab. When the class reaches the next tab, post its link on Canvas in place of the old one.", "links": [["Intro to Engineering", "https://marsh-engineering.github.io/advanced.html?release=1-intro-pbpcb"], ["Civil Engineering", "https://marsh-engineering.github.io/advanced.html?release=2-civil-khrb9"], ["Mechanical Engineering", "https://marsh-engineering.github.io/advanced.html?release=3-mechanical-yhgs4"], ["Exam 1", "https://marsh-engineering.github.io/advanced.html?release=4-exam-1-43q7d"], ["Electrical Engineering", "https://marsh-engineering.github.io/advanced.html?release=5-electrical-qj3ju"], ["Aerospace Engineering", "https://marsh-engineering.github.io/advanced.html?release=6-aerospace-4x8bc"], ["Chemical Engineering", "https://marsh-engineering.github.io/advanced.html?release=7-chemical-hdg6s"], ["Nuclear Engineering", "https://marsh-engineering.github.io/advanced.html?release=8-nuclear-842gt"], ["Software Engineering", "https://marsh-engineering.github.io/advanced.html?release=software-m3v8d"], ["Exam 2", "https://marsh-engineering.github.io/advanced.html?release=9-exam-2-7trbu"], ["Project 1", "https://marsh-engineering.github.io/advanced.html?release=10-project-1-amudr"], ["Project 2", "https://marsh-engineering.github.io/advanced.html?release=11-project-2-7bup8"], ["Final project", "https://marsh-engineering.github.io/advanced.html?release=12-final-project-un7b6"]]}, {"n": "FTC Robotics", "note": "Fully open. Post this one link once.", "links": [["Whole course", "https://marsh-engineering.github.io/ftc.html"]]}]},D=document;
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var css='#tnBtn{white-space:nowrap}#tn{position:fixed;inset:0;z-index:2147481000;background:rgba(15,23,42,.55);display:flex;justify-content:center;align-items:flex-start;padding:max(16px,env(safe-area-inset-top,0px)) 12px 16px;overflow-y:auto}#tn[hidden]{display:none}'
 +'#tn .tnb{width:min(860px,100%);background:var(--paper,#fff);color:var(--ink,#1A2733);border-radius:20px;padding:20px 22px 26px;box-shadow:0 24px 60px rgba(0,0,0,.35);font:16px/1.5 var(--f-body,system-ui,sans-serif)}'
@@ -22600,7 +22936,7 @@ function mark(u,d){var k=key(u,d),now=Date.now(),F={};S.fb=S.fb||{};S.tmk=S.tmk|
  try{var day=typeof PJDAY!=='undefined'&&PJDAY[u.wk]&&PJDAY[u.wk][d-1];if(day&&day.ck&&day.ck.length){S.chk=S.chk||{};F.chk=[];day.ck.forEach(function(z){if(!S.chk[z[0]]){S.chk[z[0]]=true;F.chk.push(z[0]);}});S.ckAt=S.ckAt||{};if(!S.ckAt[k]){S.ckAt[k]=now;F.ckAt=1;}
   S.notes=S.notes||{};var nk='p'+u.wk+'-nb'+d+'-0';if(!String(S.notes[nk]||'').trim()){S.notes[nk]='Completed';F.note=nk;}}}catch(e){}
  try{var L=typeof tckItems==='function'?tckItems(u,d):null;if(L&&L.length){S.tck=S.tck||{};var tk='tc'+u.wk+'d'+d;if(!S.tck[tk]||!(S.tck[tk].c||[]).every(Boolean)){F.tck=S.tck[tk]?JSON.parse(JSON.stringify(S.tck[tk])):0;S.tck[tk]={c:L.map(function(){return true}),e:now};}}}catch(e){}
- var m=/^Exam (\d+)/.exec(u.title||'');if(m&&u.days[d-1]&&/Test day|Feedback/.test(u.days[d-1].t||'')){S.pj=S.pj||{};F.pj=[];var V={used:'Flashcards',best:'Practice exam 1',least:'Matching',min:'15 to 30 minutes',conf:'4',help:'Completed'};Object.keys(V).forEach(function(f){var pk='ex'+m[1]+'_'+f;if(!String(S.pj[pk]||'').trim()){S.pj[pk]=V[f];F.pj.push(pk);}});}
+ var m=/^Exam (\d+)/.exec(u.title||'');if(m&&u.days[d-1]&&/Test day|Feedback/.test(u.days[d-1].t||'')){S.pj=S.pj||{};F.pj=[];var V={took:'Yes',hard:'Completed',best:'Practice exam 1',fix:'Completed'};Object.keys(V).forEach(function(f){var pk='ex'+m[1]+'_'+f;if(!String(S.pj[pk]||'').trim()){S.pj[pk]=V[f];F.pj.push(pk);}});}
  S.tmk[k]=1;S.tmf[k]=F;}
 function unmark(u,d){var k=key(u,d),F=(S.tmf&&S.tmf[k])||{};
  qsOf(u,d).forEach(function(q){var o=S.q[q.id];if(o&&o.tm)delete S.q[q.id];});
@@ -22642,7 +22978,7 @@ if(window.EDCORE&&!hook()){var n=0,t=setInterval(function(){if(hook()||++n>200)c
 })();
 </script>
 <script id="v2-links">/* course layout V2: Canvas release links, one every other Monday. Each part uses the release code of the last tab it opens. */
-(function(){var CK={"Basic Engineering": [["Weeks 1–2: Intro + Tinkercad 3D + Civil — opens days 1–13 (13 days)", "Civil Engineering"], ["Weeks 3–4: Balsa bridge + Mechanical — opens days 14–23 (10 days)", "Mechanical Engineering"], ["Weeks 5–6: LEGO clock + Exam 1 — opens days 24–31 (8 days)", "Exam 1"], ["Weeks 7–8: Electrical + Tinkercad circuits — opens days 32–40 (9 days)", "Tinkercad circuits"], ["Weeks 9–10: Aerospace — opens days 41–50 (10 days)", "Aerospace Engineering"], ["Weeks 11–12: Bottle rocket + Exam 2 + Chemical — opens days 51–63 (13 days)", "Chemical Engineering"], ["Weeks 13–14: Nuclear + Software — opens days 64–71 (8 days)", "Software Engineering"], ["Weeks 15–17: Exam 3 + Final project (3D-printed robot) — opens days 72–85 (14 days)", "3D-printed robot (final project)"]], "Aerospace Engineering": [["Weeks 1–2: Intro + Tinkercad 3D + Civil — opens days 1–12 (12 days)", "Civil Engineering"], ["Weeks 3–4: Mechanical + Electrical — opens days 13–21 (9 days)", "Electrical Engineering"], ["Weeks 5–6: Exam 1 + Chemical + Nuclear — opens days 22–33 (12 days)", "Nuclear Engineering"], ["Weeks 7–8: Software + Exam 2 — opens days 34–41 (8 days)", "Exam 2"], ["Weeks 9–10: Forces + Payload parachute — opens days 42–50 (9 days)", "Payload parachute"], ["Weeks 11–12: Flight + Paper airplane — opens days 51–61 (11 days)", "Paper airplane"], ["Weeks 13–14: Rockets + Bottle rocket — opens days 62–71 (10 days)", "Bottle rocket"], ["Weeks 15–17: Exam 3 + Final project (3D-printed water rocket) — opens days 72–85 (14 days)", "3D-printed water rocket (final project)"]], "Advanced Engineering": [["Weeks 1–2: Intro + Civil — opens days 1–10 (10 days)", "Civil Engineering"], ["Weeks 3–4: Mechanical + Exam 1 — opens days 11–20 (10 days)", "Exam 1"], ["Weeks 5–6: Electrical + Aerospace — opens days 21–30 (10 days)", "Aerospace Engineering"], ["Weeks 7–8: Chemical + Nuclear — opens days 31–40 (10 days)", "Nuclear Engineering"], ["Weeks 9–10: Exam 2 + Project 1 — opens days 41–55 (15 days)", "Project 1"], ["Weeks 11–12: Project 2 — opens days 56–65 (10 days)", "Project 2"], ["Weeks 13–17: Final project — opens days 66–85 (20 days)", "Final project"]]},NOTE="One link every other Monday (weeks 1, 3, 5 \u2026). Each link opens about 2 weeks; some open a few days more, because a tab can only open as a whole. Each link opens everything before it too, so replace the old link on Canvas with the new one.";function go(){var N=window.EDNOTES;if(!window.COURSE_V2||!N||!N.classes||N.__ck)return;N.__ck=1;N.classes.forEach(function(c){var k=CK[c.n];if(!k||!c.links)return;var by={};c.links.forEach(function(l){by[l[0]]=l[1]});var out=[];k.forEach(function(p){if(by[p[1]])out.push([p[0],by[p[1]]])});if(out.length===k.length){c.links=out;c.note=NOTE}})}go();document.addEventListener("DOMContentLoaded",go);})();</script>
+(function(){var CK={"Basic Engineering": [["Weeks 1–2: Intro + Tinkercad 3D + Civil — opens days 1–13 (13 days)", "Civil Engineering"], ["Weeks 3–4: Balsa bridge + Mechanical — opens days 14–22 (9 days)", "Mechanical Engineering"], ["Weeks 5–6: LEGO clock + Exam 1 — opens days 23–31 (9 days)", "Exam 1"], ["Weeks 7–8: Electrical + Tinkercad circuits — opens days 32–40 (9 days)", "Tinkercad circuits"], ["Weeks 9–10: Aerospace — opens days 41–50 (10 days)", "Aerospace Engineering"], ["Weeks 11–12: Bottle rocket + Exam 2 + Chemical — opens days 51–63 (13 days)", "Chemical Engineering"], ["Weeks 13–14: Nuclear + Software — opens days 64–71 (8 days)", "Software Engineering"], ["Weeks 15–17: Exam 3 + Final project (3D-printed robot) — opens days 72–85 (14 days)", "3D-printed robot (final project)"]], "Aerospace Engineering": [["Weeks 1–2: Intro + Tinkercad 3D + Civil — opens days 1–12 (12 days)", "Civil Engineering"], ["Weeks 3–4: Mechanical + Electrical — opens days 13–21 (9 days)", "Electrical Engineering"], ["Weeks 5–6: Exam 1 + Chemical + Nuclear — opens days 22–33 (12 days)", "Nuclear Engineering"], ["Weeks 7–8: Software + Exam 2 — opens days 34–41 (8 days)", "Exam 2"], ["Weeks 9–10: Forces + Payload parachute — opens days 42–50 (9 days)", "Payload parachute"], ["Weeks 11–12: Flight + Paper airplane — opens days 51–61 (11 days)", "Paper airplane"], ["Weeks 13–14: Rockets + Bottle rocket — opens days 62–71 (10 days)", "Bottle rocket"], ["Weeks 15–17: Exam 3 + Final project (3D-printed water rocket) — opens days 72–85 (14 days)", "3D-printed water rocket (final project)"]], "Advanced Engineering": [["Weeks 1–2: Intro + Civil + Mechanical — opens days 1–12 (12 days)", "Mechanical Engineering"], ["Weeks 3–4: Electrical + Exam 1 — opens days 13–20 (8 days)", "Exam 1"], ["Weeks 5–6: Aerospace + Chemical + Nuclear — opens days 21–32 (12 days)", "Nuclear Engineering"], ["Weeks 7–8: Software + Exam 2 — opens days 33–40 (8 days)", "Exam 2"], ["Weeks 9–10: Project 1 — opens days 41–50 (10 days)", "Project 1"], ["Weeks 11–12: Project 2 — opens days 51–60 (10 days)", "Project 2"], ["Weeks 13–16: Final project — opens days 61–80 (20 days)", "Final project"]]},NOTE="One link every other Monday (weeks 1, 3, 5 \u2026). Each link opens about 2 weeks; some open a few days more, because a tab can only open as a whole. Each link opens everything before it too, so replace the old link on Canvas with the new one.";function go(){var N=window.EDNOTES;if(!window.COURSE_V2||!N||!N.classes||N.__ck)return;N.__ck=1;N.classes.forEach(function(c){var k=CK[c.n];if(!k||!c.links)return;var by={};c.links.forEach(function(l){by[l[0]]=l[1]});var out=[];k.forEach(function(p){if(by[p[1]])out.push([p[0],by[p[1]]])});if(out.length===k.length){c.links=out;c.note=NOTE}})}go();document.addEventListener("DOMContentLoaded",go);})();</script>
 <style id="ed-soon">
 #edbar .edsw button.edsoon-b::after{content:"Next year";display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:#F4B92A;color:#4A2E00;font:800 .62rem/1.2 system-ui,sans-serif;letter-spacing:.02em;vertical-align:middle}
 #edbar .edsw button.edsoon-b{opacity:.85}#edbar .edsw button.edsoon-b[aria-pressed="true"]{opacity:1}
