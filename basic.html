@@ -17584,7 +17584,62 @@ html.edlite #edrbar{background:transparent!important}
 #edtool .o .b1{animation-duration:9s!important}#edtool .o .b2{animation-duration:6s!important}#edtool .o .b3{animation-duration:8s!important}#edtool .o .b4{animation-duration:3.6s!important}
 #edtool::before{animation-duration:3.6s!important}#edrbar .eg{animation-duration:3s!important}#edrbar .er i>b{animation-duration:5s!important}
 #edrbar .ebg .w1{animation-duration:8s!important}#edrbar .ebg .w2{animation-duration:12s!important}#edrbar .ebg .w3{animation-duration:6s!important}
-@media print{#edtools{display:none!important}}`;D.head.appendChild(css);
+@media print{#edtools{display:none!important}}
+/* ================= SMOOTH TRANSITIONS: things come out of a haze into focus, taps send a soft liquid ripple =================
+   On Smooth effects (phones and tablets by default) the blur is left out and only fades and slides play, so it stays smooth. */
+html:not(.edlite) body>.wrap{transition-property:opacity,transform,filter}
+html.edload:not(.edlite) body>.wrap{filter:blur(14px)}
+html:not(.edlite) #edsw.off{filter:blur(18px);transform:scale(1.06);transition-property:opacity,filter,transform}
+@keyframes edFocusIn{0%{opacity:0;transform:translate3d(0,14px,0) scale(.985);filter:blur(10px)}55%{opacity:1;filter:blur(1px)}100%{opacity:1;transform:none;filter:blur(0)}}
+@keyframes edFocusLite{0%{opacity:0;transform:translate3d(0,12px,0)}100%{opacity:1;transform:none}}
+#sheet.edfocus,#crumb.edfocus{animation:edFocusIn .62s cubic-bezier(.2,.8,.2,1) both!important}
+html.edlite #sheet.edfocus,html.edlite #crumb.edfocus{animation:edFocusLite .45s cubic-bezier(.2,.8,.2,1) both!important}
+body>.wrap.edfocus{animation:edFocusIn .8s cubic-bezier(.2,.8,.2,1) both!important}
+html.edlite body>.wrap.edfocus{animation:edFocusLite .55s cubic-bezier(.2,.8,.2,1) both!important}
+/* the teacher home melts away into a blur and comes back out of one */
+#edhome{transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1),filter .6s ease!important}
+html:not(.edlite) #edhome.hide{filter:blur(16px);transform:scale(1.06)}
+html:not(.edlite) #edhome.edleave{filter:blur(12px);transform:scale(1.04);opacity:.6}
+/* the liquid ripple: one soft ring for page changes, a filling wave when a class opens */
+.edliq{position:fixed;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;pointer-events:none;z-index:9990;will-change:transform,opacity;
+ background:radial-gradient(circle,rgba(244,185,42,0) 0,rgba(244,185,42,0) 50%,rgba(244,185,42,.20) 60%,rgba(124,58,237,.26) 66%,rgba(124,58,237,0) 71%);
+ transform:translate3d(var(--x),var(--y),0) scale(.04);animation:edLiq .95s cubic-bezier(.2,.7,.2,1) forwards}
+.edliq.fill{background:radial-gradient(circle,var(--bg,#FBF4DE) 0,var(--bg,#FBF4DE) 60%,rgba(167,139,250,.75) 64%,rgba(244,185,42,.6) 67.5%,rgba(124,58,237,.25) 70%,rgba(124,58,237,0) 71%);animation:edLiqFill .8s cubic-bezier(.55,0,.25,1) forwards}
+@keyframes edLiq{to{transform:translate3d(var(--x),var(--y),0) scale(1);opacity:0}}
+@keyframes edLiqFill{to{transform:translate3d(var(--x),var(--y),0) scale(1)}}
+#edsw.edliq-in .edsw-card{animation:edFocusIn .7s cubic-bezier(.2,.8,.2,1) both}
+html.edlite #edsw.edliq-in .edsw-card{animation:edFocusLite .5s cubic-bezier(.2,.8,.2,1) both}
+/* a liquid press inside the orb's buttons */
+#edtools button{position:relative;overflow:hidden}
+#edtools .rp{position:absolute;left:0;top:0;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.42),rgba(255,255,255,0) 65%);transform:translate3d(var(--x),var(--y),0) scale(.1);opacity:1;animation:edRp .6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes edRp{to{transform:translate3d(var(--x),var(--y),0) scale(1.4);opacity:0}}
+#edtool .rp{display:none}
+/* ================= JUMP PANEL: sections, lessons, this lesson's parts and quick actions, one tap away ================= */
+#edjump{position:absolute;right:0;bottom:72px;width:min(560px,calc(100vw - 2*max(14px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))));max-height:min(64vh,540px);overflow:auto;overscroll-behavior:contain;
+ padding:14px 14px 12px;border-radius:24px;color:#FFFDF6;background:linear-gradient(180deg,#2A0F4A,#160428);box-shadow:0 0 0 1.5px rgba(244,185,42,.45),0 0 22px rgba(124,58,237,.45),0 18px 40px rgba(18,2,31,.45);
+ transform-origin:calc(100% - 30px) calc(100% + 40px);transform:translate3d(0,18px,0) scale(.9);opacity:0;pointer-events:none;will-change:transform,opacity;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .25s ease,filter .4s ease;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;font:500 .9rem/1.3 var(--f-body,system-ui)}
+html:not(.edlite) #edjump{filter:blur(10px)}
+#edtools.jump #edjump{transform:none;opacity:1;pointer-events:auto;filter:none;transition:transform .55s cubic-bezier(.22,1.12,.36,1),opacity .25s ease,filter .45s ease}
+#edjump .ejhere{display:flex;flex-direction:column;gap:2px;margin:0 2px 10px;font:700 .78rem/1.3 var(--f-display,system-ui);color:#FFE08A;letter-spacing:.02em}
+#edjump .ejhere span{color:rgba(255,253,246,.88);font-weight:600;letter-spacing:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#edjump .ejg{margin:0 0 12px}
+#edjump .ejh{margin:0 2px 6px;font:800 .68rem/1 var(--f-display,system-ui);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,253,246,.55)}
+#edjump .ejr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+#edjump .ejr.ejs{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+#edjump .ejr.eja{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}#edjump .ejr.eja button{min-height:40px;padding:6px 10px}#edjump .ejr.eja button b{font-size:.78rem}
+#edjump .ejr button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:46px;padding:8px 11px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:inherit;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation;
+ opacity:0;transform:translate3d(0,8px,0);transition:opacity .3s ease calc(var(--i,0) * 22ms + 80ms),transform .4s cubic-bezier(.22,1,.36,1) calc(var(--i,0) * 22ms + 80ms),background-color .2s,border-color .2s}
+#edtools.jump #edjump .ejr button{opacity:1;transform:none}
+#edjump .ejr button b{font:700 .86rem/1.2 var(--f-display,system-ui)}
+#edjump .ejr button small{font-size:.72rem;opacity:.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#edjump .ejr.eja button{flex-direction:row;align-items:center;gap:8px}
+#edjump .ejr.eja button svg{width:18px;height:18px;flex:none}
+@media (hover:hover){#edjump .ejr button:hover:not([disabled]):not(.on){background:rgba(255,255,255,.13);border-color:rgba(255,224,138,.35)}}
+#edjump .ejr button:active:not([disabled]){transform:scale(.96)}
+#edjump .ejr button.on{background:linear-gradient(135deg,#FFE08A,#F4B92A 55%,#E0A00F);color:#3B0764;border-color:transparent;box-shadow:0 0 14px rgba(244,185,42,.45)}
+#edjump .ejr button[disabled]{opacity:.4!important}
+#edrbar button[data-b="menu"].open{background:rgba(255,255,255,.18)}
+@media print{#edjump{display:none!important}}`;D.head.appendChild(css);
  // ---- keep the open tab and lesson in view inside their scrolling rows ----
  const center=(row,el)=>{if(!row||!el||row.scrollWidth<=row.clientWidth)return;const r=row.getBoundingClientRect(),e=el.getBoundingClientRect();row.scrollTo({left:row.scrollLeft+(e.left-r.left)-(r.width-e.width)/2,behavior:'smooth'});};
  const tidy=()=>{if(!R.classList.contains('edtouch'))return;const sc=D.getElementById('secs');center(sc,sc&&sc.querySelector('.sec[aria-selected="true"]'));const dt=D.getElementById('daytabs');center(dt,dt&&dt.querySelector('.dtab[aria-selected="true"]'));};
@@ -17606,7 +17661,7 @@ html.edlite #edrbar{background:transparent!important}
  tools.innerHTML=`<nav id="edrbar" aria-label="Lesson tools"><div class="eg" aria-hidden="true"><i><b></b></i></div><div class="er" aria-hidden="true"><i><b></b></i></div>`
   +`<div class="ebg">${wv(1,9,30,'#8B5CF6','#6D28D9')}${wv(2,7,38,'#F4B92A','#B8860B')}${wv(3,11,44,'#C4B5FD','#7C3AED')}</div><div class="eb">`
   +`<button type="button" data-b="prev" aria-label="Previous lesson">${IC.prev}<small>Back</small></button>`
-  +`<button type="button" data-b="menu" aria-label="Back to the menu">${IC.menu}<small>Menu</small></button>`
+  +`<button type="button" data-b="menu" aria-label="Jump to a section or lesson" aria-expanded="false" aria-controls="edjump">${IC.menu}<small>Menu</small></button>`
   +`<button type="button" data-b="fm" aria-label="Formulas">${IC.fm}<small>Formulas</small></button>`
   +`<button type="button" data-b="calc" aria-label="Calculator">${IC.calc}<small>Calc</small></button>`
   +`<button type="button" data-b="view" class="main">${IC.q}<small>Questions</small></button>`
@@ -17618,11 +17673,11 @@ html.edlite #edrbar{background:transparent!important}
  /* FTC (inside the teacher site) keeps its own floating buttons */
  R.classList.toggle('edtools',!window.EDEXT);
  const isOpen=()=>tools.classList.contains('open');
- const setOpen=o=>{tools.classList.toggle('open',o);orb.setAttribute('aria-expanded',String(o));bar.inert=!o;if(o)paintBar();};
- orb.addEventListener('click',()=>setOpen(!isOpen()));
+ const setOpen=o=>{if(!o)setJump(false);tools.classList.toggle('open',o);orb.setAttribute('aria-expanded',String(o));bar.inert=!o;if(o)paintBar();};
+ orb.addEventListener('click',()=>{if(held){held=false;return;}setOpen(!isOpen());});
  /* a tap anywhere else folds it back into the orb (the Formulas and Calculator panels stay usable while it is open) */
  D.addEventListener('pointerdown',e=>{if(!isOpen())return;const t=e.target;if(tools.contains(t)||(t.closest&&t.closest('#fm,#calc')))return;setOpen(false);},true);
- D.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen())setOpen(false);});
+ D.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(tools.classList.contains('jump'))setJump(false);else if(isOpen())setOpen(false);});
  const U=()=>UNITS.find(u=>u.id===S.tab)||UNITS[0];
  const step=dir=>{const u=U(),i=UNITS.indexOf(u);let d=S.day+dir,t=u;
   if(d<1){t=UNITS[i-1];if(!t)return;d=t.days.length;}else if(d>u.days.length){t=UNITS[i+1];if(!t)return;d=1;}
@@ -17633,11 +17688,69 @@ html.edlite #edrbar{background:transparent!important}
   const vb=bar.querySelector('[data-b="view"]'),q=onQ();vb.hidden=q===null;if(q!==null)vb.innerHTML=q?IC.book+'<small>Lesson</small>':IC.q+'<small>Questions</small>';
   [['fm','fmBtn'],['calc','calcBtn']].forEach(([k,id])=>{const b=bar.querySelector('[data-b="'+k+'"]'),f=D.getElementById(id);let off=!f;try{off=off||getComputedStyle(f).display==='none';}catch(e){}b.hidden=off;b.classList.toggle('open',!off&&f.getAttribute('aria-expanded')==='true');b.setAttribute('aria-pressed',String(b.classList.contains('open')));});}
  bar.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b||b.disabled)return;const k=b.dataset.b;
-  if(k==='prev')step(-1);else if(k==='next')step(1);else if(k==='menu'){scrollTo({top:0,behavior:'smooth'});setOpen(false);}
+  if(k==='prev')step(-1);else if(k==='next')step(1);else if(k==='menu'){setJump(!tools.classList.contains('jump'));}
   else if(k==='fm'){const f=D.getElementById('fmBtn');if(f)f.click();setTimeout(paintBar,30);}else if(k==='calc'){const f=D.getElementById('calcBtn');if(f)f.click();setTimeout(paintBar,30);}
   else if(k==='view'){const v=views(),q=onQ();if(v.length<2)return;(q?v[0]:v[1]).click();setTimeout(()=>{paintBar();toLesson();},60);}});
  D.addEventListener('click',()=>setTimeout(()=>{paintBar();if(isOpen()&&(R.classList.contains('aero-open')||R.classList.contains('edhome-open')||R.classList.contains('edcad-open')))setOpen(false);},80));
-paintBar();setTimeout(tidy,300);
+ // ---- smooth transitions and the Jump panel ----
+ let px=innerWidth/2,py=innerHeight/2,pt=0,held=false;
+ D.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;pt=Date.now();},true);
+ const liq=(x,y,fill)=>{const s=fill?2.1*Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)):Math.max(700,Math.min(1400,Math.max(innerWidth,innerHeight)*1.3));
+  const el=D.createElement('div');el.className='edliq'+(fill?' fill':'');el.style.cssText='--s:'+s+'px;--x:'+x+'px;--y:'+y+'px';(D.body||R).appendChild(el);if(!fill)setTimeout(()=>el.remove(),1000);return el;};
+ /* a liquid press inside the orb's buttons */
+ tools.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled||b.id==='edtool')return;const r=b.getBoundingClientRect(),s=D.createElement('span');s.className='rp';s.style.cssText='--x:'+(e.clientX-r.left)+'px;--y:'+(e.clientY-r.top)+'px';b.appendChild(s);setTimeout(()=>s.remove(),650);});
+ /* a new section, lesson or lesson part comes out of a haze into focus, with a soft ripple from the tap that asked for it */
+ const selV=()=>{const b=D.querySelector('#sheet .viewnav .vbtn[aria-selected="true"]');return b?(b.dataset.view||b.textContent):'';};
+ const focusIn=()=>{['sheet','crumb'].forEach(id=>{const el=D.getElementById(id);if(!el)return;el.classList.remove('edfocus');void el.offsetWidth;el.classList.add('edfocus');clearTimeout(el._ft);el._ft=setTimeout(()=>el.classList.remove('edfocus'),900);});
+  if(Date.now()-pt<900&&!R.classList.contains('edlite'))liq(px,py,false);};
+ let lastK=null;const base2=window.render;
+ if(typeof base2==='function')window.render=function(){const r=base2.apply(this,arguments);try{const kk=key()+'|'+selV();if(lastK!==null&&kk!==lastK)focusIn();lastK=kk;}catch(e){}return r;};
+ const wrapIn=()=>{const w=D.querySelector('body>.wrap');if(!w)return;w.classList.remove('edfocus');void w.offsetWidth;w.classList.add('edfocus');setTimeout(()=>w.classList.remove('edfocus'),1000);};
+ /* teacher home: opening another class sends a liquid wave out from the tap, the home melts into a blur and the loader comes into focus;
+    going back to the class that is already open brings it out of a haze */
+ D.addEventListener('click',e=>{const o=e.target.closest&&e.target.closest('#edhome [data-open]');if(!o)return;const ed=o.dataset.open;
+  if(ed===window.ED){setTimeout(wrapIn,120);return;}
+  if(typeof window.EDGO!=='function'||o._go)return;o._go=1;e.stopPropagation();e.preventDefault();
+  const home=D.getElementById('edhome');if(home)home.classList.add('edleave');const w=liq(e.clientX||px,e.clientY||py,true);
+  setTimeout(()=>{window.EDGO(ed,true);const ov=D.getElementById('edsw');if(ov)ov.classList.add('edliq-in');setTimeout(()=>w.remove(),400);},720);},true);
+ /* the Jump panel */
+ const jump=D.createElement('div');jump.id='edjump';jump.setAttribute('role','dialog');jump.setAttribute('aria-label','Jump to a section or lesson');jump.inert=true;tools.insertBefore(jump,bar);
+ const hx=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const shown=sel=>[...D.querySelectorAll(sel)].filter(b=>!b.hidden&&b.offsetParent!==null&&(b.innerText||'').trim());
+ const AI={top:I('<path d="M12 19V5M5 12l7-7 7 7"/>'),moon:I('<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>'),sun:I('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  fs:I('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),fx:I('<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/>'),home:I('<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>')};
+ let src=[],acts=[];
+ function paintJump(){src=[];acts=[];let n=0;
+  const grp=(title,btns,cls,close)=>{if(!btns.length)return '';return '<div class="ejg"><div class="ejh">'+title+'</div><div class="ejr '+cls+'">'+btns.map(b=>{const i=src.push([b,close])-1;
+   const L=(b.innerText||'').split('\n').map(x=>x.trim()).filter(Boolean);const on=b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true'||b.classList.contains('on')||b.classList.contains('active');
+   return '<button type="button" data-j="'+i+'" style="--i:'+(n++)+'" class="'+(on?'on':'')+'"'+(b.disabled?' disabled':'')+(on?' aria-current="true"':'')+'><b>'+hx(L[0]||'')+'</b>'+(L.length>1?'<small>'+hx(L.slice(1).join(' · '))+'</small>':'')+'</button>';}).join('')+'</div></div>';};
+  const v2=shown('#v2secs button'),sec=v2.length?v2:shown('#secs > button');
+  const here=((D.getElementById('crumb')||{}).innerText||'').replace(/\s*\n\s*/g,' ').replace(/\s*›\s*/g,' › ').trim();
+  const act=(k,ic,label)=>{acts.push(k);return '<button type="button" data-a="'+k+'" style="--i:'+(n++)+'">'+ic+'<b>'+label+'</b></button>';};
+  const th=D.getElementById('themeBtn'),dark=R.getAttribute('data-theme')==='dark'||(!R.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+  const fsBtn=()=>[...D.querySelectorAll('header button,.edfsb')].find(b=>b.offsetParent!==null&&/full screen/i.test(b.textContent||''));const fsb=fsBtn();
+  let a='';if(typeof window.EDHOME==='function')a+=act('home',AI.home,'Teacher home');a+=act('top',AI.top,'Top of page');
+  if(th)a+=act('theme',dark?AI.sun:AI.moon,dark?'Light mode':'Dark mode');if(fsb)a+=act('fs',AI.fs,/exit/i.test(fsb.textContent)?'Exit full screen':'Full screen');
+  if(window.EDFX&&window.EDFX.set)a+=act('fx',AI.fx,window.EDFX.lite()?'Effects: Smooth':'Effects: Full');
+  jump.innerHTML=(here?'<div class="ejhere">You are here<span>'+hx(here)+'</span></div>':'')
+   +'<div class="ejg"><div class="ejr eja">'+a+'</div></div>'
+   +grp('Sections',sec,'ejs',false)+grp('Chapters',shown('#tabs button'),'ejs',false)+grp('Lessons',shown('#daytabs button'),'',true)+grp('This lesson',shown('#sheet .viewnav .vbtn'),'ejs',true);}
+ function setJump(o){if(o&&!isOpen())setOpen(true);if(o)paintJump();tools.classList.toggle('jump',!!o);jump.inert=!o;const mb=bar.querySelector('[data-b="menu"]');if(mb){mb.classList.toggle('open',!!o);mb.setAttribute('aria-expanded',String(!!o));}if(o)jump.scrollTop=0;}
+ jump.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.j!=null){const it=src[+b.dataset.j];if(!it)return;const [real,close]=it;real.click();
+   if(close)setTimeout(()=>setOpen(false),140);else setTimeout(()=>{if(tools.classList.contains('jump'))paintJump();},160);return;}
+  const k=b.dataset.a;
+  if(k==='home'){setOpen(false);window.EDHOME();}
+  else if(k==='top'){setOpen(false);scrollTo({top:0,behavior:'smooth'});}
+  else if(k==='theme'){const t=D.getElementById('themeBtn');if(t)t.click();setTimeout(paintJump,60);}
+  else if(k==='fs'){const f=[...D.querySelectorAll('header button,.edfsb')].find(x=>x.offsetParent!==null&&/full screen/i.test(x.textContent||''));if(f)f.click();setTimeout(paintJump,300);}
+  else if(k==='fx'){window.EDFX.set(window.EDFX.lite());setTimeout(paintJump,60);}});
+ /* press and hold the orb to go straight to the Jump panel */
+ let hold=0;orb.addEventListener('pointerdown',()=>{clearTimeout(hold);hold=setTimeout(()=>{held=true;setJump(true);try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}},480);});
+ ['pointerup','pointerleave','pointercancel'].forEach(t=>orb.addEventListener(t,()=>clearTimeout(hold)));
+ orb.addEventListener('contextmenu',e=>e.preventDefault());
+
+ paintBar();setTimeout(tidy,300);
 })();
 
 /* mouse wheel on sideways rows: turn up/down wheel into left/right scrolling.
