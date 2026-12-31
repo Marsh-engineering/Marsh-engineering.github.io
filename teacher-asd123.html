@@ -21458,24 +21458,25 @@ html #fm.fm{padding:14px 16px!important;gap:0}
   fs:I('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),fx:I('<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/>'),home:I('<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>')};
  let src=[],acts=[];
  function paintJump(){src=[];acts=[];let n=0;
-  const grp=(title,btns,cls,close)=>{if(!btns.length)return '';return '<div class="ejg"><div class="ejh">'+title+'</div><div class="ejr '+cls+'">'+btns.map(b=>{const i=src.push([b,close])-1;
-   const L=(b.innerText||'').split('\n').map(x=>x.trim()).filter(Boolean).filter((x,k,a)=>!/^exam\s*\d+$/i.test(x)&&a.indexOf(x)===k);const on=b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true'||b.classList.contains('on')||b.classList.contains('active');
-   return '<button type="button" data-j="'+i+'" style="--i:'+(n++)+'" class="'+(on?'on':'')+'"'+(b.disabled?' disabled':'')+(on?' aria-current="true"':'')+'><b>'+hx(L[0]||'')+'</b>'+(L.length>1?'<small>'+hx(L.slice(1).join(' · '))+'</small>':'')+'</button>';}).join('')+'</div></div>';};
+  const item=(b,close)=>{const i=src.push([b,close])-1;
+   const L=(b.innerText||'').split('\n').map(x=>x.trim()).filter(Boolean).filter((x,k,a)=>!/^exam\s*\d+$/i.test(x)&&a.indexOf(x)===k);const on=close!=='auto'&&(b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true'||b.classList.contains('on')||b.classList.contains('active'));
+   return '<button type="button" data-j="'+i+'" style="--i:'+(n++)+'" class="'+(on?'on':'')+'"'+(b.disabled?' disabled':'')+(on?' aria-current="true"':'')+'><b>'+hx(L[0]||'')+'</b>'+(L.length>1?'<small>'+hx(L.slice(1).join(' · '))+'</small>':'')+'</button>';};
+  const grp=(title,btns,cls,close)=>{if(!btns.length)return '';return '<div class="ejg">'+(title?'<div class="ejh">'+title+'</div>':'')+'<div class="ejr '+cls+'">'+btns.map(b=>item(b,close)).join('')+'</div></div>';};
   const v2=shown('#v2secs button'),sec=v2.length?v2:shown('#secs > button');
   const here=((D.getElementById('crumb')||{}).innerText||'').replace(/\s*\n\s*/g,' ').replace(/\s*›\s*/g,' › ').trim();
-  const act=(k,ic,label)=>{acts.push(k);return '<button type="button" data-a="'+k+'" style="--i:'+(n++)+'">'+ic+'<b>'+label+'</b></button>';};
-  const th=D.getElementById('themeBtn'),dark=R.getAttribute('data-theme')==='dark'||(!R.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
-  const fsBtn=()=>[...D.querySelectorAll('header button,.edfsb')].find(b=>b.offsetParent!==null&&/full screen/i.test(b.textContent||''));const fsb=fsBtn();
-  let a='';if(typeof window.EDHOME==='function')a+=act('home',AI.home,'Teacher home');a+=act('top',AI.top,'Top of page');
-  if(th)a+=act('theme',dark?AI.sun:AI.moon,dark?'Light mode':'Dark mode');if(fsb)a+=act('fs',AI.fs,/exit/i.test(fsb.textContent)?'Exit full screen':'Full screen');
-  if(window.EDFX&&window.EDFX.set)a+=act('fx',AI.fx,window.EDFX.lite()?'Effects: Smooth':'Effects: Full');
+  /* everything from the top of the page: the header buttons, and on the teacher site its Home, Teacher mode and class buttons */
+  const hb=shown('header .hbtns button'),tb=shown('#edbar .ehnav button'),cb=shown('#edbar .edsw button');
+  let top='<button type="button" data-a="top" style="--i:'+(n++)+'">'+AI.top+'<b>Top of page</b></button>';
+  if(!tb.length&&typeof window.EDHOME==='function')top='<button type="button" data-a="home" style="--i:'+(n++)+'">'+AI.home+'<b>Teacher home</b></button>'+top;
   jump.innerHTML=(here?'<div class="ejhere">You are here<span>'+hx(here)+'</span></div>':'')
-   +'<div class="ejg"><div class="ejr eja">'+a+'</div></div>'
-   +grp('Sections',sec,'ejs',false)+grp('Chapters',shown('#tabs button'),'ejs',false)+grp('Lessons',shown('#daytabs button'),'',true)+grp('This lesson',shown('#sheet .viewnav .vbtn'),'ejs',true);}
+   +'<div class="ejg"><div class="ejr eja">'+top+hb.map(b=>item(b,'auto')).join('')+'</div></div>'
+   +grp('Teacher',tb,'eja',true)
+   +grp('Sections',sec,'ejs',false)+grp('Chapters',shown('#tabs button'),'ejs',false)+grp('Lessons',shown('#daytabs button'),'',true)+grp('This lesson',shown('#sheet .viewnav .vbtn'),'ejs',true)
+   +grp('Classes',cb,'ejs',true);}
  function setJump(o){if(o&&!isOpen())setOpen(true);if(o)paintJump();tools.classList.toggle('jump',!!o);jump.inert=!o;const mb=bar.querySelector('[data-b="menu"]');if(mb){mb.classList.toggle('open',!!o);mb.setAttribute('aria-expanded',String(!!o));}if(o)jump.scrollTop=0;}
  jump.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.dataset.j!=null){const it=src[+b.dataset.j];if(!it)return;const [real,close]=it;real.click();
-   if(close)setTimeout(()=>setOpen(false),140);else setTimeout(()=>{if(tools.classList.contains('jump'))paintJump();},160);return;}
+   const stay=close==='auto'?/dark mode|light mode|effects|full screen/i.test(real.textContent||''):!close;if(!stay)setTimeout(()=>setOpen(false),140);else setTimeout(()=>{if(tools.classList.contains('jump'))paintJump();},close==='auto'?320:160);return;}
   const k=b.dataset.a;
   if(k==='home'){setOpen(false);window.EDHOME();}
   else if(k==='top'){setOpen(false);scrollTo({top:0,behavior:'smooth'});}
