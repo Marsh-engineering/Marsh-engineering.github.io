@@ -23,10 +23,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   // the class page (with or without ?release=...): fresh copy when online (checked with the server, not the browser cache), saved copy when offline
   if (r.mode === 'navigate' || (u.origin === location.origin && u.pathname.endsWith('/' + PAGE))) {
-    e.respondWith(fetch(u.origin + u.pathname + u.search, { cache: 'no-cache', credentials: 'same-origin' })
-      .then(res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(PAGE, cp)); } return res; })
-      .catch(() => caches.match(PAGE)));
-    return;
+    e.respondWith((async () => { const net = fetch(u.origin + u.pathname + u.search, { cache: 'no-cache', credentials: 'same-origin' }).then(res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(PAGE, cp)); } return res; }); e.waitUntil(net.catch(() => {})); const saved = await caches.match(PAGE); if (!saved) return net.catch(() => caches.match(PAGE)); const slow = new Promise(r => setTimeout(() => r(saved), 3500)); try { return await Promise.race([net, slow]); } catch (err) { return saved; } })()); return;
   }
   // icons and the manifest
   if (u.origin === location.origin && CORE.some(f => u.pathname.endsWith('/' + f))) { e.respondWith(caches.match(r, { ignoreSearch: true }).then(m => m || fetch(r))); return; }

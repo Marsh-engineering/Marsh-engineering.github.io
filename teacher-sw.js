@@ -21,9 +21,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   // the teacher page: fresh copy when online, saved copy when offline
   if (r.mode === 'navigate' || (u.origin === location.origin && u.pathname.endsWith('/teacher-asd123.html'))) {
-    e.respondWith(fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put('teacher-asd123.html', cp)); } return res; })
-      .catch(() => caches.match('teacher-asd123.html')));
-    return;
+    e.respondWith((async () => { const net = fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put('teacher-asd123.html', cp)); } return res; }); e.waitUntil(net.catch(() => {})); const saved = await caches.match('teacher-asd123.html'); if (!saved) return net.catch(() => caches.match('teacher-asd123.html')); const slow = new Promise(res => setTimeout(() => res(saved), 3500)); try { return await Promise.race([net, slow]); } catch (err) { return saved; } })()); return;
   }
   // icons and the manifest
   if (u.origin === location.origin && CORE.some(f => u.pathname.endsWith('/' + f))) { e.respondWith(caches.match(r, { ignoreSearch: true }).then(m => m || fetch(r))); return; }
