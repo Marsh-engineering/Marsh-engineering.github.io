@@ -19003,7 +19003,72 @@ html:not(.edlite) #edjump{filter:blur(10px)}
 #edjump .ejr button.on{background:linear-gradient(135deg,#FFE08A,#F4B92A 55%,#E0A00F);color:#3B0764;border-color:transparent;box-shadow:0 0 14px rgba(244,185,42,.45)}
 #edjump .ejr button[disabled]{opacity:.4!important}
 #edrbar button[data-b="menu"].open{background:rgba(255,255,255,.18)}
-@media print{#edjump{display:none!important}}`;D.head.appendChild(css);
+@media print{#edjump{display:none!important}}
+/* ===== the bar and Jump panel always wear the opposite of the page: dark on a light page, light on a dark page ===== */
+#edtools.lt #edrbar .ebg{background:linear-gradient(180deg,#FFFDF6,#F1E8FF)}
+#edtools.lt #edrbar .ebg .w1{opacity:.32}#edtools.lt #edrbar .ebg .w2{opacity:.4}#edtools.lt #edrbar .ebg .w3{opacity:.22}
+#edtools.lt #edrbar button:not(.main):not(.open){color:#2A0F4A}
+#edtools.lt #edrbar button svg{filter:none}
+#edtools.lt #edrbar button[data-b="menu"].open{background:rgba(59,7,100,.1);color:#2A0F4A}
+@media (hover:hover){#edtools.lt #edrbar button:hover:not([disabled]):not(.main):not(.open){background:rgba(59,7,100,.08)}}
+#edtools.lt #edrbar button:active:not([disabled]):not(.main):not(.open){background:rgba(59,7,100,.14)}
+#edtools.lt .rp{background:radial-gradient(circle,rgba(124,58,237,.28),rgba(124,58,237,0) 65%)}
+#edtools.lt #edjump{color:#2A0F4A;background:linear-gradient(180deg,#FFFDF6,#F3ECFF);box-shadow:0 0 0 1.5px rgba(244,185,42,.6),0 0 22px rgba(124,58,237,.35),0 18px 40px rgba(0,0,0,.4);scrollbar-color:rgba(59,7,100,.25) transparent}
+#edtools.lt #edjump .ejhere{color:#7C3AED}#edtools.lt #edjump .ejhere span{color:#2A0F4A}
+#edtools.lt #edjump .ejh{color:rgba(42,15,74,.55)}
+#edtools.lt #edjump .ejr button{background:rgba(59,7,100,.05);border-color:rgba(59,7,100,.14)}
+@media (hover:hover){#edtools.lt #edjump .ejr button:hover:not([disabled]):not(.on){background:rgba(59,7,100,.1);border-color:rgba(124,58,237,.4)}}
+#edtools.lt #edjump .ejr button.on{background:linear-gradient(135deg,#FFE08A,#F4B92A 55%,#E0A00F);color:#3B0764;border-color:transparent}
+/* ===== Formulas and Calculator: a rotating purple-and-gold edge, like the tools bar ===== */
+html #fm.fm,html #calc.calc{border:0!important;border-radius:22px!important;background:transparent!important;isolation:isolate;overflow:hidden!important;
+ box-shadow:0 0 0 1px rgba(244,185,42,.22),0 0 26px rgba(124,58,237,.32),0 24px 60px rgba(18,2,31,.3)!important}
+html #fm.fm::before,html #calc.calc::before{content:"";position:absolute;left:50%;top:50%;width:max(150%,110vh);aspect-ratio:1;margin:calc(max(150%,110vh) / -2) 0 0 calc(max(150%,110vh) / -2);
+ background:conic-gradient(from 0deg,#6D28D9,#F4B92A,#A78BFA,#FFE08A,#7C3AED,#F4B92A,#6D28D9);z-index:-2;pointer-events:none;will-change:transform;backface-visibility:hidden;animation:edtSpin 6s linear infinite!important;animation-duration:6s!important}
+html #fm.fm::after,html #calc.calc::after{content:"";position:absolute;inset:2.5px;border-radius:19.5px;background:var(--paper,#FFFDF6);z-index:-1;pointer-events:none}
+#fm .chd,#calc .chd{font-size:1.05rem}
+#fm .chd button,#calc .chd button{border-radius:50%!important}
+/* calculator keys: soft keys, purple operators, a gold-and-purple equals */
+#calc .ckeys button{border-width:1.5px!important;border-radius:12px!important;transition:transform .12s,background-color .15s}
+#calc .ckeys button.op{color:#7C3AED!important;background:color-mix(in srgb,#7C3AED 8%,var(--soft,#F6EFDC))!important}
+#calc .ckeys button:last-child{background:linear-gradient(135deg,#7C3AED,#5B21B6 55%,#3B0764)!important;color:#FFE08A!important;border-color:transparent!important;box-shadow:0 0 12px rgba(124,58,237,.4)}
+#calc .ckeys button:active{transform:scale(.94)!important}
+#calc .cdisp{border-radius:14px!important;border-width:1.5px!important}
+/* ===== Formulas: organized ===== */
+html #fm.fm{padding:14px 16px!important;gap:0}
+#fm .fmsearch{border-radius:14px!important;border-width:1.5px!important;min-height:44px!important;margin:4px 0 6px!important}
+#fm .fmnote{margin:0 2px 10px!important;font-size:.74rem!important}
+#fm .fmjump{border-radius:12px!important;font-size:.82rem!important;padding:6px 11px!important;min-height:34px!important;transition:background-color .2s,color .2s,border-color .2s}
+#fm .fmjump small{margin-left:4px}
+#fm .fmjump.on{background:linear-gradient(135deg,#FFE08A,#F4B92A 55%,#E0A00F)!important;color:#3B0764!important;border-color:transparent!important}
+#fm .fmjump.on small{color:#3B0764!important;opacity:.75}
+#fm .fmbody{gap:22px!important;padding:0 4px 14px 0}
+#fm .fmgrp{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px!important;align-items:start}
+#fm .fmgrp>h4,#fm .fmgrp>.fmsub,#fm .fmgrp>:not(.fmitem){grid-column:1/-1}
+#fm .fmgrp h4{font-size:1.08rem!important;padding:10px 2px 8px!important;border-bottom:0!important;box-shadow:0 2px 0 color-mix(in srgb,#7C3AED 55%,transparent);background:var(--paper)!important;border-radius:0}
+#fm .fmsub{margin:10px 2px 0!important;font-size:.7rem!important;letter-spacing:.1em!important;color:#7C3AED!important;display:flex;align-items:center;gap:8px}
+#fm .fmsub::after{content:"";flex:1;height:1px;background:var(--line,#E6D9B8)}
+#fm .fmitem{background:var(--soft)!important;border:1px solid var(--line)!important;border-radius:14px!important;padding:11px 13px!important;gap:5px!important;height:100%;box-shadow:none!important;transition:border-color .2s,transform .2s}
+#fm .fmitem b{font-family:var(--f-display,system-ui)!important;font-size:.98rem!important;font-weight:700!important;color:var(--ink)!important;line-height:1.55}
+#fm .fmitem>span{font-size:.8rem;line-height:1.4;color:var(--muted)!important}
+#fm .fmitem.here{border-color:color-mix(in srgb,#F4B92A 70%,transparent)!important;background:color-mix(in srgb,#F4B92A 9%,var(--soft))!important;box-shadow:inset 3px 0 0 #F4B92A!important}
+@media (hover:hover){#fm .fmitem:hover{border-color:color-mix(in srgb,#7C3AED 45%,transparent)!important}}
+@media (min-width:760px){
+ html #fm.fm:not([hidden]){position:fixed!important;inset:0!important;margin:auto!important;width:min(1000px,94vw)!important;height:min(780px,88vh)!important;max-width:none!important;max-height:none!important;
+  display:grid!important;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);column-gap:18px;z-index:61}
+ #fm .chd{grid-column:1/-1;grid-row:1}
+ #fm .fmsearch{grid-column:2;grid-row:2}
+ #fm .fmnote{grid-column:2;grid-row:3}
+ #fm .fmnav{grid-column:1;grid-row:2/5;display:flex!important;flex-direction:column;overflow-y:auto!important;overflow-x:hidden!important;gap:4px!important;margin:4px 0 0!important;padding:0 4px 8px 0!important}
+ #fm .fmjump{display:flex!important;justify-content:space-between;align-items:center;white-space:normal!important;text-align:left;min-height:40px!important;font-size:.86rem!important}
+ #fm .fmbody{grid-column:2;grid-row:4}
+}
+@media (max-width:759px){
+ html #fm.fm:not([hidden]){position:fixed!important;left:8px!important;right:8px!important;top:max(56px,7vh)!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;display:flex!important;flex-direction:column}
+ #fm .fmgrp{grid-template-columns:1fr}
+}
+#fm .rzv{color:color-mix(in srgb,#7C3AED 78%,var(--ink,#25173A))!important;background:color-mix(in srgb,#7C3AED 10%,transparent)!important;border-color:color-mix(in srgb,#7C3AED 45%,transparent)!important;font-family:inherit!important;font-weight:700!important;border-radius:7px!important}
+#fm .rzv:hover,#fm .rzv:focus-visible{background:color-mix(in srgb,#7C3AED 18%,transparent)!important}
+#fm .rzc{font-family:inherit!important}`;D.head.appendChild(css);
  // ---- keep the open tab and lesson in view inside their scrolling rows ----
  const center=(row,el)=>{if(!row||!el||row.scrollWidth<=row.clientWidth)return;const r=row.getBoundingClientRect(),e=el.getBoundingClientRect();row.scrollTo({left:row.scrollLeft+(e.left-r.left)-(r.width-e.width)/2,behavior:'smooth'});};
  const tidy=()=>{if(!R.classList.contains('edtouch'))return;const sc=D.getElementById('secs');center(sc,sc&&sc.querySelector('.sec[aria-selected="true"]'));const dt=D.getElementById('daytabs');center(dt,dt&&dt.querySelector('.dtab[aria-selected="true"]'));};
@@ -19086,7 +19151,7 @@ html:not(.edlite) #edjump{filter:blur(10px)}
  let src=[],acts=[];
  function paintJump(){src=[];acts=[];let n=0;
   const grp=(title,btns,cls,close)=>{if(!btns.length)return '';return '<div class="ejg"><div class="ejh">'+title+'</div><div class="ejr '+cls+'">'+btns.map(b=>{const i=src.push([b,close])-1;
-   const L=(b.innerText||'').split('\n').map(x=>x.trim()).filter(Boolean);const on=b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true'||b.classList.contains('on')||b.classList.contains('active');
+   const L=(b.innerText||'').split('\n').map(x=>x.trim()).filter(Boolean).filter((x,k,a)=>!/^exam\s*\d+$/i.test(x)&&a.indexOf(x)===k);const on=b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true'||b.classList.contains('on')||b.classList.contains('active');
    return '<button type="button" data-j="'+i+'" style="--i:'+(n++)+'" class="'+(on?'on':'')+'"'+(b.disabled?' disabled':'')+(on?' aria-current="true"':'')+'><b>'+hx(L[0]||'')+'</b>'+(L.length>1?'<small>'+hx(L.slice(1).join(' · '))+'</small>':'')+'</button>';}).join('')+'</div></div>';};
   const v2=shown('#v2secs button'),sec=v2.length?v2:shown('#secs > button');
   const here=((D.getElementById('crumb')||{}).innerText||'').replace(/\s*\n\s*/g,' ').replace(/\s*›\s*/g,' › ').trim();
@@ -19113,6 +19178,18 @@ html:not(.edlite) #edjump{filter:blur(10px)}
  let hold=0;orb.addEventListener('pointerdown',()=>{clearTimeout(hold);hold=setTimeout(()=>{held=true;setJump(true);try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}},480);});
  ['pointerup','pointerleave','pointercancel'].forEach(t=>orb.addEventListener(t,()=>clearTimeout(hold)));
  orb.addEventListener('contextmenu',e=>e.preventDefault());
+ /* the bar and Jump panel wear the opposite of the page's light or dark mode */
+ const dk=()=>{const t=R.getAttribute('data-theme');return t?t==='dark':!!(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);};
+ const inv=()=>tools.classList.toggle('lt',dk());inv();
+ try{new MutationObserver(inv).observe(R,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',inv);}catch(e){}
+ /* Formulas: the chapter list follows along as you scroll */
+ (()=>{const body=D.getElementById('fmBody'),nav=D.getElementById('fmNav');if(!body||!nav)return;let q=0;
+  const spy=()=>{q=0;const gs=[...body.querySelectorAll('.fmgrp')];if(!gs.length)return;const top=body.getBoundingClientRect().top+90;const cur=gs.find(g=>g.getBoundingClientRect().bottom>top)||gs[gs.length-1];
+   const last=body.scrollTop+body.clientHeight>=body.scrollHeight-4;const i=(last?gs[gs.length-1]:cur).id.replace('fmg','');const _i=(cur.id||'').replace('fmg','');
+   nav.querySelectorAll('.fmjump').forEach(b=>{const on=b.dataset.fj===i;b.classList.toggle('on',on);if(on&&nav.scrollWidth>nav.clientWidth+4){const l=b.offsetLeft-nav.clientWidth/2+b.offsetWidth/2;nav.scrollTo({left:l,behavior:'smooth'});}});};
+  body.addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(spy);},{passive:true});
+  const fb=D.getElementById('fmBtn');if(fb)fb.addEventListener('click',()=>setTimeout(spy,60));
+  try{new MutationObserver(()=>setTimeout(spy,30)).observe(body,{childList:true});}catch(e){}})();
 
  paintBar();setTimeout(tidy,300);
 })();
