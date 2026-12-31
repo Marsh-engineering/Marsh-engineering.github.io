@@ -17704,7 +17704,77 @@ html #fm.fm{padding:14px 16px!important;gap:0}
 }
 #fm .rzv{color:color-mix(in srgb,#7C3AED 78%,var(--ink,#25173A))!important;background:color-mix(in srgb,#7C3AED 10%,transparent)!important;border-color:color-mix(in srgb,#7C3AED 45%,transparent)!important;font-family:inherit!important;font-weight:700!important;border-radius:7px!important}
 #fm .rzv:hover,#fm .rzv:focus-visible{background:color-mix(in srgb,#7C3AED 18%,transparent)!important}
-#fm .rzc{font-family:inherit!important}`;D.head.appendChild(css);
+#fm .rzc{font-family:inherit!important}
+/* ===== Formulas and Calculator wear the opposite of the page's light or dark mode, like the tools bar ===== */
+html #fm.edinv-d,html #calc.edinv-d,html #edprog.edinv-d,html #simlab.edinv-d{--gl-read:color-mix(in srgb,#170E25 72%,transparent);--mvop:1.5;--gl-soft:color-mix(in srgb,#1F1431 60%,transparent);--mvb:#FFE08A;--mvsh:0 0 6px rgba(244,185,42,.55);--u-lev:#F58A47;--good:#5DCB8E;--u-c:#5DCB8E;--gl-card:color-mix(in srgb,#170E25 58%,transparent);--mv2:#FFD45C;--bad:#F08670;--mvu:#F4B92A;--u-sum:#E6EDF2;--good-soft:#163222;--soft:#1F1431;--mvtsh:drop-shadow(0 0 8px rgba(244,185,42,.35));--bad-soft:#3B1E18;--nav-bg:color-mix(in srgb,#0B0613 86%,transparent);--u-elec:#5EA0F2;--u-gear:#A685F0;--line:#352650;--hint-soft:#211638;--ink:#F0E9F9;--bg:#0B0613;--mv1:#F4B92A;--gl-chip:color-mix(in srgb,#170E25 55%,transparent);--muted:#AA9AC2;--mvt:linear-gradient(90deg,#C4B5FD,#F4B92A);--u:#F58A47;--mvgear:.24;--mvbsh:0 0 10px rgba(244,185,42,.95),0 0 3px #F4B92A;--u-pul:#F27DB8;--mvu-soft:color-mix(in srgb,#F4B92A 14%,#170E25);--grid:rgba(244,185,42,.045);--paper:#170E25;--u-gold:#F2C230;--u-e:#98A6B8;--mvu-ink:#1B0F2B;--mv3:#B794F6;--u-n:#F08670;--mvshadow:0 14px 38px rgba(0,0,0,.45);color-scheme:dark;color:var(--ink)}
+html #fm.edinv-l,html #calc.edinv-l,html #edprog.edinv-l,html #simlab.edinv-l{--gl-read:color-mix(in srgb,#FFFDF6 72%,transparent);--mvop:1;--gl-soft:color-mix(in srgb,#FFF7E3 60%,transparent);--mvb:#6D28D9;--mvsh:none;--u-lev:#E2661E;--good:#1E8A4F;--u-c:#1E8A4F;--gl-card:color-mix(in srgb,#FFFDF6 58%,transparent);--mv2:#8B5CF6;--bad:#C2412D;--mvu:#6D28D9;--u-sum:#1A2733;--good-soft:#DFF3E7;--soft:#FFF7E3;--mvtsh:none;--bad-soft:#FBE4DF;--nav-bg:color-mix(in srgb,#FBF4DE 86%,transparent);--u-elec:#1F6FD6;--u-gear:#7A4FD0;--line:#EADDB6;--hint-soft:#F1E9FF;--ink:#25173A;--bg:#FBF4DE;--mv1:#6D28D9;--gl-chip:color-mix(in srgb,#FFFDF6 55%,transparent);--muted:#6B5C7E;--mvt:linear-gradient(90deg,#6D28D9,#B8860B);--u:#E2661E;--mvgear:.16;--mvbsh:none;--u-pul:#C2347F;--mvu-soft:color-mix(in srgb,#6D28D9 12%,#FFFDF6);--grid:rgba(109,40,217,.055);--paper:#FFFDF6;--u-gold:#E3A700;--u-e:#5E6B7C;--mvu-ink:#FFFDF6;--mv3:#B8860B;--u-n:#C2412D;--mvshadow:0 14px 38px rgba(59,7,100,.10);color-scheme:light;color:var(--ink)}
+/* ===== the top-of-page buttons live in the eagle's Menu now ===== */
+html.edtools header .hbtns{display:none!important}
+/* ===== pop-out sheets: Formulas, Progress & rubric and Simulators share one size, from near the top of the screen down to just above the tools bar ===== */
+html #fm.fm:not([hidden]),html #edprog:not([hidden]),html.edtools #simlab:not([hidden]){position:fixed!important;top:max(14px,env(safe-area-inset-top,0px))!important;bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;left:0!important;right:0!important;margin:0 auto!important;
+ width:min(1000px,calc(100vw - 20px))!important;height:auto!important;max-width:none!important;max-height:none!important;z-index:61!important}
+html #edprog,html.edtools #simlab{border:0!important;border-radius:22px!important;background:transparent!important;isolation:isolate;overflow:hidden!important;color:var(--ink);
+ box-shadow:0 0 0 1px rgba(244,185,42,.22),0 0 26px rgba(124,58,237,.32),0 24px 60px rgba(18,2,31,.3)!important}
+html #edprog::before,html.edtools #simlab::before{content:"";position:absolute;left:50%;top:50%;width:max(150%,110vh);aspect-ratio:1;margin:calc(max(150%,110vh) / -2) 0 0 calc(max(150%,110vh) / -2);
+ background:conic-gradient(from 0deg,#6D28D9,#F4B92A,#A78BFA,#FFE08A,#7C3AED,#F4B92A,#6D28D9);z-index:-2;pointer-events:none;will-change:transform;backface-visibility:hidden;animation:edtSpin 6s linear infinite!important;animation-duration:6s!important}
+html #edprog::after,html.edtools #simlab::after{content:"";position:absolute;inset:2.5px;border-radius:19.5px;background:var(--paper,#FFFDF6);z-index:-1;pointer-events:none}
+#edprog[hidden]{display:none!important}
+html #edprog:not([hidden]){display:flex!important;flex-direction:column;padding:12px 14px 0}
+#edprog .edph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 8px;font:800 1.05rem/1.2 var(--f-display,system-ui)}
+#edprog .edph button,#simlab .slx{width:36px;height:36px;min-height:0!important;border-radius:50%!important;border:1px solid var(--line)!important;background:transparent;color:inherit;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0!important}
+#edprog .edpbody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 4px 16px}
+#edprog .edpbody>#sheet{margin:0!important;max-width:none!important;width:auto!important;box-shadow:none!important;border:0!important;background:transparent!important;padding:4px 6px 10px!important}
+html.edtools #simlab:not([hidden]){display:block!important;padding:0!important}
+html.edtools #simlab .slbox{height:100%;max-width:none!important;width:auto!important;overflow:auto;overscroll-behavior:contain;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:14px 18px 18px!important;color:inherit}
+html.edtools #simlab .slx{font-size:0!important}html.edtools #simlab .slx::before{content:"✕";font-size:1rem}
+@media (max-width:759px){html #edprog:not([hidden]),html.edtools #simlab:not([hidden]),html #fm.fm:not([hidden]){width:calc(100vw - 16px)!important;top:max(8px,env(safe-area-inset-top,0px))!important}}
+/* short screens (a phone on its side): sheets run from the top edge to just above the bar */
+@media (max-height:520px){
+ html #fm.fm:not([hidden]),html #edprog:not([hidden]),html.edtools #simlab:not([hidden]){top:max(6px,env(safe-area-inset-top,0px))!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;width:calc(100vw - 16px)!important}
+}
+/* a phone on its side: the calculator becomes a slim panel down the left edge, so it never runs off the top */
+@media (max-height:520px) and (orientation:landscape){
+ html #calc.calc:not([hidden]){position:fixed!important;left:max(8px,env(safe-area-inset-left,0px))!important;right:auto!important;top:max(6px,env(safe-area-inset-top,0px))!important;bottom:max(6px,env(safe-area-inset-bottom,0px))!important;width:min(250px,36vw)!important;height:auto!important;max-height:none!important;display:flex!important;flex-direction:column;padding:8px 10px!important;transform:none!important}
+ #calc .chd{margin:0 0 4px!important;padding:0!important;font-size:.9rem!important;min-height:0!important}
+ #calc .chd button{width:28px!important;height:28px!important;min-height:0!important}
+ #calc .cdisp{min-height:0!important;height:36px!important;font-size:1.05rem!important;margin:0 0 6px!important;padding:4px 10px!important}
+ #calc .ckeys{flex:1;min-height:0;grid-auto-rows:1fr!important;gap:4px!important}
+ #calc .ckeys button{min-height:0!important;height:auto!important;padding:0!important;font-size:.92rem!important}
+}
+/* pop-outs sit above the page's gear scroll-knobs */
+html #fm.fm:not([hidden]),html #calc.calc:not([hidden]),html #edprog:not([hidden]),html.edtools #simlab:not([hidden]){z-index:64!important}
+#edjump .ejsub{margin:10px 2px 6px;font:700 .74rem/1.2 var(--f-display,system-ui);opacity:.8}
+#edjump .ejsub:first-of-type{margin-top:2px}
+/* ===== a lean top: the course name and a slim row of sections; everything else is in the eagle ===== */
+html.edtools #edbar{display:none!important}
+html.edtools .wrap>header{padding-top:6px!important;padding-bottom:4px!important;margin-bottom:6px!important}
+html.edtools .wrap>header .hrow{gap:12px!important;min-height:0!important}
+html.edtools .wrap>header .hrow h1{font-size:clamp(1.35rem,3.4vw,2rem)!important;margin:0!important;line-height:1.15!important}
+html.edtools .wrap>header .mvlogo{width:46px!important;height:46px!important;min-width:46px!important;border-radius:13px!important}
+html.edtools .wrap>header .mvlogo img{width:100%!important;height:100%!important}
+html.edtools #v2secs{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto;scrollbar-width:none;padding:2px!important;margin:4px 0 14px!important;grid-template-columns:none!important}
+html.edtools #v2secs::-webkit-scrollbar{display:none}
+html.edtools #v2secs>button{flex:1 1 0!important;min-width:max-content!important;min-height:40px!important;height:auto!important;padding:7px 14px!important;margin:0!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px!important;border-radius:999px!important;text-align:center!important}
+html.edtools #v2secs>button .v2ex,html.edtools #v2secs>button .v2pic,html.edtools #v2secs>button small{display:none!important}
+html.edtools #v2secs>button b{font-size:.92rem!important;margin:0!important;white-space:nowrap}
+html.edtools #v2secs>button .rl-ic{position:static!important;font-size:.8rem!important;margin:0!important}
+html.edtools #v2secs>button::before,html.edtools #v2secs>button::after{display:none!important}
+/* ===== inside a simulator: the eagle stays, and the simulator's own top bar, quality button and fold-away tabs live inside it ===== */
+html.edtools.aero-open #edtools{display:block!important;z-index:2147483600!important}
+html.edtools.aero-open #fm.fm:not([hidden]),html.edtools.aero-open #calc.calc:not([hidden]){z-index:2147483601!important}
+html.edtools .aeroov>.aerobar{display:none!important}
+html.edtools .aeroov .sx3dq,html.edtools .aeroov .edsl-tab{display:none!important}
+#edrbar button[data-b="exit"][hidden]{display:none}
+/* inside a simulator on phones and tablets the eagle waits halfway up the right edge, clear of the simulator's own trays,
+   and glides down to its corner when it opens */
+#edtools{transition:bottom .4s cubic-bezier(.22,1,.36,1)}
+@media (max-width:900px){html.edtools.aero-open #edtools:not(.open){bottom:calc(50% - 30px)!important}}
+html.edtools .wrap>header .hrow{justify-content:flex-start!important}
+html.edtools .wrap>header .hrow h1{margin-left:0!important;margin-right:auto!important;text-align:left!important;flex:0 1 auto!important}
+/* ===== a clean page: only the course content shows. The header, sections, lesson tabs, Learning/Questions switch and teacher buttons
+   are moved off screen (still working, so the eagle can use them) ===== */
+html.edtools .wrap>header,html.edtools #v2secs,html.edtools #sheet>.tmbar,html.edtools #sheet>#daytabs,html.edtools #sheet>.viewnav{position:absolute!important;left:-300vw!important;top:0!important;width:min(1100px,100vw)!important;pointer-events:none!important;margin:0!important}
+html.edtools body>.wrap{padding-top:max(12px,env(safe-area-inset-top,0px))!important}`;D.head.appendChild(css);
  // ---- keep the open tab and lesson in view inside their scrolling rows ----
  const center=(row,el)=>{if(!row||!el||row.scrollWidth<=row.clientWidth)return;const r=row.getBoundingClientRect(),e=el.getBoundingClientRect();row.scrollTo({left:row.scrollLeft+(e.left-r.left)-(r.width-e.width)/2,behavior:'smooth'});};
  const tidy=()=>{if(!R.classList.contains('edtouch'))return;const sc=D.getElementById('secs');center(sc,sc&&sc.querySelector('.sec[aria-selected="true"]'));const dt=D.getElementById('daytabs');center(dt,dt&&dt.querySelector('.dtab[aria-selected="true"]'));};
@@ -17726,6 +17796,7 @@ html #fm.fm{padding:14px 16px!important;gap:0}
  tools.innerHTML=`<nav id="edrbar" aria-label="Lesson tools"><div class="eg" aria-hidden="true"><i><b></b></i></div><div class="er" aria-hidden="true"><i><b></b></i></div>`
   +`<div class="ebg">${wv(1,9,30,'#8B5CF6','#6D28D9')}${wv(2,7,38,'#F4B92A','#B8860B')}${wv(3,11,44,'#C4B5FD','#7C3AED')}</div><div class="eb">`
   +`<button type="button" data-b="prev" aria-label="Previous lesson">${IC.prev}<small>Back</small></button>`
+  +`<button type="button" data-b="exit" aria-label="Back to the lesson" hidden>${I('<path d="M10 5l-7 7 7 7"/><path d="M3 12h11a6 6 0 0 1 6 6v1"/>')}<small>Lesson</small></button>`
   +`<button type="button" data-b="menu" aria-label="Jump to a section or lesson" aria-expanded="false" aria-controls="edjump">${IC.menu}<small>Menu</small></button>`
   +`<button type="button" data-b="fm" aria-label="Formulas">${IC.fm}<small>Formulas</small></button>`
   +`<button type="button" data-b="calc" aria-label="Calculator">${IC.calc}<small>Calc</small></button>`
@@ -17738,10 +17809,10 @@ html #fm.fm{padding:14px 16px!important;gap:0}
  /* FTC (inside the teacher site) keeps its own floating buttons */
  R.classList.toggle('edtools',!window.EDEXT);
  const isOpen=()=>tools.classList.contains('open');
- const setOpen=o=>{if(!o)setJump(false);tools.classList.toggle('open',o);orb.setAttribute('aria-expanded',String(o));bar.inert=!o;if(o)paintBar();};
+ const setOpen=o=>{if(!o)only('');tools.classList.toggle('open',o);orb.setAttribute('aria-expanded',String(o));bar.inert=!o;if(o)paintBar();};
  orb.addEventListener('click',()=>{if(held){held=false;return;}setOpen(!isOpen());});
  /* a tap anywhere else folds it back into the orb (the Formulas and Calculator panels stay usable while it is open) */
- D.addEventListener('pointerdown',e=>{if(!isOpen())return;const t=e.target;if(tools.contains(t)||(t.closest&&t.closest('#fm,#calc')))return;setOpen(false);},true);
+ D.addEventListener('pointerdown',e=>{if(!isOpen())return;const t=e.target;if(tools.contains(t)||(t.closest&&t.closest('#fm,#calc,#edprog,#simlab')))return;setOpen(false);},true);
  D.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(tools.classList.contains('jump'))setJump(false);else if(isOpen())setOpen(false);});
  const U=()=>UNITS.find(u=>u.id===S.tab)||UNITS[0];
  const step=dir=>{const u=U(),i=UNITS.indexOf(u);let d=S.day+dir,t=u;
@@ -17749,14 +17820,14 @@ html #fm.fm{padding:14px 16px!important;gap:0}
   S.page=null;S.tab=t.id;S.day=d;try{save();}catch(e){}render();};
  const views=()=>[...D.querySelectorAll('#sheet .viewnav .vbtn')];
  const onQ=()=>{const v=views();if(v.length<2)return null;const sel=v.findIndex(b=>b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true'||b.classList.contains('on')||b.classList.contains('active'));return sel===1;};
- function paintBar(){const u=U(),i=UNITS.indexOf(u);bar.querySelector('[data-b="prev"]').disabled=i<=0&&S.day<=1;bar.querySelector('[data-b="next"]').disabled=i>=UNITS.length-1&&S.day>=u.days.length;
-  const vb=bar.querySelector('[data-b="view"]'),q=onQ();vb.hidden=q===null;if(q!==null)vb.innerHTML=q?IC.book+'<small>Lesson</small>':IC.q+'<small>Questions</small>';
+ function paintBar(){const sim=simOn();bar.querySelector('[data-b="exit"]').hidden=!sim;['prev','next'].forEach(k=>bar.querySelector('[data-b="'+k+'"]').hidden=sim);const u=U(),i=UNITS.indexOf(u);bar.querySelector('[data-b="prev"]').disabled=i<=0&&S.day<=1;bar.querySelector('[data-b="next"]').disabled=i>=UNITS.length-1&&S.day>=u.days.length;
+  const vb=bar.querySelector('[data-b="view"]'),q=sim?null:onQ();vb.hidden=q===null;if(q!==null)vb.innerHTML=q?IC.book+'<small>Lesson</small>':IC.q+'<small>Questions</small>';
   [['fm','fmBtn'],['calc','calcBtn']].forEach(([k,id])=>{const b=bar.querySelector('[data-b="'+k+'"]'),f=D.getElementById(id);let off=!f;try{off=off||getComputedStyle(f).display==='none';}catch(e){}b.hidden=off;b.classList.toggle('open',!off&&f.getAttribute('aria-expanded')==='true');b.setAttribute('aria-pressed',String(b.classList.contains('open')));});}
  bar.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b||b.disabled)return;const k=b.dataset.b;
-  if(k==='prev')step(-1);else if(k==='next')step(1);else if(k==='menu'){setJump(!tools.classList.contains('jump'));}
-  else if(k==='fm'){const f=D.getElementById('fmBtn');if(f)f.click();setTimeout(paintBar,30);}else if(k==='calc'){const f=D.getElementById('calcBtn');if(f)f.click();setTimeout(paintBar,30);}
+  if(k==='exit'){const a=simEl();const bk=a&&a.querySelector('.aeroback');setOpen(false);if(bk)bk.click();return;}if(k==='prev')step(-1);else if(k==='next')step(1);else if(k==='menu'){setJump(!tools.classList.contains('jump'));}
+  else if(k==='fm'||k==='calc'){const f=D.getElementById(k+'Btn');if(f){if(f.getAttribute('aria-expanded')!=='true')only(k);f.click();}setTimeout(paintBar,30);}
   else if(k==='view'){const v=views(),q=onQ();if(v.length<2)return;(q?v[0]:v[1]).click();setTimeout(()=>{paintBar();toLesson();},60);}});
- D.addEventListener('click',()=>setTimeout(()=>{paintBar();if(isOpen()&&(R.classList.contains('aero-open')||R.classList.contains('edhome-open')||R.classList.contains('edcad-open')))setOpen(false);},80));
+ D.addEventListener('click',()=>setTimeout(()=>{paintBar();if(isOpen()&&(R.classList.contains('edhome-open')||R.classList.contains('edcad-open')))setOpen(false);},80));
  // ---- smooth transitions and the Jump panel ----
  let px=innerWidth/2,py=innerHeight/2,pt=0,held=false;
  D.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;pt=Date.now();},true);
@@ -17766,7 +17837,8 @@ html #fm.fm{padding:14px 16px!important;gap:0}
  tools.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled||b.id==='edtool')return;const r=b.getBoundingClientRect(),s=D.createElement('span');s.className='rp';s.style.cssText='--x:'+(e.clientX-r.left)+'px;--y:'+(e.clientY-r.top)+'px';b.appendChild(s);setTimeout(()=>s.remove(),650);});
  /* a new section, lesson or lesson part comes out of a haze into focus, with a soft ripple from the tap that asked for it */
  const selV=()=>{const b=D.querySelector('#sheet .viewnav .vbtn[aria-selected="true"]');return b?(b.dataset.view||b.textContent):'';};
- const focusIn=()=>{['sheet','crumb'].forEach(id=>{const el=D.getElementById(id);if(!el)return;el.classList.remove('edfocus');void el.offsetWidth;el.classList.add('edfocus');clearTimeout(el._ft);el._ft=setTimeout(()=>el.classList.remove('edfocus'),900);});
+ let noScroll=0;const toContent=()=>{const sh=D.getElementById('sheet');if(!sh||sh.closest('#edprog'))return;const y=sh.getBoundingClientRect().top+scrollY-12;if(Math.abs(scrollY-y)>4)scrollTo({top:Math.max(0,y),behavior:'smooth'});};
+ const focusIn=()=>{if(!noScroll)setTimeout(toContent,30);['sheet','crumb'].forEach(id=>{const el=D.getElementById(id);if(!el)return;el.classList.remove('edfocus');void el.offsetWidth;el.classList.add('edfocus');clearTimeout(el._ft);el._ft=setTimeout(()=>el.classList.remove('edfocus'),900);});
   if(Date.now()-pt<900&&!R.classList.contains('edlite'))liq(px,py,false);};
  let lastK=null;const base2=window.render;
  if(typeof base2==='function')window.render=function(){const r=base2.apply(this,arguments);try{const kk=key()+'|'+selV();if(lastK!==null&&kk!==lastK)focusIn();lastK=kk;}catch(e){}return r;};
@@ -17785,25 +17857,36 @@ html #fm.fm{padding:14px 16px!important;gap:0}
  const AI={top:I('<path d="M12 19V5M5 12l7-7 7 7"/>'),moon:I('<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>'),sun:I('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
   fs:I('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),fx:I('<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/>'),home:I('<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>')};
  let src=[],acts=[];
- function paintJump(){src=[];acts=[];let n=0;
-  const item=(b,close)=>{const i=src.push([b,close])-1;
-   const L=(b.innerText||'').split('\n').map(x=>x.trim()).filter(Boolean).filter((x,k,a)=>!/^exam\s*\d+$/i.test(x)&&a.indexOf(x)===k);const on=close!=='auto'&&(b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true'||b.classList.contains('on')||b.classList.contains('active'));
+ function paintJump(){src=[];acts=[];let n=0;if(simOn()){paintSim();return;}
+  const item=(b,close,ov)=>{const i=src.push([b,close])-1;
+   const L=ov||((b.offsetParent!==null?b.innerText:b.textContent)||'').split('\n').map(x=>x.trim()).filter(Boolean).filter((x,k,a)=>!/^exam\s*\d+$/i.test(x)&&a.indexOf(x)===k);const on=close!=='auto'&&(b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true'||b.classList.contains('on')||b.classList.contains('active'));
    return '<button type="button" data-j="'+i+'" style="--i:'+(n++)+'" class="'+(on?'on':'')+'"'+(b.disabled?' disabled':'')+(on?' aria-current="true"':'')+'><b>'+hx(L[0]||'')+'</b>'+(L.length>1?'<small>'+hx(L.slice(1).join(' · '))+'</small>':'')+'</button>';};
   const grp=(title,btns,cls,close)=>{if(!btns.length)return '';return '<div class="ejg">'+(title?'<div class="ejh">'+title+'</div>':'')+'<div class="ejr '+cls+'">'+btns.map(b=>item(b,close)).join('')+'</div></div>';};
   const v2=shown('#v2secs button'),sec=v2.length?v2:shown('#secs > button');
   const here=((D.getElementById('crumb')||{}).innerText||'').replace(/\s*\n\s*/g,' ').replace(/\s*›\s*/g,' › ').trim();
+  /* lessons, grouped like the page groups them; project days are named after their project (Egg drop · Part 1) */
+  const lessons=()=>{const gs=[...D.querySelectorAll('#daytabs .v2grp')].filter(g=>g.offsetParent!==null);if(!gs.length)return grp('Lessons',shown('#daytabs button'),'',true);
+   const lines=b=>(b.innerText||'').split('\n').map(x=>x.trim()).filter(Boolean);
+   let h='<div class="ejg"><div class="ejh">Lessons</div>';
+   for(const g of gs){const gh=g.querySelector('.v2gh'),t=gh?((gh.firstChild&&gh.firstChild.nodeType===3?gh.firstChild.textContent:gh.textContent)||'').trim():'';const name=t.replace(/^[^\p{L}\p{N}]+/u,'').trim();
+    const bs=[...g.querySelectorAll('button')].filter(b=>!b.hidden&&b.offsetParent!==null);if(!bs.length)continue;
+    h+='<div class="ejsub">'+hx(t)+'</div><div class="ejr">'+bs.map(b=>{const L=lines(b),m=/^day\s*(\d+)$/i.exec(L[0]||'');return item(b,true,m&&name?[name+' · Part '+m[1]].concat(L.slice(1)):null);}).join('')+'</div>';}
+   const rest=shown('#daytabs button').filter(b=>!b.closest('.v2grp'));if(rest.length)h+='<div class="ejr" style="margin-top:6px">'+rest.map(b=>item(b,true)).join('')+'</div>';
+   return h+'</div>';};
   /* everything from the top of the page: the header buttons, and on the teacher site its Home, Teacher mode and class buttons */
-  const hb=shown('header .hbtns button'),tb=shown('#edbar .ehnav button'),cb=shown('#edbar .edsw button');
+  const own=sel=>[...D.querySelectorAll(sel)].filter(b=>!b.hidden&&(b.innerText||b.textContent||'').trim()&&getComputedStyle(b).display!=='none');const hb=own('header .hbtns button'),tb=own('#edbar .ehnav button').concat(own('#sheet>.tmbar button')),cb=own('#edbar .edsw button');
   let top='<button type="button" data-a="top" style="--i:'+(n++)+'">'+AI.top+'<b>Top of page</b></button>';
   if(!tb.length&&typeof window.EDHOME==='function')top='<button type="button" data-a="home" style="--i:'+(n++)+'">'+AI.home+'<b>Teacher home</b></button>'+top;
   jump.innerHTML=(here?'<div class="ejhere">You are here<span>'+hx(here)+'</span></div>':'')
    +'<div class="ejg"><div class="ejr eja">'+top+hb.map(b=>item(b,'auto')).join('')+'</div></div>'
    +grp('Teacher',tb,'eja',true)
-   +grp('Sections',sec,'ejs',false)+grp('Chapters',shown('#tabs button'),'ejs',false)+grp('Lessons',shown('#daytabs button'),'',true)+grp('This lesson',shown('#sheet .viewnav .vbtn'),'ejs',true)
+   +grp('Sections',sec,'ejs',false)+grp('Chapters',shown('#tabs button'),'ejs',false)+lessons()+grp('This lesson',shown('#sheet .viewnav .vbtn'),'ejs',true)
    +grp('Classes',cb,'ejs',true);}
- function setJump(o){if(o&&!isOpen())setOpen(true);if(o)paintJump();tools.classList.toggle('jump',!!o);jump.inert=!o;const mb=bar.querySelector('[data-b="menu"]');if(mb){mb.classList.toggle('open',!!o);mb.setAttribute('aria-expanded',String(!!o));}if(o)jump.scrollTop=0;}
+ /* only one of Menu, Formulas and Calculator is out at a time; the others just hide, so what is in them stays */
+ function only(k){if(k!=='jump'&&tools.classList.contains('jump'))setJump(false);if(k!=='prog')closeProg();if(k!=='sims'){const sl=D.getElementById('simlab');if(sl&&!sl.hidden)sl.hidden=true;}['fm','calc'].forEach(id=>{if(id===k)return;const f=D.getElementById(id+'Btn');if(f&&f.getAttribute('aria-expanded')==='true')f.click();});}
+ function setJump(o){if(o)only('jump');if(o&&!isOpen())setOpen(true);if(o)paintJump();tools.classList.toggle('jump',!!o);jump.inert=!o;const mb=bar.querySelector('[data-b="menu"]');if(mb){mb.classList.toggle('open',!!o);mb.setAttribute('aria-expanded',String(!!o));}if(o)jump.scrollTop=0;}
  jump.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
-  if(b.dataset.j!=null){const it=src[+b.dataset.j];if(!it)return;const [real,close]=it;real.click();
+  if(b.dataset.j!=null){const it=src[+b.dataset.j];if(!it)return;const [real,close]=it;if(real.id==='progBtn'){openProg();return;}if(real.classList.contains('simlabbtn')){openSims(real);return;}real.click();
    const stay=close==='auto'?/dark mode|light mode|effects|full screen/i.test(real.textContent||''):!close;if(!stay)setTimeout(()=>setOpen(false),140);else setTimeout(()=>{if(tools.classList.contains('jump'))paintJump();},close==='auto'?320:160);return;}
   const k=b.dataset.a;
   if(k==='home'){setOpen(false);window.EDHOME();}
@@ -17817,7 +17900,7 @@ html #fm.fm{padding:14px 16px!important;gap:0}
  orb.addEventListener('contextmenu',e=>e.preventDefault());
  /* the bar and Jump panel wear the opposite of the page's light or dark mode */
  const dk=()=>{const t=R.getAttribute('data-theme');return t?t==='dark':!!(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);};
- const inv=()=>tools.classList.toggle('lt',dk());inv();
+ const inv=()=>{const d=dk();tools.classList.toggle('lt',d);['fm','calc','edprog','simlab'].forEach(id=>{const p=D.getElementById(id);if(p){p.classList.toggle('edinv-l',d);p.classList.toggle('edinv-d',!d);}});};inv();
  try{new MutationObserver(inv).observe(R,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',inv);}catch(e){}
  /* Formulas: the chapter list follows along as you scroll */
  (()=>{const body=D.getElementById('fmBody'),nav=D.getElementById('fmNav');if(!body||!nav)return;let q=0;
@@ -17827,6 +17910,66 @@ html #fm.fm{padding:14px 16px!important;gap:0}
   body.addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(spy);},{passive:true});
   const fb=D.getElementById('fmBtn');if(fb)fb.addEventListener('click',()=>setTimeout(spy,60));
   try{new MutationObserver(()=>setTimeout(spy,30)).observe(body,{childList:true});}catch(e){}})();
+ /* Progress & rubric pops out in its own sheet: the page's own progress view is drawn inside it while it is open,
+    and the lesson underneath stays exactly where it was */
+ const prog=D.createElement('div');prog.id='edprog';prog.hidden=true;prog.setAttribute('role','dialog');prog.setAttribute('aria-label','Progress and rubric');
+ prog.innerHTML='<div class="edph"><span>📋 Progress &amp; rubric</span><button type="button" data-edpx aria-label="Close">✕</button></div><div class="edpbody"></div>';D.body.appendChild(prog);
+ let progOn=false,prevPage=null;
+ const keepY=f=>{const y=scrollY;noScroll++;setTimeout(()=>noScroll--,200);f();requestAnimationFrame(()=>scrollTo(0,y));setTimeout(()=>scrollTo(0,y),80);};
+ function openProg(){only('prog');if(progOn)return;const main=D.getElementById('sheet');if(!main)return;progOn=true;prevPage=S.page;
+  keepY(()=>{main.id='sheet-main';const host=D.createElement('div');host.id='sheet';host.className=main.className;prog.querySelector('.edpbody').appendChild(host);
+   if(S.page!=='progress'&&S.page!=='grading')S.page='progress';try{render();}catch(e){console.warn(e);}});
+  inv();prog.hidden=false;prog.querySelector('.edpbody').scrollTop=0;}
+ function closeProg(go){if(!progOn)return;progOn=false;prog.hidden=true;const host=prog.querySelector('#sheet'),main=D.getElementById('sheet-main');
+  (go?f=>f():keepY)(()=>{if(host)host.remove();if(main)main.id='sheet';if(S.page==='progress'||S.page==='grading')S.page=(prevPage==='progress'||prevPage==='grading')?null:prevPage;try{save();}catch(e){}try{render();}catch(e){console.warn(e);}});}
+ prog.addEventListener('click',e=>{
+  if(e.target.closest('[data-edpx],[data-pgback]')){e.stopPropagation();e.preventDefault();setOpen(false);return;}
+  /* a lesson picked from the progress list: put the page back first, then let it go to that lesson as usual */
+  if(e.target.closest('[data-pgo]')){closeProg(true);setOpen(false);}},true);
+ /* Simulators pops out in the same kind of sheet */
+ function openSims(real){only('sims');real.click();const sl=D.getElementById('simlab');if(sl){inv();}}
+ D.addEventListener('keydown',e=>{if(e.key==='Escape'&&progOn)setOpen(false);});
+ /* ---- inside a simulator, the eagle's Menu becomes the simulator's menu ---- */
+ function simEl(){if(!R.classList.contains('aero-open'))return null;return [...D.querySelectorAll('.aeroov')].find(o=>!o.hidden&&o.isConnected&&getComputedStyle(o).display!=='none')||null;}
+ function simOn(){return !!simEl();}
+ const simFrames=a=>[...a.querySelectorAll('iframe')].map(f=>{try{return f.contentWindow&&f.contentDocument?f:null;}catch(e){return null;}}).filter(Boolean);
+ /* the frame (the bridge builder) gets the same tidy-up: its fold-away tabs and quality button are hidden, the eagle has them */
+ const tidyFrames=a=>simFrames(a).forEach(f=>{const d=f.contentDocument;if(!d||!d.head||d.getElementById('edtidy'))return;const st=d.createElement('style');st.id='edtidy';st.textContent='.edsl-tab,.sx3dq{display:none!important}';d.head.appendChild(st);});
+ const NAMES={top:'Top bar',bottom:'Bottom tray',left:'Left panel',right:'Right panel'};
+ const simGroups=a=>{const out=[];const add=(api,where)=>{if(!api||!api.hosts)return;api.hosts.forEach(H=>{if(!H.fixed&&!(H.el&&H.el.isConnected&&a.contains(H.el)))return;Object.keys(H.groups).forEach(k=>{const G=H.groups[k];if(G&&G.els&&G.els.some(e=>e.isConnected))out.push({G,k,where});});});};
+  add(window.EDSLIDE,'');simFrames(a).forEach(f=>{try{add(f.contentWindow.EDSLIDE,'');}catch(e){}});return out;};
+ let simActs=[];
+ function paintSim(){const a=simEl();if(!a)return;tidyFrames(a);simActs=[];let n=0;
+  const bar0=a.querySelector('.aerobar'),title=bar0?[...bar0.children].filter(e=>e.tagName==='B'||e.tagName==='SPAN').map(e=>e.textContent.trim()).filter(Boolean).join(' · '):'';
+  const act=(fn,ic,label,sub,on)=>{const i=simActs.push(fn)-1;return '<button type="button" data-s="'+i+'" style="--i:'+(n++)+'" class="'+(on?'on':'')+'"'+(on?' aria-current="true"':'')+'>'+(ic||'')+'<b>'+hx(label)+'</b>'+(sub?'<small>'+hx(sub)+'</small>':'')+'</button>';};
+  const txt=b=>(b.textContent||'').replace(/\s+/g,' ').trim();
+  let h=title?'<div class="ejhere">Simulator<span>'+hx(title)+'</span></div>':'';
+  /* the simulator's own top-bar buttons */
+  const back=a.querySelector('.aeroback'),others=bar0?[...bar0.querySelectorAll('button')].filter(b=>b!==back&&!b.classList.contains('sx3dq')&&getComputedStyle(b).display!=='none'):[];
+  h+='<div class="ejg"><div class="ejr eja">'+(back?act(()=>{setOpen(false);back.click();},AI.home,'Back to lesson'):'')+others.map(b=>act(()=>{const keep=/full ?screen/i.test(txt(b));b.click();if(keep)setTimeout(paintJump,300);else setOpen(false);},'',txt(b))).join('')+'</div></div>';
+  /* 3D quality: Auto, HD or Fast */
+  if(window.SX3DQ&&(a.querySelector('.sx3dq')||simFrames(a).some(f=>f.contentDocument.querySelector('.sx3dq')))){const cur=window.SX3DQ.get();
+   h+='<div class="ejg"><div class="ejh">3D quality</div><div class="ejr ejs">'+[['auto','Auto','Picks for this device'],['high','HD','Sharpest picture'],['low','Fast','Smoothest on older devices']].map(([m,l,s])=>act(()=>{window.SX3DQ.set(m);setTimeout(paintJump,60);},'',l,s,cur===m)).join('')+'</div></div>';}
+  /* the fold-away panels (what the little up and down tabs used to do) */
+  const gs=simGroups(a);if(gs.length)h+='<div class="ejg"><div class="ejh">Panels</div><div class="ejr ejs">'+gs.map(({G,k})=>act(()=>{G.set(!G.hidden);setTimeout(paintJump,80);},'',NAMES[k]||k,G.hidden?'Tucked away · tap to show':'Showing · tap to tuck away',!G.hidden)).join('')+'</div></div>';
+  /* the simulator's own buttons: what to do (start, stop, test...), tools, materials and choices */
+  const ownB=b=>{try{return !b.hidden&&!b.disabled&&(b.textContent||'').trim()&&b.ownerDocument.defaultView.getComputedStyle(b).display!=='none';}catch(e){return false;}};
+  const clean=b=>b.id==='btnBudget'?'💰 Budget':b.id==='btnOpenScenarios'?'🗺️ Scenario · '+(b.textContent||'').replace(/sandbox|▾/gi,'').replace(/\s+/g,' ').trim():(b.textContent||'').replace(/\s+/g,' ').trim().replace(/\s*\$[\d,]+\/m.*$/,'');
+  const onB=b=>b.getAttribute('aria-pressed')==='true'||b.getAttribute('aria-selected')==='true'||/(^|\s)(on|active|sel|selected|is-active|bg-sky-500|bg-sky-500\/20)(\s|$)/.test(b.className)||/border-2 border-sky-400/.test(b.className);
+  const row=(title,bs,keep)=>bs.length?'<div class="ejg"><div class="ejh">'+title+'</div><div class="ejr ejs">'+bs.map(b=>act(()=>{b.click();if(keep)setTimeout(paintJump,120);else setOpen(false);},'',clean(b),'',onB(b))).join('')+'</div></div>':'';
+  const panes=[...a.querySelectorAll('.sxpane')].filter(p=>!p.hidden&&getComputedStyle(p).display!=='none');
+  if(panes.length){const pb=sel=>panes.flatMap(p=>[...p.querySelectorAll(sel)]).filter(ownB);
+   h+=row('Do',pb('.sxbtn'),false)+row('Modes',pb('.sxcms button'),true)+row('Choices',pb('.sxchip'),false);}
+  simFrames(a).forEach(f=>{const d=f.contentDocument;if(!d)return;const q=s=>[...d.querySelectorAll(s)].filter(ownB);
+   h+=row('Do',q('#btnToggleSim,#btn3D,#btnOpenBlueprints,#btnOpenScenarios,#btnBudget,#btnMore').concat(q('#t3Reset,#t3Free').filter(b=>b.offsetParent!==null&&b.getBoundingClientRect().width>0)),false)
+    +row('Tools',q('.tool-btn,#btnMirror,#btnAutoBrace,#btnSnapGrid'),false)+row('Edit',q('#btnUndo,#btnRedo,#btnClear'),true)+row('Materials',q('.mat-btn'),false);});
+  /* the simulator's side tabs (Goal, Controls, Readings, Learn) */
+  const tabs=[...a.querySelectorAll('.sxtab')].filter(b=>b.offsetParent!==null);
+  if(tabs.length)h+='<div class="ejg"><div class="ejh">Simulator tabs</div><div class="ejr ejs">'+tabs.map(b=>act(()=>{b.click();setOpen(false);},'',txt(b),'',b.getAttribute('aria-selected')==='true'||b.classList.contains('on'))).join('')+'</div></div>';
+  jump.innerHTML=h;}
+ jump.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;e.stopPropagation();const f=simActs[+b.dataset.s];if(f)f();},true);
+ /* opening or closing a simulator folds the eagle and refreshes its bar */
+ let wasSim=false;try{new MutationObserver(()=>{const s=R.classList.contains('aero-open');if(s!==wasSim){wasSim=s;setOpen(false);paintBar();if(s)setTimeout(()=>{const a=simEl();if(a)tidyFrames(a);},1500);}}).observe(R,{attributes:true,attributeFilter:['class']});}catch(e){}
 
  paintBar();setTimeout(tidy,300);
 })();
